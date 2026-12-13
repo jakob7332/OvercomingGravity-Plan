@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OG-Plan</title>
+<meta name="description" content="Calisthenics-Trainingsplan nach Overcoming Gravity">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OG-Plan">
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --bg:#f3f1ec; --surface:#ffffff; --sunk:#e9e6df; --ink:#1b1d1f; --muted:#5f6366; --line:#d9d5cc;
+  --accent:#b8541a; --accent-ink:#fff; --accent-soft:#f6e3d5; --good:#2e7d4f; --good-soft:#dcefe2; --warn:#9a6a00; --warn-soft:#f7ecd0; --bad:#b4342c;
+  --r:16px; --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
+  --num:"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121416; --surface:#1c1f22; --sunk:#15181a; --ink:#ecebe7; --muted:#a3a6a8; --line:#2d3135;
+  --accent:#f08a4b; --accent-ink:#1d0f05; --accent-soft:#3a2416; --good:#6fcb92; --good-soft:#16301f; --warn:#e3b54a; --warn-soft:#352a10; --bad:#f07a70; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);font-variant-numeric:tabular-nums;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+.muted{color:var(--muted)} .small{font-size:13px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 0}
+.bar h1{font-size:22px;letter-spacing:-.01em;flex:1}
+.sync{font-size:12px;color:var(--muted);white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-bottom:10px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;font-weight:600;color:var(--muted);min-height:44px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{display:grid;gap:14px;padding-top:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;min-width:0}
+.card h2{font-size:20px} .card h3{font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 18px;font-weight:650;min-height:50px;font-size:16px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.good{background:var(--good);border-color:var(--good);color:var(--surface)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.big{width:100%;min-height:60px;font-size:19px}
+.btn.sm{min-height:40px;padding:8px 12px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>.btn{flex:1 1 140px}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media (min-width:520px){.seg{grid-template-columns:repeat(4,1fr)}}
+.seg button{border:1px solid var(--line);background:var(--sunk);border-radius:12px;padding:10px 6px;font-weight:600;font-size:14px;min-height:46px;color:var(--muted)}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.note{border-radius:12px;padding:10px 12px;font-size:14px;background:var(--sunk);border:1px solid var(--line)}
+.note.warn{background:var(--warn-soft);border-color:var(--warn)}
+.note.good{background:var(--good-soft);border-color:var(--good)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--sunk);color:var(--muted);border:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.tag.a{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.tag.lvl{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.block-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:6px}
+.block-h h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.ex{display:grid;gap:10px}
+.ex-h{display:flex;gap:8px;align-items:flex-start}
+.ex-h .t{flex:1;min-width:0}
+.ex-h h3{font-size:18px;overflow-wrap:anywhere}
+.pairbox{border:2px dashed var(--line);border-radius:calc(var(--r) + 4px);padding:8px;display:grid;gap:8px}
+.pairbox>.lbl{font-size:13px;color:var(--muted);padding:2px 6px}
+.ladder{display:flex;flex-wrap:wrap;gap:6px}
+.ladder button{border:1px solid var(--line);background:var(--sunk);border-radius:10px;padding:8px 10px;font-size:13px;text-align:left;min-height:44px;max-width:100%;color:var(--muted)}
+.ladder button b{display:block;font-size:11px;letter-spacing:.04em}
+.ladder button.done{background:var(--good-soft);border-color:var(--good);color:var(--ink)}
+.ladder button.cur{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.rx{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.kv{background:var(--sunk);border-radius:12px;padding:8px 10px;min-width:0}
+.kv span{display:block;font-size:12px;color:var(--muted)}
+.kv b{font-size:16px;display:block;overflow-wrap:anywhere}
+.maxin{display:flex;align-items:center;gap:8px}
+.maxin input[type=number]{width:96px;border:1px solid var(--line);background:var(--sunk);border-radius:10px;padding:10px;font-size:18px;text-align:center}
+.confirm{border:1px solid var(--accent);border-radius:12px;padding:10px;display:grid;gap:8px;background:var(--accent-soft)}
+details>summary{cursor:pointer;font-weight:600;min-height:32px}
+input[type=text],input[type=password],input[type=number],textarea,select{border:1px solid var(--line);background:var(--sunk);border-radius:12px;padding:12px;font-size:16px;width:100%}
+textarea{min-height:160px;font:13px/1.4 ui-monospace,Menlo,monospace}
+label.f{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* Woche */
+.weeks{display:grid;gap:6px}
+.wk{display:grid;grid-template-columns:64px repeat(7,minmax(0,1fr)) 46px;gap:4px;align-items:center}
+.wk .l{font-size:12px;color:var(--muted)}
+.wk i{display:block;aspect-ratio:1;border-radius:6px;background:var(--sunk);border:1px solid var(--line)}
+.wk i.on{background:var(--accent);border-color:var(--accent)}
+.wk i.today{outline:2px solid var(--ink);outline-offset:1px}
+.wk i.fut{opacity:.35}
+.wk .n{font-weight:700;text-align:right;font-size:14px}
+.wk .n.ok{color:var(--good)} .wk .n.lo{color:var(--bad)}
+.wk.head span{font-size:11px;color:var(--muted);text-align:center}
+.slist{display:grid;gap:8px}
+.ses{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.ses .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;z-index:60;max-width:calc(100% - 32px);font-size:15px}
+/* Trainingsmodus */
+.train{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px calc(env(safe-area-inset-bottom,0px) + 12px)}
+.tr-top{display:grid;gap:8px;max-width:640px;width:100%;margin:0 auto}
+.tr-top .row{flex-wrap:nowrap}
+.prog{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.tr-body{display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;max-width:640px;width:100%;margin:0 auto;overflow:auto;padding:8px 0}
+.tr-body .ename{font-size:clamp(26px,7vw,38px);font-weight:750;letter-spacing:-.01em}
+.tr-body .stage{font-size:17px;color:var(--muted)}
+.tr-body .target{font-size:20px;font-weight:650}
+.tr-body .cue{font-size:14px;color:var(--muted);max-width:520px}
+.huge{font-family:var(--num);font-size:clamp(84px,28vw,150px);font-weight:700;line-height:1;letter-spacing:-.03em}
+.huge.lo{color:var(--warn)} .huge.hi{color:var(--good)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:76px;height:76px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:34px;font-weight:600}
+.stepper .v{font-family:var(--num);font-size:clamp(70px,22vw,110px);font-weight:700;min-width:120px;line-height:1}
+.tr-act{display:grid;gap:10px;max-width:640px;width:100%;margin:0 auto}
+.ring{position:relative;width:min(72vw,300px);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
+.ring .c b{font-family:var(--num);font-size:clamp(56px,18vw,84px);line-height:1}
+.marks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sum-ex{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;text-align:left;width:100%}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar"><h1>OG-Plan</h1><span class="sync" id="syncState"></span></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="plan">Plan</button>
+    <button class="tab" role="tab" data-tab="week">Regelmäßigkeit</button>
+    <button class="tab" role="tab" data-tab="data">Daten</button>
+  </div>
+</div></header>
+<main class="wrap" id="main"></main>
+<div class="train" id="train" hidden></div>
+<div class="toast" id="toast" hidden></div>
+<script>
+/*CORE-START*/
+/* ============================================================
+   Kernlogik (ohne DOM) – Katalog, Rechenregeln, Ablauf, Sync-Merge, Export.
+   Quelle: Steven Low, Overcoming Gravity (1. Aufl.), Seitenangaben "S." = gedruckte Seite.
+   Alles mit A: true ist eine eigene Annahme, kein Buchwert.
+   ============================================================ */
+const OG = (() => {
+
+const CAT_LABEL = {warm:"Aufwärmen", skill:"Skill", push:"Drücken", pull:"Ziehen", legs:"Beine", finish:"Abschluss"};
+
+/* kind: reps = Wiederholungen, hold = statisch (Isometrie-Tabelle S. 74), ecc = exzentrisch (Tabelle S. 75),
+   skill = Balance-Skill (nach Gefühl, S. 247), endur = Halten mit Zielzeit (Plank), fixed = feste Vorgabe, timer/count = Aufwärmen */
+const S = (name, lvl, kind, p, extra={}) => ({name, lvl, kind, p, ...extra});
+
+const CATALOG = [
+  // ---------- Aufwärmen (S. 244–246) ----------
+  {id:"w-wrist", cat:"warm", name:"Handgelenke: Kreisen 15× je Richtung + Dehnen", fixed:{kind:"timer", sec:45}, p:"S. 244, 245", cue:"Kreisen in beide Richtungen, dann gebeugt und gestreckt am Boden dehnen."},
+  {id:"w-disl", cat:"warm", name:"Shoulder Dislocates (Band/Stab)", fixed:{kind:"timer", sec:45}, p:"S. 244, 245", cue:"Mit gestreckten Armen über den Kopf nach hinten und zurück."},
+  {id:"w-supp", cat:"warm", name:"Stütz mit gestreckten Armen (Barren/Ringe)", fixed:{kind:"timer", sec:90}, p:"S. 245", cue:"60–90 s gesamt, ruhig in mehreren Teilen. Aufhören bei starkem Zittern."},
+  {id:"w-ghang", cat:"warm", name:"German Hang", fixed:{kind:"count", text:"3–4 × kurz (max. 15 s)"}, p:"S. 245", cue:"Schulter an den Rand der Streckung bringen, nicht länger als ca. 15 s am Stück."},
+  {id:"w-burp", cat:"warm", name:"Burpees", fixed:{kind:"count", text:"15–20 am Stück"}, p:"S. 245", cue:"Nur zum Warmwerden, nicht ausbelasten."},
+
+  // ---------- Skill ----------
+  {id:"hs", cat:"skill", name:"Handstand", p:"S. 41, 276–287", stages:[
+    S("Wall Handstand (Bauch zur Wand)","L1–4","skill","S. 278"),
+    S("Freier Handstand","L5","skill","S. 282"),
+    S("Freier Handstand auf 4 Fingern","L6","skill","S. 283"),
+    S("Freier Handstand auf 3 Fingern","L7","skill","S. 286"),
+    S("Freier Handstand auf 2 Fingern","L8","skill","S. 286"),
+    S("Freier Handstand auf 1 Finger","L9","skill","S. 286"),
+    S("One Arm Handstand","L10","skill","S. 287")],
+    cue:"Konstanz zählt, nicht der Ausreißer (S. 276). Wand: ab 15–20 s frei balanciert zusätzlich freie Kick-ups, ab konstant >30 s nur noch frei (S. 279)."},
+  {id:"el", cat:"skill", name:"Elbow Lever", p:"S. 44, 487–490", stages:[
+    S("Two-Arm Elbow Lever","L5","skill","S. 487"),
+    S("Rings Two-Arm Elbow Lever","L6","skill","S. 488"),
+    S("One-Arm Straddle Elbow Lever","L7","skill","S. 489"),
+    S("One-Arm Straight-Body Elbow Lever","L8","skill","S. 490")],
+    cue:"Balance-Skill: Qualität vor Menge, aufhören wenn die Technik nachlässt (S. 247)."},
+  {id:"ls", cat:"skill", name:"L-Sit → V-Sit", p:"S. 41, 333–339", stages:[
+    S("Tuck L-Sit","L1","hold","S. 334"),
+    S("L-Sit, ein Bein gebeugt","L2","hold","S. 335"),
+    S("L-Sit","L3","hold","S. 336"),
+    S("Straddle L-Sit","L4","hold","S. 337"),
+    S("RTO L-Sit (Ringe nach außen)","L5","hold","S. 338"),
+    S("V-Sit 45°","L6","hold","S. 339"),
+    S("V-Sit 75°","L7","hold","S. 339"),
+    S("V-Sit 100°","L8","hold","S. 41")],
+    cue:"Schultern tief, Arme gesperrt. Kompression (Abschluss) unterstützt die Leiter (S. 83–84)."},
+
+  // ---------- Drücken ----------
+  {id:"hspu", cat:"push", name:"Handstand Pushups", p:"S. 41, 292", stages:[
+    S("Pike Headstand Pushup","L2","reps","S. 41"),
+    S("Box Headstand Pushup","L3","reps","S. 41"),
+    S("Wall Headstand Pushup","L4","reps","S. 41"),
+    S("Wall Handstand Pushup (volle Tiefe)","L5","reps","S. 41"),
+    S("Freier Headstand Pushup","L6","reps","S. 41"),
+    S("Freier Handstand Pushup","L7","reps","S. 41")],
+    cue:"Ellbogen nah am Körper, Körper straff, kein Hohlkreuz."},
+  {id:"dips", cat:"push", name:"Dips (Barren)", p:"S. 43, 457", stages:[
+    S("Jump Dips","L1","reps","S. 43"),
+    S("Dip-Exzentrik","L2","ecc","S. 43"),
+    S("Dips","L3","reps","S. 43"),
+    S("L-Dips","L4","reps","S. 43"),
+    S("45°-Dips","L5","reps","S. 43")],
+    cue:"Schultern unten, volle Tiefe. Wichtig für den Muscle-up (S. 475)."},
+  {id:"pu", cat:"push", name:"Pushups", p:"S. 43, 439", optional:true, stages:[
+    S("Pushup","L1","reps","S. 43"),
+    S("Diamond Pushup","L2","reps","S. 43"),
+    S("Ring Wide Pushup","L3","reps","S. 43"),
+    S("Ring Pushup","L4","reps","S. 43"),
+    S("RTO Pushup","L5","reps","S. 43"),
+    S("RTO Archer Pushup","L6","reps","S. 43"),
+    S("RTO Pseudo Planche Pushup 40°","L7","reps","S. 43")]},
+  {id:"pl", cat:"push", name:"Planche", p:"S. 43, 410", optional:true, stages:[
+    S("Frog Stand","L3","hold","S. 43"),
+    S("Straight-Arm Frog Stand","L4","hold","S. 43"),
+    S("Tuck Planche","L5","hold","S. 43"),
+    S("Advanced Tuck Planche","L6","hold","S. 43"),
+    S("Straddle Planche","L8","hold","S. 43")]},
+
+  // ---------- Ziehen ----------
+  {id:"mu", cat:"pull", name:"Muscle-up", p:"S. 44, 472–475", optional:true, stages:[
+    S("Muscle-up-Negatives (Ringe)","L3","ecc","S. 44"),
+    S("Kipping Muscle-up","L4","reps","S. 44"),
+    S("Muscle-up (Ringe)","L5","reps","S. 44"),
+    S("Muscle-up weit / ohne False Grip","L6","reps","S. 44"),
+    S("Strict Bar Muscle-up","L7","reps","S. 44")],
+    cue:"Voraussetzung: je 4–5 Pullups bis Brust zu den Ringen und tiefe Ring Dips (S. 475)."},
+  {id:"pull", cat:"pull", name:"Pullups", p:"S. 42, 374", stages:[
+    S("Jumping Pullups","L1","reps","S. 42"),
+    S("Pullup-Exzentrik","L2","ecc","S. 42"),
+    S("Pullups","L3","reps","S. 42"),
+    S("L-Pullups","L4","reps","S. 42"),
+    S("Pullover","L5","reps","S. 42")],
+    cue:"Brust zur Stange, Schultern aktiv."},
+  {id:"row", cat:"pull", name:"Rows (Ringe)", p:"S. 42, 369", stages:[
+    S("Ring Rows","L2","reps","S. 42"),
+    S("Wide Ring Rows","L3","reps","S. 42"),
+    S("Archer Ring Rows","L5","reps","S. 42"),
+    S("Straddle One-Arm Rows","L6","reps","S. 42"),
+    S("One-Arm Rows","L7","reps","S. 42")],
+    cue:"Körper gerade, Ringe zur Brust, Schulterblätter zurück."},
+  {id:"bl", cat:"pull", name:"Back Lever", p:"S. 42, 344", optional:true, stages:[
+    S("Tuck Back Lever","L3","hold","S. 42"),
+    S("Advanced Tuck Back Lever","L4","hold","S. 42"),
+    S("Straddle Back Lever","L5","hold","S. 42"),
+    S("Half Lay / 1 Bein Back Lever","L6","hold","S. 42"),
+    S("Full Back Lever","L7","hold","S. 42")]},
+  {id:"fl", cat:"pull", name:"Front Lever", p:"S. 42, 354", optional:true, stages:[
+    S("Tuck Front Lever","L4","hold","S. 42"),
+    S("Advanced Tuck Front Lever","L5","hold","S. 42"),
+    S("Straddle Front Lever","L6","hold","S. 42"),
+    S("Half Lay / 1 Bein Front Lever","L7","hold","S. 42"),
+    S("Full Front Lever","L8","hold","S. 42")]},
+
+  // ---------- Beine (Buch behandelt Beine nicht, S. 50 → komplette Leiter = Annahme) ----------
+  {id:"legs", cat:"legs", name:"Beine (Kniebeuge → Pistol)", p:"Annahme (Buch: S. 50 nicht behandelt)", A:true, stages:[
+    S("Kniebeuge","–","reps","Annahme"),
+    S("Split Squat","–","reps","Annahme"),
+    S("Bulgarian Split Squat","–","reps","Annahme"),
+    S("Pistol Squat assistiert (Türrahmen/Stange)","–","reps","Annahme"),
+    S("Pistol Squat","–","reps","Annahme")],
+    cue:"Gleiche Satz-/Wdh.-Regeln wie die Drück- und Zugübungen. Einbeinige Varianten: Wdh. pro Bein."},
+
+  // ---------- Abschluss ----------
+  {id:"comp", cat:"finish", name:"Kompression (Knie zum Gesicht)", fixed:{kind:"hold", sets:5, sec:10, restSec:30, restLabel:"Oberschenkelrückseite dehnen"}, p:"S. 83–84",
+    cue:"Arme gestreckt, Hände bei den Knien, Beine gestreckt, Knie mit dem Bauch Richtung Gesicht ziehen, 10 s halten. Dazwischen 30 s dehnen. Krämpfe sind normal."},
+  {id:"core", cat:"finish", name:"Plank → Ab Wheel", p:"S. 44, 493–494", stages:[
+    S("Plank – Ziel 25 s","L2","endur","S. 493", {goal:25}),
+    S("Plank – Ziel 60 s","L3","endur","S. 493", {goal:60}),
+    S("1-Arm-1-Bein-Plank","L4","endur","S. 493", {goal:25}),
+    S("Ab Wheel von den Knien","L5","reps","S. 494", {upAt:10}),
+    S("Ab Wheel auf Rampe","L6","reps","S. 494"),
+    S("Ab-Wheel-Exzentrik","L7","ecc","S. 494"),
+    S("Ab Wheel voll","L8","reps","S. 494")],
+    cue:"Körper gerade oder leicht gerundet, kein Durchhängen (S. 493). Statt Ab Wheel gehen tiefe Ringe (S. 494)."},
+  {id:"rh", cat:"finish", name:"Reverse Hyperextension", fixed:{kind:"reps", sets:2, reps:15, A:true}, p:"S. 84 (Übung); Sätze/Wdh. Annahme", cue:"Für den unteren Rücken, wenn keine Gewichte für die Beine genutzt werden (S. 84). Hohe Wdh. tun den Gelenken gut (S. 70)."},
+  {id:"str", cat:"finish", name:"Dehnen: Pike + Straddle", fixed:{kind:"timer", sec:120, A:true}, p:"S. 58, 90 (Ziel); Dauer Annahme", cue:"Ziel: Brust zu den Knien im Pike und Brust zum Boden im Straddle (S. 58, 90)."},
+];
+const byId = Object.fromEntries(CATALOG.map(e => [e.id, e]));
+const DEFAULT_ACTIVE = ["w-wrist","w-disl","w-supp","w-ghang","w-burp","hs","el","ls","hspu","dips","pull","row","legs","comp","core","rh","str"];
+
+/* ---------- Rechenregeln ---------- */
+// Isometrie-Tabelle S. 74 (Max-Haltezeit → Haltezeit-Bereich, Sätze)
+const ISO = [ {min:26, max:33, lo:16, hi:20, sets:3, book:"3–4"}, {min:19, max:25, lo:12, hi:16, sets:4, book:"4–5"},
+              {min:13, max:18, lo:9, hi:12, sets:4, book:"4–5"},   {min:8, max:12, lo:6, hi:8, sets:5, book:"5–6"} ];
+// Exzentrik-Tabelle S. 75
+const ECC = [ {min:15, max:20, lo:9, hi:12, sets:3, book:"3–4"}, {min:11, max:14, lo:7, hi:9, sets:3, book:"3–4"},
+              {min:7, max:10, lo:5, hi:6, sets:4, book:"4–5"},   {min:5, max:6, lo:3, hi:4, sets:4, book:"4–5"} ];
+
+function tableRow(tab, max){
+  for(const r of tab) if(max >= r.min) return {...r, over: max > tab[0].max};
+  return null;
+}
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+/* prescribe(ex, stageIdx, st, mode): was heute dran ist.
+   st = Fortschritt der Übung {stage, max:{idx:n}, target:{idx:n}, retest:{idx:bool}} */
+function prescribe(ex, st, mode="normal"){
+  if(ex.fixed){
+    const f = ex.fixed;
+    let r = {kind:f.kind, sets:f.sets||1, reps:f.reps, lo:f.sec, hi:f.sec, sec:f.sec, text:f.text, test:false, notes:[], A:!!f.A, src:ex.p};
+    if(f.kind === "hold"){ r.restSec = f.restSec; r.restLabel = f.restLabel; }
+    if(mode === "re1" && f.sets > 1) r.sets = Math.ceil(f.sets/2);
+    return r;
+  }
+  const idx = st.stage ?? 0, stage = ex.stages[idx], max = st.max?.[idx];
+  const kind = stage.kind, r = {kind, stageIdx:idx, stage, max, test:false, notes:[], A:false};
+  if(max == null || st.retest?.[idx]){
+    r.test = true; r.sets = 1;
+    r.notes.push(max == null ? "Kein Max für diese Stufe: ein Testsatz, das Ergebnis wird der neue Max (S. 104)." : "Zielbereich in allen Sätzen erreicht: Max neu testen (Testtag S. 89).");
+    if(max != null) r.oldMax = max;
+    r.goal = kind === "reps" ? "so viele saubere Wdh. wie möglich" : "so lange wie sauber möglich";
+    return r;
+  }
+  if(kind === "reps"){
+    let t = st.target?.[idx] ?? clamp(max - 1, 3, 10);
+    r.sets = 3; r.reps = t; r.book = "3×5–10, 3–5 Sätze (S. 73, 248)";
+    if(max < 3){ r.reps = Math.max(1, max); r.notes.push("Weniger als 3 Wdh.: Kompetenz für diese Stufe noch nicht erreicht (S. 35) – vorige Stufe oder Exzentrik nutzen."); }
+    const upAt = stage.upAt || 8;
+    r.up = {text: stage.upAt ? `3×${upAt} → nächste Stufe (S. 494)` : `3×8 (bis 10) → nächste Stufe testen, dort ≥3 saubere Wdh. (S. 89)`, test: v => v.length >= 3 && v.every(x => x >= upAt)};
+  } else if(kind === "hold"){
+    const row = tableRow(ISO, max);
+    if(row){ r.sets = row.sets; r.lo = row.lo; r.hi = row.hi; r.book = `${row.book} Sätze à ${row.lo}–${row.hi} s (S. 74)`; if(row.over) r.notes.push("Max über der Tabelle (>33 s): nächste Stufe testen (S. 90)."); }
+    else { r.sets = 6; r.lo = Math.max(2, Math.round(max*0.6)); r.hi = Math.max(r.lo, Math.round(max*0.7)); r.A = true; r.book = "Max < 8 s: nicht in der Tabelle";
+      r.notes.push("Annahme: 6 × 60–70 % des Max. Unter 6 s ist die Stufe noch nicht sicher (S. 35) – ggf. vorige Stufe."); }
+    r.up = {text:"Max ≥ 25 s → nächste Stufe testen, dort ≥ 6 s (S. 35, 90)", test:(v, m) => (m ?? 0) >= 25};
+  } else if(kind === "ecc"){
+    const row = tableRow(ECC, max);
+    if(row){ r.sets = row.sets; r.lo = row.lo; r.hi = row.hi; r.book = `${row.book} Sätze à ${row.lo}–${row.hi} s (S. 75)`; if(row.over) r.notes.push("Über der Tabelle (>20 s): nächste Stufe testen."); }
+    else { r.sets = 4; r.lo = Math.max(1, max - 2); r.hi = Math.max(r.lo, max - 1); r.A = true; r.book = "Max < 5 s: nicht in der Tabelle";
+      r.notes.push("Annahme: 4 Sätze knapp unter dem Max. Unter 3 s exzentrisch fehlt die Kompetenz (S. 35)."); }
+    r.up = {text:"Exzentrik ≥ 15 s → nächste Stufe testen, dort ≥ 3 Wdh. (Schwelle: Annahme; Kompetenz S. 35)", test:(v, m) => (m ?? 0) >= 15, A:true};
+  } else if(kind === "skill"){
+    r.sets = 5; r.lo = Math.max(5, Math.round(max*0.6)); r.hi = 30; r.A = true;
+    r.book = "Skill nach Gefühl, aufhören wenn die Qualität sinkt (S. 247)";
+    r.notes.push("Annahme: 5 Versuche. Untergrenze = konstante Haltezeit (mind. 5 s, Kompetenz S. 35), Obergrenze 30 s.");
+    r.up = {text: idx === 0 ? "Konstant > 30 s an der Wand → nur noch frei üben (S. 279)" : "Alle Versuche ≥ 30 s → nächste Stufe (Schwelle: Annahme)", test:v => v.length >= 3 && v.every(x => x >= 30), A: idx !== 0};
+  } else if(kind === "endur"){
+    r.sets = 3; r.lo = Math.max(5, Math.round(max*0.6)); r.hi = Math.max(r.lo, Math.round(max*0.7)); r.A = true;
+    r.book = `Stufenziel ${stage.goal} s (S. 493)`;
+    r.notes.push("Annahme: 3 Sätze à 60–70 % des Max.");
+    r.up = {text:`Max ≥ ${stage.goal} s → nächste Stufe (S. 493)`, test:(v, m) => (m ?? 0) >= stage.goal};
+  }
+  // Modus-Anpassungen
+  if(mode === "re1"){ r.sets = Math.ceil(r.sets/2); if(r.reps) r.reps = Math.max(1, r.reps - 2); if(r.lo){ r.lo = Math.max(1, Math.round(r.lo*0.7)); r.hi = Math.max(r.lo, Math.round(r.hi*0.7)); } r.A = true; }
+  if(mode === "re2"){ if(r.reps) r.reps = Math.max(1, r.reps - 1); if(r.lo){ r.lo = Math.max(1, Math.round(r.lo*0.85)); r.hi = Math.max(r.lo, Math.round(r.hi*0.85)); } r.A = true; }
+  if(mode === "deload"){ r.sets = Math.min(r.sets, 2); }
+  return r;
+}
+
+/* ---------- Ablauf einer Einheit ---------- */
+const DEFAULT_SETTINGS = {mode:"normal", weeklyTarget:3, restPair:150, restSingle:240, restSkill:60, restFinish:60, cycleStart:null, updatedAt:0};
+
+function activeList(data){
+  const act = data.active || DEFAULT_ACTIVE;
+  return CATALOG.filter(e => act.includes(e.id));
+}
+
+/* Plan: Reihenfolge Aufwärmen → Skill → Kraft (Paare Drücken/Ziehen) → Beine → Abschluss (S. 45–46, 60–61, 78–79) */
+function planBlocks(data){
+  const mode = data.settings.mode, list = activeList(data);
+  let push = list.filter(e => e.cat === "push"), pull = list.filter(e => e.cat === "pull");
+  let warm = list.filter(e => e.cat === "warm"), skill = list.filter(e => e.cat === "skill"), legs = list.filter(e => e.cat === "legs"), finish = list.filter(e => e.cat === "finish");
+  if(mode === "deload"){
+    // S. 103–104: je eine Übung Drücken/Ziehen/Beine, 1–2 Sätze; isometrische Kraftübungen raus, Skill + Prehab bleiben
+    const dyn = e => !e.stages || e.stages[(data.ex[e.id]?.stage)||0].kind !== "hold";
+    push = push.filter(dyn).slice(0,1); pull = pull.filter(dyn).slice(0,1); legs = legs.slice(0,1);
+    finish = finish.filter(e => e.id === "comp" || e.id === "str");
+  }
+  const pairs = [];
+  for(let i = 0; i < Math.max(push.length, pull.length); i++) pairs.push([push[i], pull[i]].filter(Boolean));
+  return {warm, skill, pairs, legs, finish};
+}
+
+function stOf(data, id){ return data.ex[id] || (data.ex[id] = {stage:0, max:{}, target:{}, retest:{}, updatedAt:0}); }
+
+/* buildSteps: Satz für Satz, mit Pausen. Paare werden abwechselnd ausgeführt (A1, B1, A2, B2 …). */
+function buildSteps(data){
+  const s = data.settings, mode = s.mode, B = planBlocks(data), steps = [];
+  const setStep = (ex, rx, n, rest, restLabel) => ({t:"set", exId:ex.id, name:ex.name, stageIdx:rx.stageIdx, stageName:rx.stage?.name, kind:rx.kind, n, of:rx.sets, test:rx.test,
+      reps:rx.reps, lo:rx.lo, hi:rx.hi, sec:rx.sec, text:rx.text, goal:rx.goal, rest, restLabel: restLabel || rx.restLabel || "Pause"});
+  for(const ex of B.warm){ const rx = prescribe(ex, {}, mode); steps.push(setStep(ex, rx, 1, 0)); }
+  for(const ex of B.skill){ const rx = prescribe(ex, stOf(data, ex.id), mode); for(let i=1;i<=rx.sets;i++) steps.push(setStep(ex, rx, i, rx.test ? 180 : s.restSkill)); }
+  for(const pair of B.pairs){
+    const rxs = pair.map(ex => prescribe(ex, stOf(data, ex.id), mode)), n = Math.max(...rxs.map(r => r.sets));
+    for(let i=1;i<=n;i++) pair.forEach((ex, j) => { const rx = rxs[j]; if(i <= rx.sets) steps.push(setStep(ex, rx, i, pair.length > 1 ? s.restPair : s.restSingle, pair.length > 1 ? `Pause (Paar mit ${pair[1-j].name})` : "Pause")); });
+  }
+  for(const ex of B.legs){ const rx = prescribe(ex, stOf(data, ex.id), mode); for(let i=1;i<=rx.sets;i++) steps.push(setStep(ex, rx, i, s.restSingle)); }
+  for(const ex of B.finish){ const rx = prescribe(ex, stOf(data, ex.id), mode); for(let i=1;i<=rx.sets;i++) steps.push(setStep(ex, rx, i, rx.restSec ?? (rx.kind === "timer" ? 0 : s.restFinish), rx.restLabel)); }
+  // keine Pause nach dem letzten Schritt
+  if(steps.length) steps[steps.length-1].rest = 0;
+  return steps;
+}
+
+/* ---------- Auswertung & Fortschritt ---------- */
+const sum = a => a.reduce((x,y) => x + (+y||0), 0);
+
+/* applySession: speichert Testsätze als Max und steigert das Ziel (Lineare Progression S. 89). */
+function applySession(data, ses){
+  const res = [];
+  for(const it of ses.items){
+    const ex = byId[it.exId]; if(!ex || ex.fixed || !it.values.length) continue;
+    const st = stOf(data, it.exId), idx = it.stageIdx, vals = it.values.map(Number);
+    const out = {exId:it.exId, name:ex.name, stageIdx:idx, stageName:ex.stages[idx].name, vals, test:it.test, up:false, notes:[]};
+    if(it.test){
+      const best = Math.max(...vals);
+      st.max[idx] = best; delete st.target[idx]; delete st.retest[idx];
+      out.notes.push(`Neuer Max: ${best} ${unitOf(it.kind)}`);
+    } else if(ses.mode === "normal"){
+      const rx = prescribe(ex, st, "normal");
+      if(it.kind === "reps"){
+        if(vals.every(v => v >= rx.reps) && vals.length >= rx.sets){ st.target[idx] = Math.min(10, rx.reps + 1); out.notes.push(`Alle Sätze geschafft → nächstes Mal ${st.target[idx]} Wdh. (S. 89)`); }
+      } else if(it.kind === "skill"){
+        const best = Math.max(...vals); if(best > (st.max[idx] ?? 0)){ st.max[idx] = best; out.notes.push(`Bester Versuch ${best} s = neuer Max`); }
+      } else if(rx.hi && vals.length >= rx.sets && vals.every(v => v >= rx.hi)){
+        st.retest[idx] = true; out.notes.push("Obergrenze in allen Sätzen erreicht → nächstes Mal Max neu testen");
+      }
+    }
+    const rx2 = prescribe(ex, {...st, retest:{}}, "normal");
+    if(rx2.up && rx2.up.test(vals, st.max[idx]) && idx < ex.stages.length - 1){ out.up = true; out.upText = rx2.up.text; }
+    st.updatedAt = Date.now();
+    res.push(out);
+  }
+  return res;
+}
+
+/* Verlauf einer Übung (nur Arbeitssätze, nicht Test), älteste zuerst */
+function history(data, exId){
+  return data.sessions.filter(s => !s.manual).sort((a,b) => a.date.localeCompare(b.date))
+    .flatMap(s => s.items.filter(i => i.exId === exId && i.values.length).map(i => ({date:s.date, mode:s.mode, sesId:s.id, ...i})));
+}
+function score(e){ return (e.stageIdx||0)*10000 + (e.test ? Math.max(...e.values.map(Number)) * 3 : sum(e.values)); }
+
+/* Stagnation: 3 Einheiten in Folge ohne Verbesserung gegenüber dem bisher besten Wert (Buch: 1 Woche ohne Fortschritt = Plateau, S. 90; 3 Einheiten ≈ 1 Woche bei 3×/Woche = Annahme) */
+function stagnation(data, exId){
+  const h = history(data, exId).filter(e => e.mode === "normal");
+  if(h.length < 4) return null;
+  let best = score(h[0]), since = 0;
+  for(const e of h.slice(1)){ const sc = score(e); if(sc > best){ best = sc; since = 0; } else since++; }
+  if(since < 3) return null;
+  const steps = ["Steigere die Wdh. nur noch alle 2 Einheiten", "Leicht/Schwer-Wechsel, Steigerung alle 2 Einheiten", "Steigerung alle 3 Einheiten", "DUP bzw. Leicht/Schwer über 3 Einheiten"];
+  const k = Math.min(steps.length - 1, Math.floor((since - 3) / 3));
+  return {since, text:`${since} Einheiten ohne Fortschritt. Nächster Schritt laut Hierarchie (S. 273): ${steps[k]}.`};
+}
+function globalAdvice(data, now = new Date()){
+  const out = [], s = data.settings;
+  const strength = activeList(data).filter(e => e.stages && ["push","pull","legs","skill"].includes(e.cat));
+  const stag = strength.filter(e => stagnation(data, e.id));
+  if(strength.length && stag.length === strength.length) out.push({lvl:"warn", text:"Alle Übungen stagnieren: Plateau → Zyklus beenden, Deload-Woche, danach Max testen (S. 90, 103–104)."});
+  else if(stag.length) out.push({lvl:"info", text:`Stagnation bei: ${stag.map(e => e.name).join(", ")}.`});
+  if(s.cycleStart){
+    const wk = Math.floor((now - new Date(s.cycleStart)) / (7*864e5));
+    if(wk >= 8) out.push({lvl:"warn", text:`Zyklus läuft seit ${wk} Wochen: nach 4–8 Wochen Deload-Woche einplanen (S. 68, 90).`});
+  }
+  const last = data.sessions.filter(x => !x.manual || true).map(x => x.date).sort().pop();
+  if(last){ const gap = Math.floor((now - new Date(last)) / 864e5); if(gap >= 7 && s.mode === "normal") out.push({lvl:"info", text:`${gap} Tage Pause: Modus „Wiedereinstieg Woche 1“ wählen (Annahme).`}); }
+  return out;
+}
+
+/* ---------- Woche / Regelmäßigkeit ---------- */
+function localKey(d){ d = new Date(d); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+function mondayOf(d){ d = new Date(d); d.setHours(0,0,0,0); const k = (d.getDay()+6)%7; d.setDate(d.getDate()-k); return d; }
+function weekGrid(data, now = new Date(), weeks = 8){
+  const days = {}; data.sessions.forEach(s => { const k = localKey(s.date); days[k] = (days[k]||0) + 1; });
+  const m0 = mondayOf(now), rows = [];
+  for(let w = 0; w < weeks; w++){
+    const m = new Date(m0); m.setDate(m.getDate() - 7*w);
+    const cells = []; let n = 0;
+    for(let d = 0; d < 7; d++){ const x = new Date(m); x.setDate(x.getDate()+d); const k = localKey(x); const c = days[k]||0; n += c; cells.push({k, c, future: x > now, today: k === localKey(now)}); }
+    rows.push({start:localKey(m), cells, n});
+  }
+  return rows;
+}
+
+/* ---------- Sync: Zusammenführen ohne Datenverlust ---------- */
+function emptyData(){ return {v:1, settings:{...DEFAULT_SETTINGS}, active:null, activeAt:0, ex:{}, sessions:[], tomb:{}}; }
+function normalize(d){
+  const e = emptyData(); d = d || {};
+  return {v:1, settings:{...e.settings, ...(d.settings||{})}, active:d.active || null, activeAt:d.activeAt||0, ex:d.ex||{}, sessions:Array.isArray(d.sessions) ? d.sessions : [], tomb:d.tomb||{}};
+}
+function merge(a, b){
+  a = normalize(a); b = normalize(b);
+  const tomb = {...a.tomb}; for(const [k,v] of Object.entries(b.tomb)) tomb[k] = Math.max(tomb[k]||0, v);
+  const map = {};
+  for(const s of [...a.sessions, ...b.sessions]){ if(tomb[s.id]) continue; const o = map[s.id]; if(!o || (s.updatedAt||0) > (o.updatedAt||0)) map[s.id] = s; }
+  const ex = {...a.ex};
+  for(const [k,v] of Object.entries(b.ex)) if(!ex[k] || (v.updatedAt||0) > (ex[k].updatedAt||0)) ex[k] = v;
+  const settings = (b.settings.updatedAt||0) > (a.settings.updatedAt||0) ? b.settings : a.settings;
+  const newerAct = (b.activeAt||0) > (a.activeAt||0);
+  return {v:1, settings, active: newerAct ? b.active : a.active, activeAt: Math.max(a.activeAt, b.activeAt), ex, tomb,
+    sessions: Object.values(map).sort((x,y) => y.date.localeCompare(x.date))};
+}
+
+/* ---------- Export für Claude (Markdown) ---------- */
+function unitOf(kind){ return kind === "reps" ? "Wdh." : "s"; }
+const MODE_LABEL = {normal:"Normal", re1:"Wiedereinstieg Woche 1", re2:"Wiedereinstieg Woche 2", deload:"Deload"};
+function fmtRx(rx){
+  if(rx.test) return `Testsatz (${rx.goal})`;
+  if(rx.kind === "reps") return `${rx.sets}×${rx.reps} Wdh.`;
+  if(rx.kind === "timer") return `${rx.sec} s`;
+  if(rx.kind === "count") return rx.text;
+  if(rx.kind === "hold" && rx.sec) return `${rx.sets}×${rx.sec} s`;
+  return `${rx.sets}×${rx.lo}${rx.hi !== rx.lo ? "–"+rx.hi : ""} s`;
+}
+function exportMd(data, now = new Date()){
+  const L = [], d = localKey(now);
+  L.push(`# Calisthenics-Stand (${d})`, "", `Modus: ${MODE_LABEL[data.settings.mode]} · Soll: ${data.settings.weeklyTarget}×/Woche (S. 89)` + (data.settings.cycleStart ? ` · Zyklus seit ${localKey(data.settings.cycleStart)}` : ""), "");
+  L.push("## Aktuelle Stufen, Max und Ziele", "", "| Übung | Stufe | Level | Max | Heute | Aufstiegsziel |", "|---|---|---|---|---|---|");
+  for(const ex of activeList(data).filter(e => e.stages)){
+    const st = stOf(data, ex.id), rx = prescribe(ex, st, "normal"), stg = ex.stages[st.stage||0], mx = st.max?.[st.stage||0];
+    L.push(`| ${ex.name} | ${stg.name} | ${stg.lvl} | ${mx == null ? "–" : mx + " " + unitOf(stg.kind)} | ${fmtRx(rx)} | ${rx.up ? rx.up.text : "–"} |`);
+  }
+  L.push("", "## Einheiten pro Woche (letzte 8 Wochen)", "", "| Woche ab | Einheiten | Soll |", "|---|---|---|");
+  for(const w of weekGrid(data, now)) L.push(`| ${w.start} | ${w.n} | ${data.settings.weeklyTarget} |`);
+  const dates = [...new Set(data.sessions.map(s => localKey(s.date)))].sort();
+  const gaps = []; for(let i = 1; i < dates.length; i++){ const g = Math.round((new Date(dates[i]) - new Date(dates[i-1])) / 864e5); if(g >= 7) gaps.push(`${dates[i-1]} → ${dates[i]} (${g} Tage)`); }
+  if(dates.length){ const g = Math.round((new Date(d) - new Date(dates[dates.length-1])) / 864e5); if(g >= 7) gaps.push(`${dates[dates.length-1]} → heute (${g} Tage)`); }
+  L.push("", "## Pausen ≥ 7 Tage", "", gaps.length ? gaps.map(x => "- " + x).join("\n") : "- keine");
+  L.push("", "## Verlauf pro Übung");
+  for(const ex of CATALOG.filter(e => e.stages)){
+    const h = history(data, ex.id); if(!h.length) continue;
+    L.push("", `### ${ex.name}`, "", "| Datum | Stufe | Werte | Test | Modus |", "|---|---|---|---|---|");
+    for(const e of h) L.push(`| ${localKey(e.date)} | ${ex.stages[e.stageIdx]?.name || "?"} | ${e.values.join(" / ")} ${unitOf(e.kind)} | ${e.test ? "ja" : ""} | ${MODE_LABEL[e.mode]||e.mode} |`);
+    const sg = stagnation(data, ex.id); if(sg) L.push("", `Stagnation: ${sg.text}`);
+  }
+  // Einheiten ohne Fortschritt: keine Übung besser als beim letzten Mal
+  const noProg = [], last = {};
+  for(const s of data.sessions.filter(x => !x.manual).sort((a,b) => a.date.localeCompare(b.date))){
+    let any = false, cmp = false;
+    for(const it of s.items.filter(i => i.values.length && byId[i.exId]?.stages)){
+      const sc = score(it), p = last[it.exId]; if(p != null){ cmp = true; if(sc > p) any = true; } last[it.exId] = Math.max(p ?? -1, sc);
+    }
+    if(cmp && !any) noProg.push(`${localKey(s.date)} (${MODE_LABEL[s.mode]||s.mode})`);
+  }
+  L.push("", "## Einheiten ohne Fortschritt", "", noProg.length ? noProg.map(x => "- " + x).join("\n") : "- keine");
+  const manual = data.sessions.filter(s => s.manual).length;
+  if(manual) L.push("", `Hinweis: ${manual} Einheit(en) ohne Trainingsmodus eingetragen (ohne Satzdaten).`);
+  const raw = {...normalize(data)};
+  L.push("", "## Rohdaten (JSON)", "", "```json", JSON.stringify(raw, null, 1), "```", "");
+  return L.join("\n");
+}
+
+return {CATALOG, byId, CAT_LABEL, DEFAULT_ACTIVE, DEFAULT_SETTINGS, ISO, ECC, MODE_LABEL, prescribe, planBlocks, buildSteps, applySession, history, stagnation, globalAdvice,
+  weekGrid, merge, normalize, emptyData, exportMd, unitOf, fmtRx, localKey, stOf, activeList};
+})();
+
+/*CORE-END*/
+
+</script>
+<script>
+/* ============================================================ UI ============================================================ */
+const KEY = "ogplan-data", KEY_CUR = "ogplan-current", KEY_SYNC = "ogplan-sync", KEY_TAB = "ogplan-tab", GIST_FILE = "calisthenics-data.json";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const mmss = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; };
+const dFmt = d => new Intl.DateTimeFormat("de-AT", {weekday:"short", day:"numeric", month:"short"}).format(new Date(d));
+const ls = {get(k, f){ try{ const v = localStorage.getItem(k); return v == null ? f : JSON.parse(v); }catch(e){ return f; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ toast("Speichern im Browser fehlgeschlagen"); } }, del(k){ try{ localStorage.removeItem(k); }catch(e){} }};
+
+let data = OG.normalize(ls.get(KEY, null));
+let tab = ls.get(KEY_TAB, "plan");
+let ui = {confirm:null, exportMd:"", delArm:null, open:{}};
+let undoStack = [];
+
+function save(opts = {}){ ls.set(KEY, data); if(!opts.noSync) scheduleSync(); }
+function touchSettings(){ data.settings.updatedAt = Date.now(); }
+function touchEx(id){ OG.stOf(data, id).updatedAt = Date.now(); }
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
+
+/* ---------------- Rendering ---------------- */
+function render(){
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  const m = $("#main");
+  m.innerHTML = tab === "plan" ? renderPlan() : tab === "week" ? renderWeek() : renderData();
+  renderSyncState();
+}
+
+function restFor(step){ return step.rest; }
+function rxSummary(rx){ return OG.fmtRx(rx); }
+
+function exCard(ex, opts = {}){
+  const st = OG.stOf(data, ex.id), mode = data.settings.mode;
+  if(ex.fixed){
+    const rx = OG.prescribe(ex, st, mode);
+    return `<div class="card ex"><div class="ex-h"><div class="t"><h3>${esc(ex.name)}</h3><div class="small muted">${esc(ex.p)}</div></div>
+      ${rx.A ? '<span class="tag a">Annahme</span>' : ""}${toggleBtn(ex)}</div>
+      <div class="rx"><div class="kv"><span>Vorgabe</span><b>${esc(OG.fmtRx(rx))}</b></div>${rx.restSec ? `<div class="kv"><span>Dazwischen</span><b>${rx.restSec} s ${esc(rx.restLabel)}</b></div>` : ""}</div>
+      ${ex.cue ? `<div class="small muted">${esc(ex.cue)}</div>` : ""}</div>`;
+  }
+  const idx = st.stage || 0, stg = ex.stages[idx], rx = OG.prescribe(ex, st, mode), mx = st.max?.[idx];
+  const rest = opts.rest ?? (ex.cat === "skill" ? data.settings.restSkill : ex.cat === "finish" ? data.settings.restFinish : data.settings.restSingle);
+  const sg = OG.stagnation(data, ex.id);
+  const conf = ui.confirm && ui.confirm.exId === ex.id ? `<div class="confirm"><div>Auf <b>${esc(ex.stages[ui.confirm.to].name)}</b> wechseln? Der Max wird für diese Stufe neu getestet.</div>
+      <div class="row"><button class="btn sm primary" data-a="stageok">Wechseln</button><button class="btn sm" data-a="stageno">Abbrechen</button></div></div>` : "";
+  return `<div class="card ex" id="ex-${ex.id}">
+    <div class="ex-h"><div class="t"><h3>${esc(ex.name)}</h3><div class="small muted">${esc(ex.p)}</div></div>${ex.A ? '<span class="tag a">Annahme</span>' : ""}${toggleBtn(ex)}</div>
+    <div class="ladder">${ex.stages.map((s, i) => `<button data-a="stage" data-ex="${ex.id}" data-i="${i}" class="${i === idx ? "cur" : i < idx ? "done" : ""}" aria-pressed="${i === idx}"><b>${esc(s.lvl)}</b>${esc(s.name)}</button>`).join("")}</div>
+    ${conf}
+    <div class="row"><div class="maxin"><span class="small muted">Max</span><input type="number" inputmode="numeric" min="0" step="1" value="${mx ?? ""}" placeholder="–" data-a="max" data-ex="${ex.id}" aria-label="Max ${esc(ex.name)}"><span class="small muted">${OG.unitOf(stg.kind)}</span></div>
+      <span class="tag lvl">${esc(stg.lvl)}</span><span class="small muted">${esc(stg.p)}</span></div>
+    <div class="rx">
+      <div class="kv"><span>Heute</span><b>${esc(rxSummary(rx))}</b></div>
+      <div class="kv"><span>Pause</span><b>${rx.test ? "–" : mmss(rest)}</b></div>
+      ${rx.up ? `<div class="kv" style="grid-column:1/-1"><span>Aufstiegsziel${rx.up.A ? " (teils Annahme)" : ""}</span><b style="font-size:15px">${esc(rx.up.text)}</b></div>` : ""}
+    </div>
+    ${rx.book ? `<div class="small muted">Buch: ${esc(rx.book)}</div>` : ""}
+    ${rx.notes.map(n => `<div class="note ${n.includes("Annahme") ? "" : ""}">${rx.A && n.includes("Annahme") ? '<span class="tag a">Annahme</span> ' : ""}${esc(n)}</div>`).join("")}
+    ${mode === "re1" || mode === "re2" ? `<div class="note"><span class="tag a">Annahme</span> ${mode === "re1" ? "Wiedereinstieg Woche 1: halbe Sätze, 2 Wdh. weniger, Haltezeiten 70 %." : "Wiedereinstieg Woche 2: volle Sätze, 1 Wdh. weniger, Haltezeiten 85 %."}</div>` : ""}
+    ${sg ? `<div class="note warn">${esc(sg.text)}</div>` : ""}
+    ${ex.cue ? `<div class="small muted">${esc(ex.cue)}</div>` : ""}
+  </div>`;
+}
+function toggleBtn(ex){ return `<button class="btn sm ghost" data-a="deact" data-ex="${ex.id}" aria-label="${esc(ex.name)} aus dem Plan nehmen" title="Aus dem Plan nehmen">✕</button>`; }
+
+function renderPlan(){
+  const s = data.settings, B = OG.planBlocks(data), act = data.active || OG.DEFAULT_ACTIVE;
+  const cur = ls.get(KEY_CUR, null);
+  const advice = OG.globalAdvice(data);
+  const modes = Object.entries(OG.MODE_LABEL).map(([k, v]) => `<button data-a="mode" data-m="${k}" aria-pressed="${s.mode === k}">${v}</button>`).join("");
+  const nPush = OG.activeList(data).filter(e => e.cat === "push").length, nPull = OG.activeList(data).filter(e => e.cat === "pull").length;
+  const mu = OG.byId.mu, pst = OG.stOf(data, "pull"), dst = OG.stOf(data, "dips");
+  const muReady = !act.includes("mu") && (pst.stage||0) >= 2 && (pst.max?.[pst.stage] ?? 0) >= 5 && (dst.stage||0) >= 2 && (dst.max?.[dst.stage] ?? 0) >= 5;
+  const inactive = OG.CATALOG.filter(e => !act.includes(e.id));
+  let h = `${cur ? `<div class="card" style="border-color:var(--accent)"><h2>Training unterbrochen</h2><div class="muted">Begonnen ${dFmt(cur.start)}, Schritt ${cur.i + 1} von ${cur.steps.length}.</div>
+      <div class="row"><button class="btn primary" data-a="resume">Fortsetzen</button><button class="btn" data-a="finishcur">Beenden &amp; auswerten</button><button class="btn ghost" data-a="dropcur">Verwerfen</button></div></div>` : ""}
+    <div class="card"><h2>Modus</h2><div class="seg">${modes}</div>
+      <div class="small muted">${s.mode === "deload" ? "Deload (S. 103–104): 1–2 Einheiten diese Woche, je eine Drück-, Zug- und Beinübung mit 1–2 Sätzen, Skill und Beweglichkeit bleiben. Am Ende der Woche Max testen." :
+        s.mode === "normal" ? "Normal: 3× pro Woche Ganzkörper, z. B. Mo/Mi/Fr (S. 89)." : "Wiedereinstieg nach Pause – vom Buch nicht vorgegeben, Zahlen sind Annahmen. Danach zurück auf „Normal“."}</div>
+      <button class="btn primary big" data-a="start">Training starten</button></div>
+    ${advice.map(a => `<div class="note ${a.lvl === "warn" ? "warn" : ""}">${esc(a.text)}</div>`).join("")}
+    ${muReady ? `<div class="note good">Muscle-up-Voraussetzung erreicht (je ≥5 Pullups und Dips, S. 475). <button class="btn sm" data-a="act" data-ex="mu">Muscle-up in den Plan</button></div>` : ""}
+    ${nPush > 2 || nPull > 2 ? `<div class="note warn">Mehr als 2 Drück- oder Zugübungen. Das Buch empfiehlt 2 + 2 (S. 49, 73), 3 nur wenn der Fortschritt bleibt (S. 250).</div>` : ""}`;
+  h += `<div class="block-h"><h2>1 · Aufwärmen · ca. 5 min</h2><span class="small muted">S. 244–246</span></div>` + B.warm.map(e => exCard(e)).join("");
+  h += `<div class="block-h"><h2>2 · Skill</h2><span class="small muted">frisch, nach Gefühl · S. 247</span></div>` + B.skill.map(e => exCard(e, {rest:s.restSkill})).join("");
+  h += `<div class="block-h"><h2>3 · Kraft</h2><span class="small muted">Paare Drücken ⇄ Ziehen · S. 78–79</span></div>`;
+  B.pairs.forEach((p, i) => {
+    h += p.length > 1 ? `<div class="pairbox"><div class="lbl">Paar ${"ABCD"[i]} · Supersatz abwechselnd, Pause halbiert auf ${mmss(s.restPair)} (S. 78–79)</div>${p.map(e => exCard(e, {rest:s.restPair})).join("")}</div>` : p.map(e => exCard(e)).join("");
+  });
+  h += `<div class="block-h"><h2>4 · Beine</h2><span class="small muted">Buch: nicht behandelt (S. 50)</span></div>` + B.legs.map(e => exCard(e)).join("");
+  h += `<div class="block-h"><h2>5 · Abschluss</h2><span class="small muted">Core, Prehab, Dehnen · S. 61–62, 83–84</span></div>` + B.finish.map(e => exCard(e, {rest:s.restFinish})).join("");
+  if(inactive.length) h += `<details class="card"><summary>Weitere Übungen (${inactive.length})</summary><div class="slist">${inactive.map(e => `<div class="row" style="justify-content:space-between"><span>${esc(e.name)} <span class="small muted">${esc(OG.CAT_LABEL[e.cat])} · ${esc(e.p)}</span></span><button class="btn sm" data-a="act" data-ex="${e.id}">Hinzufügen</button></div>`).join("")}</div></details>`;
+  return h;
+}
+
+function renderWeek(){
+  const g = OG.weekGrid(data), tgt = data.settings.weeklyTarget;
+  const head = `<div class="wk head"><span></span>${["Mo","Di","Mi","Do","Fr","Sa","So"].map(d => `<span>${d}</span>`).join("")}<span></span></div>`;
+  const rows = g.map(w => `<div class="wk"><span class="l">${w.start.slice(8)}.${w.start.slice(5,7)}.</span>${w.cells.map(c => `<i class="${c.c ? "on" : ""} ${c.today ? "today" : ""} ${c.future ? "fut" : ""}" title="${c.k}${c.c ? ": " + c.c + " Einheit(en)" : ""}"></i>`).join("")}<span class="n ${w.n >= tgt ? "ok" : w.cells.some(c => c.future) ? "" : "lo"}">${w.n}/${tgt}</span></div>`).join("");
+  const done = g.filter(w => !w.cells.some(c => c.future)), hit = done.filter(w => w.n >= tgt).length;
+  const ses = data.sessions.slice().sort((a,b) => b.date.localeCompare(a.date)).slice(0, 40);
+  return `<div class="card"><h2>Letzte 8 Wochen</h2><div class="small muted">Soll ${tgt}× pro Woche (S. 89). Konstanz ist der Schlüssel (S. 91).</div>
+      <div class="weeks">${head}${rows}</div><div class="small">${hit} von ${done.length} abgeschlossenen Wochen erreicht.</div>
+      <div class="row"><button class="btn" data-a="manual">+ Einheit ohne Trainingsmodus</button><button class="btn ghost" data-a="undo" ${undoStack.length ? "" : "disabled"}>↶ Rückgängig</button></div></div>
+    <div class="card"><h2>Einheiten</h2>${ses.length ? `<div class="slist">${ses.map(sesRow).join("")}</div>` : '<div class="muted">Noch keine Einheit.</div>'}</div>`;
+}
+function sesRow(x){
+  const armed = ui.delArm === x.id;
+  const items = (x.items||[]).filter(i => i.values?.length && OG.byId[i.exId]?.stages);
+  return `<div class="ses"><div class="top"><b>${dFmt(x.date)}</b><span class="small muted">${x.manual ? "ohne Trainingsmodus" : (OG.MODE_LABEL[x.mode]||"") + (x.durationSec ? " · " + Math.round(x.durationSec/60) + " min" : "")}</span></div>
+    ${items.length ? `<div class="small">${items.map(i => `${esc(OG.byId[i.exId].name)}: ${i.values.join("/")} ${OG.unitOf(i.kind)}${i.test ? " (Test)" : ""}`).join(" · ")}</div>` : ""}
+    <div><button class="btn sm ${armed ? "danger" : "ghost"}" data-a="delses" data-id="${x.id}">${armed ? "Wirklich löschen?" : "Löschen"}</button></div></div>`;
+}
+
+function renderData(){
+  const sy = ls.get(KEY_SYNC, {}), s = data.settings;
+  return `<div class="card"><h2>Sync über GitHub Gist</h2>
+      <div class="small muted">Classic Token mit nur dem Recht „gist“. Der Token bleibt nur auf diesem Gerät.</div>
+      <label class="f">Token<input type="password" id="tok" autocomplete="off" value="${esc(sy.token || "")}" placeholder="ghp_…"></label>
+      <div class="row"><button class="btn primary" data-a="connect">${sy.gistId ? "Neu verbinden" : "Verbinden"}</button>${sy.gistId ? `<button class="btn" data-a="syncnow">Jetzt abgleichen</button><button class="btn ghost" data-a="disconnect">Trennen</button>` : ""}</div>
+      <div class="small muted" id="syncInfo">${sy.gistId ? `Gist ${esc(sy.gistId.slice(0,8))}… · zuletzt ${sy.last ? new Date(sy.last).toLocaleString("de-AT") : "noch nie"}` : "Nicht verbunden."}</div></div>
+    <div class="card"><h2>Für Claude exportieren</h2><div class="small muted">Markdown mit Stufen, Max-Werten, Zielen, Einheiten pro Woche, Pausen, Verlauf und Rohdaten.</div>
+      <div class="row"><button class="btn primary" data-a="export">Für Claude exportieren</button>${ui.exportMd ? `<button class="btn" data-a="copymd">Kopieren</button><button class="btn" data-a="dlmd">Herunterladen</button>` : ""}</div>
+      ${ui.exportMd ? `<textarea readonly id="mdOut">${esc(ui.exportMd)}</textarea>` : ""}</div>
+    <div class="card"><h2>Backup</h2><div class="row"><button class="btn" data-a="dljson">JSON speichern</button><label class="btn">JSON laden<input type="file" accept="application/json,.json" id="loadJson" hidden></label></div>
+      <div class="small muted">Laden führt das Backup mit den vorhandenen Daten zusammen, es geht nichts verloren.</div></div>
+    <div class="card"><h2>Einstellungen</h2>
+      <div class="grid2">
+        <label class="f">Soll pro Woche<input type="number" min="1" max="7" data-set="weeklyTarget" value="${s.weeklyTarget}"></label>
+        <label class="f">Pause Paar (s)<input type="number" min="30" step="15" data-set="restPair" value="${s.restPair}"></label>
+        <label class="f">Pause einzeln (s)<input type="number" min="60" step="15" data-set="restSingle" value="${s.restSingle}"></label>
+        <label class="f">Pause Skill (s)<input type="number" min="15" step="15" data-set="restSkill" value="${s.restSkill}"></label>
+        <label class="f">Pause Abschluss (s)<input type="number" min="15" step="15" data-set="restFinish" value="${s.restFinish}"></label>
+      </div>
+      <div class="small muted">Buch: 3–5 min zwischen Kraftsätzen, nie unter 3 min; als Paar halbiert (S. 78–79). Skill- und Abschlusspausen sind Annahmen.</div>
+      <div class="row"><button class="btn" data-a="cycle">Neuen Zyklus starten</button></div>
+      <div class="small muted">${s.cycleStart ? "Zyklus seit " + dFmt(s.cycleStart) + ". " : ""}Zyklus 4–8 Wochen, danach Deload-Woche und Max-Test (S. 68, 104).</div></div>`;
+}
+
+/* ---------------- Aktionen ---------------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-a],[data-tab]"); if(!b) return;
+  if(b.dataset.tab){ tab = b.dataset.tab; ls.set(KEY_TAB, tab); render(); window.scrollTo({top:0}); return; }
+  const a = b.dataset.a, id = b.dataset.ex;
+  if(a !== "delses") ui.delArm = null;
+  switch(a){
+    case "mode": data.settings.mode = b.dataset.m; touchSettings(); save(); render(); break;
+    case "stage": { const st = OG.stOf(data, id), i = +b.dataset.i; if(i === (st.stage||0)){ ui.confirm = null; render(); break; } ui.confirm = {exId:id, to:i}; render(); break; }
+    case "stageok": { const c = ui.confirm; if(c){ const st = OG.stOf(data, c.exId); st.stage = c.to; delete st.max[c.to]; delete st.target[c.to]; delete st.retest[c.to]; touchEx(c.exId); save(); toast("Stufe gewechselt – nächstes Training startet mit einem Testsatz"); } ui.confirm = null; render(); break; }
+    case "stageno": ui.confirm = null; render(); break;
+    case "deact": setActive(id, false); break;
+    case "act": setActive(id, true); break;
+    case "start": startWorkout(); break;
+    case "resume": resumeWorkout(); break;
+    case "finishcur": { const cur = ls.get(KEY_CUR, null); if(cur){ W = cur; finishWorkout(); } break; }
+    case "dropcur": ls.del(KEY_CUR); render(); toast("Training verworfen"); break;
+    case "manual": addManual(); break;
+    case "undo": doUndo(); break;
+    case "delses": delSession(b.dataset.id); break;
+    case "connect": connectGist(); break;
+    case "syncnow": syncNow(true); break;
+    case "disconnect": ls.set(KEY_SYNC, {token:(ls.get(KEY_SYNC,{})).token}); render(); toast("Sync getrennt"); break;
+    case "export": ui.exportMd = OG.exportMd(data); render(); break;
+    case "copymd": navigator.clipboard?.writeText(ui.exportMd).then(() => toast("Kopiert"), () => { $("#mdOut").select(); document.execCommand("copy"); toast("Kopiert"); }); break;
+    case "dlmd": download(`calisthenics-${OG.localKey(new Date())}.md`, ui.exportMd, "text/markdown"); break;
+    case "dljson": download(`calisthenics-backup-${OG.localKey(new Date())}.json`, JSON.stringify(data, null, 1), "application/json"); break;
+    case "cycle": data.settings.cycleStart = new Date().toISOString(); data.settings.mode = "normal"; touchSettings(); save(); render(); toast("Neuer Zyklus gestartet"); break;
+  }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if(t.dataset.a === "max"){
+    const st = OG.stOf(data, t.dataset.ex), v = t.value === "" ? null : Math.max(0, Math.round(+t.value)), i = st.stage || 0;
+    if(v == null) delete st.max[i]; else st.max[i] = v;
+    delete st.target[i]; delete st.retest[i]; touchEx(t.dataset.ex); save(); render();
+  }
+  if(t.dataset.set){ const v = Math.round(+t.value); if(v > 0){ data.settings[t.dataset.set] = v; touchSettings(); save(); render(); } }
+  if(t.id === "loadJson" && t.files[0]){
+    t.files[0].text().then(txt => { const inc = JSON.parse(txt); data = OG.merge(data, inc); save(); render(); toast("Backup zusammengeführt"); }).catch(() => toast("Datei konnte nicht gelesen werden"));
+  }
+});
+function setActive(id, on){
+  let act = (data.active || OG.DEFAULT_ACTIVE).filter(x => x !== id);
+  if(on) act.push(id);
+  data.active = OG.CATALOG.map(e => e.id).filter(x => act.includes(x)); data.activeAt = Date.now(); save(); render();
+  toast(on ? "Zum Plan hinzugefügt" : "Aus dem Plan genommen – unter „Weitere Übungen“ wieder hinzufügbar");
+}
+function download(name, text, type){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function addManual(){
+  const s = {id:uid(), date:new Date().toISOString(), mode:data.settings.mode, manual:true, durationSec:0, items:[], updatedAt:Date.now()};
+  data.sessions.unshift(s); undoStack.push({t:"add", id:s.id}); save(); render(); toast("Einheit eingetragen");
+}
+function delSession(id){
+  if(ui.delArm !== id){ ui.delArm = id; render(); return; }
+  const s = data.sessions.find(x => x.id === id); data.sessions = data.sessions.filter(x => x.id !== id); data.tomb[id] = Date.now();
+  undoStack.push({t:"del", s}); ui.delArm = null; save(); render(); toast("Gelöscht");
+}
+function doUndo(){
+  const u = undoStack.pop(); if(!u) return;
+  if(u.t === "add"){ data.sessions = data.sessions.filter(x => x.id !== u.id); data.tomb[u.id] = Date.now(); }
+  if(u.t === "del"){ delete data.tomb[u.s.id]; u.s.updatedAt = Date.now(); data.sessions.push(u.s); }
+  save(); render(); toast("Rückgängig gemacht");
+}
+
+/* ---------------- Trainingsmodus ---------------- */
+let W = null, tick = null, wake = null, actx = null;
+function audio(){ try{ if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if(actx.state === "suspended") actx.resume(); }catch(e){} }
+function beep(freq = 880, dur = .12, when = 0){
+  if(!actx) return;
+  try{ const t = actx.currentTime + when, o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = freq; o.type = "sine";
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.35, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + .02); }catch(e){}
+}
+const vib = p => { try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} };
+async function wakeOn(){ try{ if("wakeLock" in navigator && !wake) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => wake = null); } }catch(e){} }
+function wakeOff(){ try{ wake && wake.release(); }catch(e){} wake = null; }
+function persistW(){ if(W) ls.set(KEY_CUR, W); }
+
+function startWorkout(){
+  audio();
+  const steps = OG.buildSteps(data);
+  if(!steps.length){ toast("Keine Übungen im Plan"); return; }
+  W = {id:uid(), start:new Date().toISOString(), mode:data.settings.mode, steps, i:0, phase:"set", vals:{}, restEnd:0, restTotal:0, holdStart:0, cur:null};
+  initStepValue(); persistW(); openTrain();
+}
+function resumeWorkout(){ audio(); W = ls.get(KEY_CUR, null); if(!W) return; if(W.phase === "rest" && W.restEnd < Date.now()) nextStep(); openTrain(); }
+function openTrain(){ $("#train").hidden = false; document.body.style.overflow = "hidden"; wakeOn(); clearInterval(tick); tick = setInterval(onTick, 200); renderTrain(); }
+function closeTrain(){ $("#train").hidden = true; document.body.style.overflow = ""; wakeOff(); clearInterval(tick); tick = null; render(); }
+function step(){ return W.steps[W.i]; }
+function initStepValue(){
+  const s = step(); if(!s) return;
+  W.holdStart = 0; W.beeped = {};
+  W.cur = s.kind === "reps" ? (s.test ? 0 : (s.reps ?? 0)) : s.kind === "timer" ? null : 0;
+  if(s.kind === "timer") W.timerEnd = 0;
+}
+function recordValue(v){
+  const s = step();
+  if(s.kind !== "timer" && s.kind !== "count"){
+    const k = s.exId, e = W.vals[k] || (W.vals[k] = {exId:k, stageIdx:s.stageIdx, kind:s.kind, test:s.test, values:[], target:{reps:s.reps, lo:s.lo, hi:s.hi}});
+    e.values.push(v);
+  }
+  const rest = s.rest || 0;
+  if(rest > 0){ W.phase = "rest"; W.restTotal = rest; W.restEnd = Date.now() + rest*1000; W.restBeeped = {}; }
+  else nextStep(true);
+  persistW(); renderTrain();
+}
+function nextStep(silent){
+  W.i++; W.phase = "set";
+  if(W.i >= W.steps.length){ finishWorkout(); return; }
+  initStepValue(); persistW(); if(!silent) renderTrain();
+}
+function onTick(){
+  if(!W) return;
+  const s = step(); if(!s) return;
+  if(W.phase === "rest"){
+    const left = Math.ceil((W.restEnd - Date.now()) / 1000);
+    if(left <= 3 && left >= 1 && !W.restBeeped[left]){ W.restBeeped[left] = 1; beep(660, .1); }
+    if(left <= 0){ beep(1320, .35); vib([180, 80, 180]); nextStep(); return; }
+    const el = $("#restClock"); if(el) el.textContent = mmss(left);
+    const c = $("#ringArc"); if(c){ const f = Math.max(0, (W.restEnd - Date.now()) / (W.restTotal*1000)); c.style.strokeDashoffset = String(565.5 * (1 - f)); }
+  } else if(W.holdStart){
+    const t = (Date.now() - W.holdStart) / 1000, el = $("#holdClock");
+    if(el){ el.textContent = String(Math.floor(t)); el.className = "huge " + (s.hi && t >= s.hi ? "hi" : s.lo && t >= s.lo ? "lo" : ""); }
+    if(s.lo && t >= s.lo && !W.beeped.lo){ W.beeped.lo = 1; beep(988, .15); vib(120); }
+    if(s.hi && s.hi !== s.lo && t >= s.hi && !W.beeped.hi){ W.beeped.hi = 1; beep(1320, .12); beep(1320, .12, .2); vib([100, 60, 100]); }
+  } else if(s.kind === "timer" && W.timerEnd){
+    const left = Math.ceil((W.timerEnd - Date.now()) / 1000), el = $("#timerClock");
+    if(el) el.textContent = mmss(left);
+    if(left <= 3 && left >= 1 && !W.beeped[left]){ W.beeped[left] = 1; beep(660, .1); }
+    if(left <= 0 && !W.beeped.end){ W.beeped.end = 1; beep(1320, .35); vib([180, 80, 180]); renderTrain(); }
+  }
+}
+function targetText(s){
+  if(s.test) return `Testsatz: ${s.goal}`;
+  if(s.kind === "reps") return `Ziel: ${s.reps} Wdh.`;
+  if(s.kind === "timer") return `${mmss(s.sec)} min`;
+  if(s.kind === "count") return s.text;
+  if(s.kind === "skill") return `Konstant ≥ ${s.lo} s · Obergrenze ${s.hi} s`;
+  return `Ziel: ${s.lo}${s.hi !== s.lo ? "–" + s.hi : ""} s`;
+}
+function nextName(){ const n = W.steps[W.i + 1]; return n ? `${n.name}${n.of > 1 ? ` · Satz ${n.n}/${n.of}` : ""}` : "Auswertung"; }
+function renderTrain(){
+  const T = $("#train"); if(!W){ T.hidden = true; return; }
+  const s = step(), pct = Math.round(W.i / W.steps.length * 100), ex = OG.byId[s.exId];
+  let body = "", act = "";
+  if(W.phase === "rest"){
+    const left = Math.ceil((W.restEnd - Date.now())/1000);
+    body = `<div class="muted">${esc(s.restLabel || "Pause")}</div>
+      <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="var(--sunk)" stroke-width="14"/><circle id="ringArc" cx="100" cy="100" r="90" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0"/></svg>
+      <div class="c"><b id="restClock">${mmss(left)}</b><span class="muted small">Pause</span></div></div>
+      <div class="muted">Danach: <b style="color:var(--ink)">${esc(nextName())}</b></div>`;
+    act = `<div class="row"><button class="btn" data-t="plus15">+15 s</button><button class="btn primary" data-t="skip">Überspringen</button></div>`;
+  } else {
+    const head = `<div class="ename">${esc(s.name)}</div>${s.stageName ? `<div class="stage">${esc(s.stageName)}</div>` : ""}
+      <div class="muted">${s.test ? "Testsatz – wird als neuer Max gespeichert" : s.of > 1 ? `Satz ${s.n} von ${s.of}` : ""}</div>
+      <div class="target">${esc(targetText(s))}</div>`;
+    const cue = ex.cue ? `<div class="cue">${esc(ex.cue)}</div>` : "";
+    if(s.kind === "reps"){
+      body = head + `<div class="stepper"><button data-t="minus" aria-label="weniger">−</button><div class="v" id="repv">${W.cur}</div><button data-t="plus" aria-label="mehr">+</button></div>` + cue;
+      act = `<button class="btn primary big" data-t="done">Satz fertig ✓</button>`;
+    } else if(s.kind === "timer"){
+      const run = !!W.timerEnd, left = run ? Math.ceil((W.timerEnd - Date.now())/1000) : s.sec;
+      body = head + `<div class="huge" id="timerClock">${mmss(left)}</div>` + cue;
+      act = run ? `<button class="btn primary big" data-t="next">Weiter</button>` : `<div class="row"><button class="btn primary" data-t="tstart">Timer starten</button><button class="btn" data-t="next">Überspringen</button></div>`;
+    } else if(s.kind === "count"){
+      body = head + cue; act = `<button class="btn primary big" data-t="next">Erledigt ✓</button>`;
+    } else {
+      const running = !!W.holdStart;
+      body = head + `<div class="marks">${s.lo ? `<span class="tag">Untergrenze ${s.lo} s ♪</span>` : ""}${s.hi && s.hi !== s.lo ? `<span class="tag">Obergrenze ${s.hi} s ♪♪</span>` : ""}</div>` +
+        (running ? `<div class="huge" id="holdClock">0</div>` :
+         `<div class="stepper"><button data-t="minus" aria-label="weniger">−</button><div class="v" id="repv">${W.cur}</div><button data-t="plus" aria-label="mehr">+</button></div><div class="small muted">Sekunden – mit der Stoppuhr messen oder einstellen</div>`) + cue;
+      act = running ? `<button class="btn primary big" data-t="hstop">Stopp</button>` : `<div class="row"><button class="btn" data-t="hstart">▶ Stoppuhr</button><button class="btn primary" data-t="done" ${W.cur > 0 ? "" : "disabled"}>Speichern ✓</button></div>`;
+    }
+  }
+  T.innerHTML = `<div class="tr-top"><div class="row" style="justify-content:space-between"><button class="btn sm ghost" data-t="close">‹ Pause</button><span class="small muted">${W.i + 1}/${W.steps.length} · ${OG.MODE_LABEL[W.mode]}</span><button class="btn sm" data-t="finish">Beenden</button></div>
+      <div class="prog"><i style="width:${pct}%"></i></div></div>
+    <div class="tr-body">${body}</div><div class="tr-act">${act}</div>`;
+  if(W.phase === "rest") onTick();
+}
+$("#train").addEventListener("click", e => {
+  const b = e.target.closest("[data-t]"); if(!b || !W) return; audio();
+  const s = step();
+  switch(b.dataset.t){
+    case "plus": W.cur++; persistW(); $("#repv").textContent = W.cur; renderTrain(); break;
+    case "minus": W.cur = Math.max(0, W.cur - 1); persistW(); renderTrain(); break;
+    case "done": recordValue(W.cur); break;
+    case "next": nextStep(); break;
+    case "tstart": W.timerEnd = Date.now() + s.sec*1000; W.beeped = {}; persistW(); renderTrain(); break;
+    case "hstart": W.holdStart = Date.now(); W.beeped = {}; persistW(); renderTrain(); break;
+    case "hstop": W.cur = Math.floor((Date.now() - W.holdStart)/1000); W.holdStart = 0; persistW(); renderTrain(); break;
+    case "plus15": W.restEnd += 15000; W.restTotal += 15; persistW(); onTick(); break;
+    case "skip": nextStep(); break;
+    case "close": persistW(); closeTrain(); toast("Training pausiert – im Plan fortsetzen"); break;
+    case "finish": finishWorkout(); break;
+    case "nextstage": { const st = OG.stOf(data, b.dataset.ex); st.stage = (st.stage||0) + 1; touchEx(b.dataset.ex); save(); b.disabled = true; b.textContent = "Nächste Stufe gesetzt – Test beim nächsten Training"; break; }
+    case "endsum": W = null; closeTrain(); break;
+  }
+});
+
+function finishWorkout(){
+  const end = new Date(), items = Object.values(W.vals);
+  ls.del(KEY_CUR);
+  let res = [];
+  if(items.length){
+    const ses = {id:W.id, date:W.start, end:end.toISOString(), durationSec:Math.round((end - new Date(W.start))/1000), mode:W.mode, manual:false, items, updatedAt:Date.now()};
+    res = OG.applySession(data, ses);
+    data.sessions = data.sessions.filter(x => x.id !== ses.id); data.sessions.unshift(ses);
+    if(!data.settings.cycleStart){ data.settings.cycleStart = ses.date; touchSettings(); }
+    save();
+  }
+  const T = $("#train"); T.hidden = false; clearInterval(tick); wakeOff();
+  const stag = res.map(r => ({r, sg: OG.stagnation(data, r.exId)})).filter(x => x.sg);
+  const adv = OG.globalAdvice(data);
+  T.innerHTML = `<div class="tr-top"><h2 style="font-size:24px">Auswertung</h2><div class="muted small">${items.length ? `${Math.round((end - new Date(W.start))/60000)} min · ${OG.MODE_LABEL[W.mode]}` : "Keine Sätze eingetragen – nichts gespeichert."}</div></div>
+    <div class="tr-body" style="align-content:start">${res.map(r => `<div class="sum-ex"><b>${esc(r.name)}</b><div class="small muted">${esc(r.stageName)}${r.test ? " · Test" : ""}</div>
+      <div>${r.vals.join(" · ")} ${OG.unitOf(W.vals[r.exId].kind)}</div>${r.notes.map(n => `<div class="small">${esc(n)}</div>`).join("")}
+      ${r.up ? `<div class="note good">Aufstiegsziel erreicht: ${esc(r.upText)}<br><button class="btn sm primary" data-t="nextstage" data-ex="${r.exId}" style="margin-top:6px">Nächste Stufe</button></div>` : ""}</div>`).join("")}
+      ${stag.map(x => `<div class="note warn sum-ex"><b>${esc(x.r.name)}</b> ${esc(x.sg.text)}</div>`).join("")}
+      ${adv.map(a => `<div class="note ${a.lvl === "warn" ? "warn" : ""} sum-ex">${esc(a.text)}</div>`).join("")}</div>
+    <div class="tr-act"><button class="btn primary big" data-t="endsum">Fertig</button></div>`;
+}
+
+/* ---------------- Sync (GitHub Gist) ---------------- */
+let syncTimer = null, syncing = false, syncAgain = false, syncMsg = "";
+function scheduleSync(){ const sy = ls.get(KEY_SYNC, {}); if(!sy.token || !sy.gistId) return; clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), 3000); }
+function renderSyncState(){ const sy = ls.get(KEY_SYNC, {}); $("#syncState").textContent = !sy.gistId ? "" : syncing ? "⟳ Sync …" : syncMsg || "✓ Sync"; }
+async function gh(path, opt = {}){
+  const sy = ls.get(KEY_SYNC, {});
+  const r = await fetch("https://api.github.com" + path, {...opt, headers:{"Accept":"application/vnd.github+json", "Authorization":"Bearer " + sy.token, "X-GitHub-Api-Version":"2022-11-28", ...(opt.body ? {"Content-Type":"application/json"} : {})}});
+  if(!r.ok){ const t = await r.text().catch(() => ""); throw new Error(r.status === 401 ? "Token ungültig (401)" : r.status === 404 ? "Nicht gefunden (404) – hat der Token das Recht „gist“?" : `GitHub ${r.status}: ${t.slice(0,80)}`); }
+  return r.status === 204 ? null : r.json();
+}
+async function connectGist(){
+  const token = ($("#tok")?.value || "").trim(); if(!token){ toast("Bitte Token eintragen"); return; }
+  ls.set(KEY_SYNC, {token}); syncing = true; renderSyncState();
+  try{
+    let found = null;
+    for(let p = 1; p <= 10 && !found; p++){ const list = await gh(`/gists?per_page=100&page=${p}`); found = list.find(g => g.files && g.files[GIST_FILE]); if(list.length < 100) break; }
+    if(!found){ found = await gh("/gists", {method:"POST", body:JSON.stringify({description:"Calisthenics-Daten (OG-Plan)", public:false, files:{[GIST_FILE]:{content:JSON.stringify(data)}}})}); toast("Neuer privater Gist angelegt"); }
+    else toast("Vorhandenen Gist gefunden");
+    ls.set(KEY_SYNC, {token, gistId:found.id}); syncing = false; await syncNow(true);
+  }catch(e){ syncing = false; syncMsg = "⚠ " + e.message; toast(e.message); render(); }
+}
+async function syncNow(manual){
+  const sy = ls.get(KEY_SYNC, {}); if(!sy.token || !sy.gistId) return;
+  if(syncing){ syncAgain = true; return; }
+  syncing = true; renderSyncState();
+  try{
+    const g = await gh(`/gists/${sy.gistId}`), f = g.files[GIST_FILE];
+    let remote = OG.emptyData();
+    if(f){ const txt = f.truncated ? await (await fetch(f.raw_url)).text() : f.content; try{ remote = JSON.parse(txt); }catch(e){} }
+    const merged = OG.merge(data, remote), canonRemote = OG.merge(remote, remote);
+    const changedLocal = JSON.stringify(merged) !== JSON.stringify(OG.merge(data, data));
+    data = merged; ls.set(KEY, data);
+    if(JSON.stringify(merged) !== JSON.stringify(canonRemote)) await gh(`/gists/${sy.gistId}`, {method:"PATCH", body:JSON.stringify({files:{[GIST_FILE]:{content:JSON.stringify(merged)}}})});
+    ls.set(KEY_SYNC, {...sy, last:Date.now()}); syncMsg = "✓ Sync " + new Date().toLocaleTimeString("de-AT", {hour:"2-digit", minute:"2-digit"});
+    if(manual) toast("Abgeglichen");
+    if((changedLocal || manual) && $("#train").hidden) render();
+  }catch(e){ syncMsg = "⚠ Sync"; if(manual) toast(e.message); }
+  syncing = false; renderSyncState();
+  if(syncAgain){ syncAgain = false; syncNow(false); }
+}
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "visible"){ syncNow(false); if(!$("#train").hidden) wakeOn(); }
+  else { clearTimeout(syncTimer); syncNow(false); }
+});
+
+/* ---------------- Start ---------------- */
+if(!data.settings.updatedAt){ /* frische Installation */ }
+render();
+syncNow(false);
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+window.__OG = {get data(){ return data; }, set data(v){ data = v; }, OG, render};
+
+</script>
+</body>
+</html>
