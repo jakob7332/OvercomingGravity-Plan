@@ -128,18 +128,96 @@ label.f{display:grid;gap:6px;font-size:14px;color:var(--muted)}
 .ring .c b{font-family:var(--num);font-size:clamp(56px,18vw,84px);line-height:1}
 .marks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .sum-ex{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;text-align:left;width:100%}
+
+/* ===== v2 Layout ===== */
+:root{--fig:#d9692b; --fig2:#9c4516; --eq:#8d9196; --box:#ddd8ce}
+@media (prefers-color-scheme:dark){:root{--fig:#f08a4b; --fig2:#a85a2c; --eq:#6f767c; --box:#2a2f33}}
+.fg-eq{stroke:var(--eq);fill:none} .fg-eqf{fill:var(--eq)} .fg-box{fill:var(--box);stroke:var(--eq);stroke-width:1.5} .fg-acc{stroke:var(--good)} .fg-accf{fill:var(--good)}
+body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
+header.top{border-bottom:0}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:13px}
+.brand{font-weight:700;flex:1}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px)}
+.nav .tab{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--muted);padding:6px 0;min-height:52px;border-radius:12px}
+.nav .tab svg{width:24px;height:24px;fill:currentColor}
+.nav .tab[aria-selected="true"]{color:var(--accent);background:var(--accent-soft)}
+main{gap:16px;padding-top:4px}
+.hero h1{font-size:30px;letter-spacing:-.02em}
+.card.accent{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.sit{display:grid;gap:4px} .sit select{font-weight:600}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.sum>div{background:var(--sunk);border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-size:19px;white-space:nowrap} .sum span{font-size:12px;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted)}
+.blk{display:grid;gap:8px}
+.blk-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px}
+.blk-h h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.blk-h span{font-size:12px;color:var(--muted)}
+.list{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.list>*+*{border-top:1px solid var(--line)}
+.xrow,.srow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:10px 12px;min-height:64px}
+.xrow:active{background:var(--sunk)}
+.thumb{display:block;width:64px;height:51px;background:var(--sunk);border-radius:10px;padding:3px}
+.thumb svg,.bigfig svg,.tfig svg{width:100%;height:100%;display:block}
+.xt{display:grid;gap:1px;min-width:0} .xt b{font-size:16px;overflow-wrap:anywhere} .xt span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.xt .tag{justify-self:start}
+.stag{color:var(--warn);font-style:normal;font-weight:600}
+.pill{font-weight:700;font-size:15px;background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.pill.test{background:var(--warn-soft);color:var(--warn)}
+.pair{display:grid;gap:6px}
+.pair .pl{font-size:12px;color:var(--accent);font-weight:600;padding:0 4px}
+.pair .list{border-color:var(--accent)}
+.scard.off,.srow.off{opacity:.55}
+.scard .srow{padding-bottom:4px}
+.sfields{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;padding:0 12px 12px}
+label.f span{font-size:12px;color:var(--muted)}
+label.f select{padding:11px 10px}
+label.f.max input{text-align:center;font-weight:700}
+.switch{position:relative;width:50px;height:30px;flex:none}
+.switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.switch i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:.2s}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--surface);transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.switch input:checked+i{background:var(--good)} .switch input:checked+i::after{transform:translateX(20px)}
+/* Sheet */
+.sheet{position:fixed;inset:0;z-index:30}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet-in{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--surface);border-radius:22px 22px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 20px);display:grid;gap:12px;max-width:640px;margin:0 auto}
+.sheet-in .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:16px}
+.sheet-in h2{font-size:24px}
+.sheet-in p{margin:0}
+.bigfig{display:block;height:min(34vh,240px);background:var(--sunk);border-radius:16px;padding:10px}
+/* Training v2 */
+.train{grid-template-rows:auto 1fr auto}
+.tr-top{display:flex;align-items:center;gap:10px}
+.tr-top .prog{flex:1}
+.tr-body{align-content:start;gap:10px;padding-top:6px}
+.tfig{display:block;width:100%;max-width:420px;height:min(25vh,210px);background:var(--sunk);border-radius:18px;padding:8px}
+.tr-body .ename{font-size:clamp(24px,7vw,34px)}
+.chip{display:inline-block;background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.chip.test{background:var(--warn-soft);color:var(--warn)}
+.goal{font-size:17px;color:var(--muted)} .goal b{color:var(--ink);font-size:30px;display:block;line-height:1.1}
+.huge{font-size:clamp(76px,24vw,130px)}
+.huge.muted{color:var(--line)}
+.stepper button{width:72px;height:72px}
+.stepper .v{font-size:clamp(64px,20vw,100px)}
+.next{display:flex;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px;width:100%;max-width:420px}
+.next .thumb{width:56px;height:45px;flex:none}
+details.cue{font-size:14px;color:var(--muted);max-width:480px} details.cue summary{font-size:14px;min-height:28px}
+.sum-ex{display:flex;gap:12px;align-items:flex-start;text-align:left}
+.sum-ex .vals{font-weight:700;font-size:18px}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="bar"><h1>OG-Plan</h1><span class="sync" id="syncState"></span></div>
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-tab="plan">Plan</button>
-    <button class="tab" role="tab" data-tab="week">Regelmäßigkeit</button>
-    <button class="tab" role="tab" data-tab="data">Daten</button>
-  </div>
-</div></header>
+<header class="top"><div class="wrap bar"><span class="logo">OG</span><span class="brand">OG-Plan</span><span class="sync" id="syncState"></span></div></header>
 <main class="wrap" id="main"></main>
+<nav class="nav" role="tablist">
+  <button class="tab" role="tab" data-tab="today"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>Heute</button>
+  <button class="tab" role="tab" data-tab="stand"><svg viewBox="0 0 24 24"><path d="M4 20h4v-6H4zM10 20h4V10h-4zM16 20h4V4h-4z"/></svg>Stand</button>
+  <button class="tab" role="tab" data-tab="week"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 9h16M9 3v4M15 3v4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Verlauf</button>
+  <button class="tab" role="tab" data-tab="data"><svg viewBox="0 0 24 24"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 18h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Daten</button>
+</nav>
+<div class="sheet" id="sheet" hidden></div>
 <div class="train" id="train" hidden></div>
 <div class="toast" id="toast" hidden></div>
 <script>
@@ -554,8 +632,199 @@ return {CATALOG, byId, CAT_LABEL, DEFAULT_ACTIVE, DEFAULT_SETTINGS, ISO, ECC, MO
 
 </script>
 <script>
+/*FIG-START*/
+/* Eigene Übungs-Illustrationen: Strichfiguren-Rig (Seitenansicht), Geräte werden an Händen/Füßen verankert.
+   Winkel in Grad: 0 = nach rechts, 90 = nach unten, -90 = nach oben. */
+const FIG = (() => {
+const L = {torso:46, neck:8, head:10, upper:24, fore:22, thigh:30, shin:29};
+const rad = d => d * Math.PI / 180;
+const go = (p, a, len) => [p[0] + Math.cos(rad(a)) * len, p[1] + Math.sin(rad(a)) * len];
+
+/* Pose: {t: Rumpfwinkel (Hüfte→Schulter), h: Kopfwinkel (optional), a:[Oberarm, Unterarm] vorne, b:[…] hinten (Arm),
+          l:[Oberschenkel, Unterschenkel] vorne, m:[…] hinten (Bein), eq:[Geräte], arrow:[x1,y1,x2,y2] relativ zur Hüfte} */
+function solve(p){
+  const hip = [0, 0], sh = go(hip, p.t, L.torso), head = go(sh, p.h ?? p.t, L.neck + L.head);
+  const ik = (root, s, L1, L2, defBend) => {
+    if(Array.isArray(s)){ const m = go(root, s[0], L1); return [root, m, go(m, s[1], L2)]; }
+    const [tx, ty] = s.to, dx = tx - root[0], dy = ty - root[1];
+    let d = Math.hypot(dx, dy); d = Math.min(L1 + L2 - .01, Math.max(Math.abs(L1 - L2) + .01, d));
+    const th = Math.atan2(dy, dx) * 180 / Math.PI, al = Math.acos((L1*L1 + d*d - L2*L2) / (2*L1*d)) * 180 / Math.PI;
+    const m = go(root, th + (s.bend ?? defBend) * al, L1); return [root, m, go(root, th, d)];
+  };
+  const arm = s => ik(sh, s, L.upper, L.fore, 1);
+  const leg = s => ik(hip, s, L.thigh, L.shin, -1);
+  return {hip, sh, head, A:arm(p.a), B:arm(p.b ?? p.a), Lf:leg(p.l), Lb:leg(p.m ?? p.l)};
+}
+const pts = j => [j.hip, j.sh, j.head, ...j.A, ...j.B, ...j.Lf, ...j.Lb];
+const f = n => Math.round(n * 10) / 10;
+const line = (q, w, c) => `<path d="M${q.map(x => f(x[0]) + " " + f(x[1])).join(" L")}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+
+function equipment(eq, j, box, over){
+  const out = [], hands = [j.A[2], j.B[2]], feet = [j.Lf[2], j.Lb[2]];
+  const low = Math.max(...pts(j).map(p => p[1]));
+  const add = (x1, y1, x2, y2) => { box.push([x1, y1], [x2, y2]); };
+  for(const e of eq || []){
+    const k = e.k;
+    if(k === "floor"){ const y = (e.at === "hip" ? j.hip[1] : e.at === "hands" ? Math.max(...hands.map(p => p[1])) : e.at === "feet" ? Math.max(...feet.map(p => p[1])) : low) + 6 + (e.dy || 0);
+      const xs = pts(j).map(p => p[0]); const x1 = Math.min(...xs) - 26, x2 = Math.max(...xs) + 26; out.push(`<path d="M${f(x1)} ${f(y)} H${f(x2)}" class="fg-eq" stroke-width="3" stroke-linecap="round"/>`); add(x1, y, x2, y + 2); }
+    if(k === "wall"){ const x = e.x; const ys = pts(j).map(p => p[1]); const y1 = Math.min(...ys) - 14, y2 = (e.y2 ?? Math.max(...ys) + 6);
+      out.push(`<path d="M${f(x)} ${f(y1)} V${f(y2)}" class="fg-eq" stroke-width="4" stroke-linecap="round"/>`); add(x, y1, x + 3, y2); }
+    if(k === "bar"){ const h = e.at === "hip" ? j.hip : hands[0]; const y = h[1] + (e.dy || 0), x = h[0];
+      out.push(`<path d="M${f(x - 34)} ${f(y)} H${f(x + 34)}" class="fg-eq" stroke-width="4" stroke-linecap="round"/>`); add(x - 34, y - 4, x + 34, y + 4); }
+    if(k === "rings"){ for(const h of (e.one ? [hands[0]] : hands)){ const top = h[1] - (e.len || 46);
+        out.push(`<path d="M${f(h[0])} ${f(top)} V${f(h[1] - 6)}" class="fg-eq" stroke-width="1.6"/>`); over.push(`<circle cx="${f(h[0])}" cy="${f(h[1])}" r="6" class="fg-eq" stroke-width="2.6" fill="none"/>`); add(h[0] - 8, top, h[0] + 8, h[1] + 6); } }
+    if(k === "pbars" || k === "pp"){ // Barren (hoch) bzw. Parallettes (niedrig) unter den Händen
+      const h = hands[0], y = h[1] + 3, legH = k === "pbars" ? (e.h ?? 70) : 16;
+      out.push(`<path d="M${f(h[0] - 22)} ${f(y)} H${f(h[0] + 22)} M${f(h[0] - 14)} ${f(y)} V${f(y + legH)} M${f(h[0] + 14)} ${f(y)} V${f(y + legH)}" class="fg-eq" stroke-width="3.2" stroke-linecap="round"/>`);
+      add(h[0] - 22, y, h[0] + 22, y + legH); }
+    if(k === "box"){ let base = e.at === "hands" ? hands[0] : e.at === "backfoot" ? feet[1] : e.at === "hip" ? j.hip : feet[0]; const w = e.w || 30, hgt = e.h || 22, y = base[1] + (e.dy ?? 4); base = [base[0] + (e.dx || 0), base[1]];
+      out.push(`<rect x="${f(base[0] - w/2)}" y="${f(y)}" width="${w}" height="${hgt}" rx="3" class="fg-box"/>`); add(base[0] - w/2, y, base[0] + w/2, y + hgt); }
+    if(k === "post"){ const h = hands[0]; const y1 = h[1] - 40, y2 = e.y2 ?? h[1] + 60; out.push(`<path d="M${f(h[0] + 4)} ${f(y1)} V${f(y2)}" class="fg-eq" stroke-width="4" stroke-linecap="round"/>`); add(h[0], y1, h[0] + 6, y2); }
+    if(k === "band"){ const [a, b] = hands; out.push(`<path d="M${f(a[0])} ${f(a[1])} Q ${f((a[0]+b[0])/2)} ${f(Math.min(a[1], b[1]) - 14)} ${f(b[0])} ${f(b[1])}" class="fg-acc" stroke-width="2.4" fill="none"/>`); }
+    if(k === "wheel"){ const h = hands[0]; out.push(`<circle cx="${f(h[0])}" cy="${f(h[1] + 4)}" r="9" class="fg-eq" stroke-width="3" fill="none"/><circle cx="${f(h[0])}" cy="${f(h[1] + 4)}" r="2" class="fg-eqf"/>`); add(h[0] - 10, h[1] - 6, h[0] + 10, h[1] + 14); }
+  }
+  return out.join("");
+}
+
+function render(p, opt = {}){
+  const j = solve(p), box = pts(j).map(x => [...x]);
+  box.push([j.head[0] - L.head, j.head[1] - L.head], [j.head[0] + L.head, j.head[1] + L.head]);
+  const over = [], eqs = equipment(p.eq, j, box, over);
+  const arrow = p.arrow ? (() => { const [x1, y1, x2, y2] = p.arrow; box.push([x1, y1], [x2, y2]);
+      return `<path d="M${x1} ${y1} L${x2} ${y2}" class="fg-acc" stroke-width="2.4" stroke-dasharray="4 4" fill="none" marker-end="url(#fgArr)"/>`; })() : "";
+  const back = "var(--fig2)", front = "var(--fig)";
+  const limb = (q, w1, w2, c) => line([q[0], q[1]], w1, c) + line([q[1], q[2]], w2, c);
+  const foot = (q, c, w) => { const sa = Math.atan2(q[2][1] - q[1][1], q[2][0] - q[1][0]) * 180 / Math.PI; const fa = p.pt ? sa : sa - 90 * (p.fd ?? 1); return line([q[2], go(q[2], fa, p.pt ? 5 : 9)], w, c); };
+  const hand = (q, c) => `<circle cx="${f(q[2][0])}" cy="${f(q[2][1])}" r="4.2" fill="${c}"/>`;
+  const mid = [(j.hip[0] + j.sh[0]) / 2, (j.hip[1] + j.sh[1]) / 2];
+  const body = [
+    limb(j.B, 9, 7.5, back), hand(j.B, back), limb(j.Lb, 12, 9.5, back), foot(j.Lb, back, 7),
+    line([j.hip, mid], 16, front), line([mid, j.sh], 19, front),
+    limb(j.Lf, 12.5, 10, front), foot(j.Lf, front, 7.5),
+    line([j.sh, go(j.sh, p.h ?? p.t, 6)], 8, front),
+    `<circle cx="${f(j.head[0])}" cy="${f(j.head[1])}" r="${L.head}" fill="${front}"/>`,
+    limb(j.A, 9.5, 8, front), hand(j.A, front),
+  ].join("");
+  const xs = box.map(b => b[0]), ys = box.map(b => b[1]), pad = 8;
+  let x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - x0 + pad, h = Math.max(...ys) - y0 + pad;
+  const ar = opt.ratio || 1.25; // Breite/Höhe, damit alle Bilder gleich groß wirken
+  if(w / h < ar){ const nw = h * ar; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / ar; y0 -= (nh - h) / 2; h = nh; }
+  return `<svg class="fig" viewBox="${f(x0)} ${f(y0)} ${f(w)} ${f(h)}" role="img" aria-label="${opt.label || ""}"><defs><marker id="fgArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fg-accf"/></marker></defs>${eqs}${arrow}${body}${over.join("")}</svg>`;
+}
+
+/* ---------- Posen ---------- */
+const P = {};
+const def = (k, v) => P[k] = v;
+const T = (x, y, bend) => ({to:[x, y], ...(bend != null ? {bend} : {})});
+// Aufwärmen
+def("stand",      {t:-90, a:T(4,0), b:T(-3,0), l:T(3,58), m:T(-3,58), eq:[{k:"floor"}]});
+def("wrist",      {t:-90, a:T(42,-44), b:T(40,-40), l:T(3,58), m:T(-3,58), eq:[{k:"floor"}]});
+def("disloc",     {t:-90, a:T(18,-86), b:T(-20,-84), l:T(3,58), m:T(-3,58), eq:[{k:"floor"},{k:"band"}]});
+def("support",    {t:-90, a:T(3,0), b:T(1,0), l:T(10,56,1), m:T(4,57,1), eq:[{k:"pbars", h:80}]});
+def("ghang",      {t:-55, h:-35, a:T(-10,-72), b:T(-6,-72), l:T(16,56,1), m:T(10,57,1), eq:[{k:"rings", len:40}]});
+def("burpee",     {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"floor"}], arrow:[-20,-30,-20,-62]});
+// Handstand
+def("hs-wall",    {t:90, h:92, a:T(-2,90), b:T(2,90), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"},{k:"wall", x:10}]});
+def("hs-free",    {t:90, h:92, a:T(-2,90), b:T(2,90), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"}]});
+def("hs-oa",      {t:90, h:92, a:T(0,90), b:T(42,40), l:T(30,-51), m:T(-30,-51), pt:1, eq:[{k:"floor", at:"hands"}]});
+// Elbow Lever
+def("el",         {t:180, h:182, a:T(-25,33,-1), b:T(-21,33,-1), l:T(59,-3), m:T(59,1), pt:1, eq:[{k:"floor", at:"hands"}]});
+def("el-rings",   {t:180, h:182, a:T(-25,33,-1), b:T(-21,33,-1), l:T(59,-3), m:T(59,1), pt:1, eq:[{k:"rings", len:40}]});
+def("el-oa",      {t:180, h:182, a:T(-25,33,-1), b:T(-92,-4), l:T(58,-10), m:T(58,9), pt:1, eq:[{k:"floor", at:"hands"}]});
+// L-Sit / V-Sit
+def("ls-tuck",    {t:-90, a:T(4,1), b:T(1,1), l:T(26,8,-1), m:T(22,9,-1), eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
+def("ls-one",     {t:-90, a:T(4,1), b:T(1,1), l:T(59,0), m:T(24,9,-1), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
+def("ls",         {t:-90, a:T(4,1), b:T(1,1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
+def("ls-str",     {t:-90, a:T(4,1), b:T(1,1), l:T(58,-6), m:T(58,6), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
+def("ls-rings",   {t:-90, a:T(4,1), b:T(1,1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"rings", len:46}]});
+def("vs45",       {t:-100, a:T(-9,2), b:T(-12,2), l:T(42,-41), m:T(40,-43), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
+def("vs75",       {t:-110, a:T(-15,2), b:T(-18,2), l:T(16,-57), m:T(13,-57), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
+def("vs100",      {t:-118, a:T(-20,3), b:T(-23,3), l:T(-10,-58), m:T(-13,-57), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
+// HSPU-Leiter (untere Position)
+def("pike-hespu", {t:128, h:150, a:T(-24,55,-1), b:T(-20,55,-1), l:T(22,56), m:T(18,57), eq:[{k:"floor"}]});
+def("box-hespu",  {t:100, h:115, a:T(-3,72,-1), b:T(1,72,-1), l:T(36,10,-1), m:T(33,12,-1), eq:[{k:"floor", at:"hands"},{k:"box", at:"feet", w:36, h:62, dx:4}]});
+def("wall-hespu", {t:90, h:90, a:T(-21,75,-1), b:T(-17,75,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"},{k:"wall", x:10}]});
+def("wall-hspu",  {t:90, h:90, a:T(-15,64,-1), b:T(-11,64,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16},{k:"wall", x:10}]});
+def("free-hespu", {t:90, h:90, a:T(-21,75,-1), b:T(-17,75,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"}]});
+def("free-hspu",  {t:90, h:90, a:T(-15,64,-1), b:T(-11,64,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
+// Dips
+def("dip-jump",   {t:-80, a:T(14,-20,-1), b:T(10,-20,-1), l:T(10,40,1), m:T(4,42,1), eq:[{k:"pbars", h:64},{k:"floor", at:"feet", dy:-2}]});
+def("dip",        {t:-75, a:T(17,-22,-1), b:T(13,-22,-1), l:T(-20,42,1), m:T(-26,38,1), eq:[{k:"pbars", h:84}]});
+def("dip-ldip",   {t:-80, a:T(14,-20,-1), b:T(10,-20,-1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"pbars", h:84}]});
+def("dip-lean",   {t:-45, h:-40, a:T(38,-12,-1), b:T(34,-12,-1), l:T(-34,44,1), m:T(-40,38,1), eq:[{k:"pbars", h:84}]});
+// Pushups
+def("pushup",     {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"floor"}]});
+def("pushup-dn",  {t:-8, h:-6, a:T(38,11,-1), b:T(34,11,-1), l:T(-58,10), m:T(-57,12), eq:[{k:"floor"}]});
+def("pushup-ring",{t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"rings", len:40},{k:"floor", at:"feet"}]});
+def("pushup-arch",{t:-8, h:-6, a:T(38,11,-1), b:T(88,10), l:T(-58,10), m:T(-57,12), eq:[{k:"floor"}]});
+def("pppu",       {t:-10, h:-8, a:T(14,14,-1), b:T(10,14,-1), l:T(-58,10), m:T(-57,12), eq:[{k:"rings", len:40},{k:"floor", at:"feet"}]});
+// Planche
+def("frog",       {t:-30, h:-20, a:T(36,30,-1), b:T(32,30,-1), l:T(8,10,1), m:T(4,12,1), eq:[{k:"floor", at:"hands"}]});
+def("frog-sa",    {t:-20, h:-15, a:T(36,30), b:T(32,30), l:T(4,4,1), m:T(0,6,1), eq:[{k:"floor", at:"hands"}]});
+def("pl-tuck",    {t:-5, h:-5, a:T(32,40), b:T(30,40), l:T(-6,2,1), m:T(-10,4,1), eq:[{k:"floor", at:"hands"}]});
+def("pl-adv",     {t:-2, h:-2, a:T(30,42), b:T(28,42), l:T(-26,26,1), m:T(-30,24,1), eq:[{k:"floor", at:"hands"}]});
+def("pl-str",     {t:0, h:0, a:T(28,44), b:T(26,44), l:T(-59,-2), m:T(-58,4), pt:1, eq:[{k:"floor", at:"hands"}]});
+// Pullups / Muscle-up
+def("pull-jump",  {t:-90, a:T(5,-92), b:T(1,-92), l:T(10,50,1), m:T(5,52,1), eq:[{k:"bar"},{k:"floor", at:"feet"}]});
+def("pull-top",   {t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(4,58), m:T(-2,58), pt:1, eq:[{k:"bar"}]});
+def("pull-ecc",   {t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(4,58), m:T(-2,58), pt:1, eq:[{k:"bar"}], arrow:[34,-60,34,-20]});
+def("pull-l",     {t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"bar"}]});
+def("pullover",   {t:182, h:185, a:T(-4,-8,-1), b:T(-8,-8,-1), l:T(57,-14), m:T(58,-8), pt:1, eq:[{k:"bar"}]});
+def("mu-trans",   {t:-62, h:-50, a:T(24,-12,-1), b:T(20,-12,-1), l:T(-4,56,1), m:T(-10,55,1), eq:[{k:"rings", len:40}]});
+def("mu-bar",     {t:-62, h:-50, a:T(24,-12,-1), b:T(20,-12,-1), l:T(-4,56,1), m:T(-10,55,1), eq:[{k:"bar"}]});
+// Rows (Füße rechts am Boden, Kopf oben links)
+def("row",        {t:-150, h:-150, a:T(-30,-32,1), b:T(-34,-32,1), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46},{k:"floor", at:"feet"}]});
+def("row-arch",   {t:-150, h:-150, a:T(-30,-32,1), b:T(-62,-60), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46},{k:"floor", at:"feet"}]});
+def("row-oa",     {t:-150, h:-150, a:T(-30,-32,1), b:T(-12,-14), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46, one:true},{k:"floor", at:"feet"}]});
+// Lever (Körper waagrecht, Ringe über den Schultern)
+def("bl-tuck",    {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(14,14,-1), m:T(10,16,-1), eq:[{k:"rings", len:34}]});
+def("bl-adv",     {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(30,30,-1), m:T(27,32,-1), eq:[{k:"rings", len:34}]});
+def("bl",         {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(59,0), m:T(58,3), pt:1, eq:[{k:"rings", len:34}]});
+def("fl-tuck",    {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(12,-14,1), m:T(8,-16,1), eq:[{k:"rings", len:34}]});
+def("fl-adv",     {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(30,-30,1), m:T(27,-32,1), eq:[{k:"rings", len:34}]});
+def("fl",         {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(59,0), m:T(58,-3), pt:1, eq:[{k:"rings", len:34}]});
+// Beine
+def("squat",      {t:-62, h:-55, a:T(62,-40), b:T(60,-37), l:T(14,30,-1), m:T(10,31,-1), eq:[{k:"floor"}]});
+def("split",      {t:-90, a:T(4,2), b:T(-2,2), l:T(34,46,-1), m:T(-38,30,1), eq:[{k:"floor", at:"feet"}]});
+def("bulgar",     {t:-88, a:T(4,2), b:T(-2,2), l:T(32,48,-1), m:T(-44,26,1), eq:[{k:"floor", at:"feet"},{k:"box", at:"backfoot", w:28, h:20, dx:-6}]});
+def("pistol-a",   {t:-60, h:-50, a:T(50,-44), b:T(48,-42), l:T(12,30,-1), m:T(59,-4), pt:1, eq:[{k:"post", y2:40},{k:"floor", at:"feet"}]});
+def("pistol",     {t:-60, h:-50, a:T(62,-40), b:T(60,-37), l:T(12,30,-1), m:T(59,-4), eq:[{k:"floor", at:"feet"}]});
+// Core / Abschluss
+def("plank",      {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"floor"}]});
+def("plank-1",    {t:-25, h:-22, a:T(42,25), b:T(86,-30), l:T(-53,25), m:T(-58,-4), eq:[{k:"floor"}]});
+def("wheel-knee", {t:-18, h:-15, a:T(86,22), b:T(84,22), l:T(-14,29,-1), m:T(-18,29,-1), eq:[{k:"wheel"},{k:"floor", at:"hands", dy:13}]});
+def("wheel",      {t:-4, h:-2, a:T(90,12), b:T(88,12), l:T(-59,6), m:T(-58,8), eq:[{k:"wheel"},{k:"floor", at:"hands", dy:13}]});
+def("comp",       {t:-80, h:-55, a:T(30,-2), b:T(28,-2), l:T(58,-10), m:T(57,-7), pt:1, eq:[{k:"floor", at:"hip", dy:4}]});
+def("rhyper",     {t:180, h:185, a:T(-40,30), b:T(-36,30), l:T(55,-22), m:T(56,-16), pt:1, eq:[{k:"box", at:"hip", w:64, h:34, dx:-26, dy:7}]});
+def("stretch",    {t:-38, h:-28, a:T(57,-6), b:T(55,-4), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"floor", at:"hip", dy:4}]});
+
+/* Stufe → Pose */
+const MAP = {
+  "w-wrist":["wrist"], "w-disl":["disloc"], "w-supp":["support"], "w-ghang":["ghang"], "w-burp":["burpee"],
+  hs:["hs-wall","hs-free","hs-free","hs-free","hs-free","hs-free","hs-oa"],
+  el:["el","el-rings","el-oa","el-oa"],
+  ls:["ls-tuck","ls-one","ls","ls-str","ls-rings","vs45","vs75","vs100"],
+  hspu:["pike-hespu","box-hespu","wall-hespu","wall-hspu","free-hespu","free-hspu"],
+  dips:["dip-jump","dip","dip","dip-ldip","dip-lean"],
+  pu:["pushup-dn","pushup-dn","pushup-ring","pushup-ring","pushup-ring","pushup-arch","pppu"],
+  pl:["frog","frog-sa","pl-tuck","pl-adv","pl-str"],
+  mu:["mu-trans","mu-trans","mu-trans","mu-trans","mu-bar"],
+  pull:["pull-jump","pull-ecc","pull-top","pull-l","pullover"],
+  row:["row","row","row-arch","row-oa","row-oa"],
+  bl:["bl-tuck","bl-adv","bl","bl","bl"], fl:["fl-tuck","fl-adv","fl","fl","fl"],
+  legs:["squat","split","bulgar","pistol-a","pistol"],
+  comp:["comp"], core:["plank","plank","plank-1","wheel-knee","wheel","wheel","wheel"], rh:["rhyper"], str:["stretch"],
+};
+function forEx(exId, stageIdx = 0, opt){ const m = MAP[exId]; if(!m) return ""; const k = m[Math.min(stageIdx, m.length - 1)]; return render(P[k], opt); }
+return {render, forEx, P, MAP};
+})();
+
+/*FIG-END*/
+
+</script>
+<script>
 /* ============================================================ UI ============================================================ */
-const KEY = "ogplan-data", KEY_CUR = "ogplan-current", KEY_SYNC = "ogplan-sync", KEY_TAB = "ogplan-tab", GIST_FILE = "calisthenics-data.json";
+const KEY = "ogplan-data", KEY_CUR = "ogplan-current", KEY_SYNC = "ogplan-sync", KEY_TAB = "ogplan-tab2", GIST_FILE = "calisthenics-data.json";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
@@ -564,150 +833,176 @@ const dFmt = d => new Intl.DateTimeFormat("de-AT", {weekday:"short", day:"numeri
 const ls = {get(k, f){ try{ const v = localStorage.getItem(k); return v == null ? f : JSON.parse(v); }catch(e){ return f; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ toast("Speichern im Browser fehlgeschlagen"); } }, del(k){ try{ localStorage.removeItem(k); }catch(e){} }};
 
 let data = OG.normalize(ls.get(KEY, null));
-let tab = ls.get(KEY_TAB, "plan");
-let ui = {confirm:null, exportMd:"", delArm:null, open:{}};
+let tab = ls.get(KEY_TAB, "today");
+let ui = {exportMd:"", delArm:null, sheet:null};
 let undoStack = [];
 
 function save(opts = {}){ ls.set(KEY, data); if(!opts.noSync) scheduleSync(); }
 function touchSettings(){ data.settings.updatedAt = Date.now(); }
 function touchEx(id){ OG.stOf(data, id).updatedAt = Date.now(); }
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
+const fig = (id, idx, cls = "thumb") => `<span class="${cls}">${FIG.forEx(id, idx || 0)}</span>`;
+const isAct = id => (data.active || OG.DEFAULT_ACTIVE).includes(id);
+
+/* kurze Vorgabe für Zeilen: "3×5", "4×9–12 s", "Test" */
+function short(rx){
+  if(rx.test) return "Test";
+  if(rx.kind === "reps") return `${rx.sets}×${rx.reps}`;
+  if(rx.kind === "timer") return rx.sec >= 60 ? `${Math.round(rx.sec/60)} min` : `${rx.sec} s`;
+  if(rx.kind === "count") return rx.text.split(" ")[0].replace("×", "×");
+  if(rx.sec) return `${rx.sets}×${rx.sec} s`;
+  return `${rx.sets}×${rx.lo}${rx.hi !== rx.lo ? "–" + rx.hi : ""} s`;
+}
+function estMinutes(steps){
+  let s = 0;
+  for(const x of steps){
+    s += x.kind === "reps" ? (x.test ? 40 : (x.reps || 8) * 3 + 15) : x.kind === "timer" ? x.sec : x.kind === "count" ? 60 : (x.test ? 40 : (x.hi || x.sec || 20) + 15);
+    s += x.rest || 0;
+  }
+  return Math.round(s / 60 / 5) * 5;
+}
 
 /* ---------------- Rendering ---------------- */
 function render(){
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
-  const m = $("#main");
-  m.innerHTML = tab === "plan" ? renderPlan() : tab === "week" ? renderWeek() : renderData();
-  renderSyncState();
+  $("#main").innerHTML = tab === "today" ? renderToday() : tab === "stand" ? renderStand() : tab === "week" ? renderWeek() : renderData();
+  renderSheet(); renderSyncState();
 }
 
-function restFor(step){ return step.rest; }
-function rxSummary(rx){ return OG.fmtRx(rx); }
-
-function exCard(ex, opts = {}){
-  const st = OG.stOf(data, ex.id), mode = data.settings.mode;
-  if(ex.fixed){
-    const rx = OG.prescribe(ex, st, mode);
-    return `<div class="card ex"><div class="ex-h"><div class="t"><h3>${esc(ex.name)}</h3><div class="small muted">${esc(ex.p)}</div></div>
-      ${rx.A ? '<span class="tag a">Annahme</span>' : ""}${toggleBtn(ex)}</div>
-      <div class="rx"><div class="kv"><span>Vorgabe</span><b>${esc(OG.fmtRx(rx))}</b></div>${rx.restSec ? `<div class="kv"><span>Dazwischen</span><b>${rx.restSec} s ${esc(rx.restLabel)}</b></div>` : ""}</div>
-      ${ex.cue ? `<div class="small muted">${esc(ex.cue)}</div>` : ""}</div>`;
-  }
-  const idx = st.stage || 0, stg = ex.stages[idx], rx = OG.prescribe(ex, st, mode), mx = st.max?.[idx];
-  const rest = opts.rest ?? (ex.cat === "skill" ? data.settings.restSkill : ex.cat === "finish" ? data.settings.restFinish : data.settings.restSingle);
-  const sg = OG.stagnation(data, ex.id);
-  const conf = ui.confirm && ui.confirm.exId === ex.id ? `<div class="confirm"><div>Auf <b>${esc(ex.stages[ui.confirm.to].name)}</b> wechseln? Der Max wird für diese Stufe neu getestet.</div>
-      <div class="row"><button class="btn sm primary" data-a="stageok">Wechseln</button><button class="btn sm" data-a="stageno">Abbrechen</button></div></div>` : "";
-  return `<div class="card ex" id="ex-${ex.id}">
-    <div class="ex-h"><div class="t"><h3>${esc(ex.name)}</h3><div class="small muted">${esc(ex.p)}</div></div>${ex.A ? '<span class="tag a">Annahme</span>' : ""}${toggleBtn(ex)}</div>
-    <div class="ladder">${ex.stages.map((s, i) => `<button data-a="stage" data-ex="${ex.id}" data-i="${i}" class="${i === idx ? "cur" : i < idx ? "done" : ""}" aria-pressed="${i === idx}"><b>${esc(s.lvl)}</b>${esc(s.name)}</button>`).join("")}</div>
-    ${conf}
-    <div class="row"><div class="maxin"><span class="small muted">Max</span><input type="number" inputmode="numeric" min="0" step="1" value="${mx ?? ""}" placeholder="–" data-a="max" data-ex="${ex.id}" aria-label="Max ${esc(ex.name)}"><span class="small muted">${OG.unitOf(stg.kind)}</span></div>
-      <span class="tag lvl">${esc(stg.lvl)}</span><span class="small muted">${esc(stg.p)}</span></div>
-    <div class="rx">
-      <div class="kv"><span>Heute</span><b>${esc(rxSummary(rx))}</b></div>
-      <div class="kv"><span>Pause</span><b>${rx.test ? "–" : mmss(rest)}</b></div>
-      ${rx.up ? `<div class="kv" style="grid-column:1/-1"><span>Aufstiegsziel${rx.up.A ? " (teils Annahme)" : ""}</span><b style="font-size:15px">${esc(rx.up.text)}</b></div>` : ""}
-    </div>
-    ${rx.book ? `<div class="small muted">Buch: ${esc(rx.book)}</div>` : ""}
-    ${rx.notes.map(n => `<div class="note ${n.includes("Annahme") ? "" : ""}">${rx.A && n.includes("Annahme") ? '<span class="tag a">Annahme</span> ' : ""}${esc(n)}</div>`).join("")}
-    ${mode === "re1" || mode === "re2" ? `<div class="note"><span class="tag a">Annahme</span> ${mode === "re1" ? "Wiedereinstieg Woche 1: halbe Sätze, 2 Wdh. weniger, Haltezeiten 70 %." : "Wiedereinstieg Woche 2: volle Sätze, 1 Wdh. weniger, Haltezeiten 85 %."}</div>` : ""}
-    ${sg ? `<div class="note warn">${esc(sg.text)}</div>` : ""}
-    ${ex.cue ? `<div class="small muted">${esc(ex.cue)}</div>` : ""}
-  </div>`;
+function rowFor(ex){
+  const st = OG.stOf(data, ex.id), rx = OG.prescribe(ex, st, data.settings.mode), idx = st.stage || 0;
+  const sub = ex.stages ? ex.stages[idx].name : (ex.fixed?.kind === "count" ? ex.fixed.text : "");
+  const warn = ex.stages && OG.stagnation(data, ex.id);
+  return `<button class="xrow" data-a="sheet" data-ex="${ex.id}">${fig(ex.id, idx)}
+    <span class="xt"><b>${esc(ex.stages ? ex.name : ex.name.split(":")[0])}</b><span>${esc(sub)}${warn ? ' · <em class="stag">stagniert</em>' : ""}</span></span>
+    <span class="pill ${rx.test ? "test" : ""}">${esc(short(rx))}</span></button>`;
 }
-function toggleBtn(ex){ return `<button class="btn sm ghost" data-a="deact" data-ex="${ex.id}" aria-label="${esc(ex.name)} aus dem Plan nehmen" title="Aus dem Plan nehmen">✕</button>`; }
 
-function renderPlan(){
-  const s = data.settings, B = OG.planBlocks(data), act = data.active || OG.DEFAULT_ACTIVE;
-  const cur = ls.get(KEY_CUR, null);
+function renderToday(){
+  const s = data.settings, B = OG.planBlocks(data), steps = OG.buildSteps(data), cur = ls.get(KEY_CUR, null);
   const advice = OG.globalAdvice(data);
-  const modes = Object.entries(OG.MODE_LABEL).map(([k, v]) => `<button data-a="mode" data-m="${k}" aria-pressed="${s.mode === k}">${v}</button>`).join("");
-  const nPush = OG.activeList(data).filter(e => e.cat === "push").length, nPull = OG.activeList(data).filter(e => e.cat === "pull").length;
-  const mu = OG.byId.mu, pst = OG.stOf(data, "pull"), dst = OG.stOf(data, "dips");
-  const muReady = !act.includes("mu") && (pst.stage||0) >= 2 && (pst.max?.[pst.stage] ?? 0) >= 5 && (dst.stage||0) >= 2 && (dst.max?.[dst.stage] ?? 0) >= 5;
-  const inactive = OG.CATALOG.filter(e => !act.includes(e.id));
-  let h = `${cur ? `<div class="card" style="border-color:var(--accent)"><h2>Training unterbrochen</h2><div class="muted">Begonnen ${dFmt(cur.start)}, Schritt ${cur.i + 1} von ${cur.steps.length}.</div>
-      <div class="row"><button class="btn primary" data-a="resume">Fortsetzen</button><button class="btn" data-a="finishcur">Beenden &amp; auswerten</button><button class="btn ghost" data-a="dropcur">Verwerfen</button></div></div>` : ""}
-    <div class="card"><h2>Modus</h2><div class="seg">${modes}</div>
-      <div class="small muted">${s.mode === "deload" ? "Deload (S. 103–104): 1–2 Einheiten diese Woche, je eine Drück-, Zug- und Beinübung mit 1–2 Sätzen, Skill und Beweglichkeit bleiben. Am Ende der Woche Max testen." :
-        s.mode === "normal" ? "Normal: 3× pro Woche Ganzkörper, z. B. Mo/Mi/Fr (S. 89)." : "Wiedereinstieg nach Pause – vom Buch nicht vorgegeben, Zahlen sind Annahmen. Danach zurück auf „Normal“."}</div>
-      <button class="btn primary big" data-a="start">Training starten</button></div>
-    ${advice.map(a => `<div class="note ${a.lvl === "warn" ? "warn" : ""}">${esc(a.text)}</div>`).join("")}
-    ${muReady ? `<div class="note good">Muscle-up-Voraussetzung erreicht (je ≥5 Pullups und Dips, S. 475). <button class="btn sm" data-a="act" data-ex="mu">Muscle-up in den Plan</button></div>` : ""}
-    ${nPush > 2 || nPull > 2 ? `<div class="note warn">Mehr als 2 Drück- oder Zugübungen. Das Buch empfiehlt 2 + 2 (S. 49, 73), 3 nur wenn der Fortschritt bleibt (S. 250).</div>` : ""}`;
-  h += `<div class="block-h"><h2>1 · Aufwärmen · ca. 5 min</h2><span class="small muted">S. 244–246</span></div>` + B.warm.map(e => exCard(e)).join("");
-  h += `<div class="block-h"><h2>2 · Skill</h2><span class="small muted">frisch, nach Gefühl · S. 247</span></div>` + B.skill.map(e => exCard(e, {rest:s.restSkill})).join("");
-  h += `<div class="block-h"><h2>3 · Kraft</h2><span class="small muted">Paare Drücken ⇄ Ziehen · S. 78–79</span></div>`;
-  B.pairs.forEach((p, i) => {
-    h += p.length > 1 ? `<div class="pairbox"><div class="lbl">Paar ${"ABCD"[i]} · Supersatz abwechselnd, Pause halbiert auf ${mmss(s.restPair)} (S. 78–79)</div>${p.map(e => exCard(e, {rest:s.restPair})).join("")}</div>` : p.map(e => exCard(e)).join("");
-  });
-  h += `<div class="block-h"><h2>4 · Beine</h2><span class="small muted">Buch: nicht behandelt (S. 50)</span></div>` + B.legs.map(e => exCard(e)).join("");
-  h += `<div class="block-h"><h2>5 · Abschluss</h2><span class="small muted">Core, Prehab, Dehnen · S. 61–62, 83–84</span></div>` + B.finish.map(e => exCard(e, {rest:s.restFinish})).join("");
-  if(inactive.length) h += `<details class="card"><summary>Weitere Übungen (${inactive.length})</summary><div class="slist">${inactive.map(e => `<div class="row" style="justify-content:space-between"><span>${esc(e.name)} <span class="small muted">${esc(OG.CAT_LABEL[e.cat])} · ${esc(e.p)}</span></span><button class="btn sm" data-a="act" data-ex="${e.id}">Hinzufügen</button></div>`).join("")}</div></details>`;
+  const nEx = new Set(steps.map(x => x.exId)).size, tests = new Set(steps.filter(x => x.test).map(x => x.exId)).size;
+  const sit = {normal:"Normal trainieren", re1:"Nach einer Pause – Woche 1", re2:"Nach einer Pause – Woche 2", deload:"Deload-Woche (Erholung)"};
+  let h = `<div class="hero"><div><div class="muted small">${new Intl.DateTimeFormat("de-AT", {weekday:"long", day:"numeric", month:"long"}).format(new Date())}</div><h1>Dein Training</h1></div></div>`;
+  if(cur) h += `<div class="card accent"><b>Training unterbrochen</b><div class="muted small">Begonnen ${dFmt(cur.start)} · Schritt ${cur.i + 1} von ${cur.steps.length}</div>
+      <div class="row"><button class="btn primary" data-a="resume">Fortsetzen</button><button class="btn" data-a="finishcur">Beenden</button><button class="btn ghost" data-a="dropcur">Verwerfen</button></div></div>`;
+  h += `<div class="card"><label class="sit"><span class="muted small">Situation</span><select data-a="mode">${Object.entries(sit).map(([k, v]) => `<option value="${k}" ${s.mode === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+      <div class="sum"><div><b>≈ ${estMinutes(steps)} min</b><span>Dauer</span></div><div><b>${nEx}</b><span>Übungen</span></div><div><b>${tests}</b><span>Max-Tests</span></div></div>
+      <button class="btn primary big" data-a="start">▶ Training starten</button>
+      ${tests ? `<div class="hint">Bei ${tests} Übung${tests > 1 ? "en" : ""} fehlt der Max – dafür gibt es heute nur einen Testsatz. Max eintragen kannst du unter „Stand“.</div>` : ""}</div>`;
+  if(advice.length) h += `<div class="note ${advice[0].lvl === "warn" ? "warn" : ""}">${esc(advice[0].text)}</div>`;
+  const block = (title, sub, inner) => inner ? `<section class="blk"><div class="blk-h"><h2>${title}</h2>${sub ? `<span>${sub}</span>` : ""}</div>${inner}</section>` : "";
+  h += block("Aufwärmen", "≈ 5 min", `<div class="list">${B.warm.map(rowFor).join("")}</div>`);
+  h += block("Skill", "frisch, nach Gefühl", B.skill.length ? `<div class="list">${B.skill.map(rowFor).join("")}</div>` : "");
+  h += block("Kraft", "Paare abwechselnd", B.pairs.map((p, i) => p.length > 1 ? `<div class="pair"><span class="pl">Paar ${"ABCD"[i]} · abwechselnd · Pause ${mmss(s.restPair)}</span><div class="list">${p.map(rowFor).join("")}</div></div>` : `<div class="list">${p.map(rowFor).join("")}</div>`).join(""));
+  h += block("Beine", "", B.legs.length ? `<div class="list">${B.legs.map(rowFor).join("")}</div>` : "");
+  h += block("Abschluss", "Core & Dehnen", B.finish.length ? `<div class="list">${B.finish.map(rowFor).join("")}</div>` : "");
   return h;
+}
+
+function renderStand(){
+  const groups = [["skill", "Skills"], ["push", "Drücken"], ["pull", "Ziehen"], ["legs", "Beine"], ["finish", "Core & Abschluss"], ["warm", "Aufwärmen"]];
+  let h = `<div class="hero"><div><h1>Stand & Max</h1><div class="muted small">Stell ein, auf welcher Stufe du bist, und trag deinen Max ein. Daraus berechnet die App dein Training. Ohne Max gibt es beim nächsten Training einen Testsatz.</div></div></div>`;
+  for(const [cat, title] of groups){
+    const list = OG.CATALOG.filter(e => e.cat === cat); if(!list.length) continue;
+    h += `<section class="blk"><div class="blk-h"><h2>${title}</h2></div><div class="list">`;
+    for(const ex of list){
+      const on = isAct(ex.id), st = OG.stOf(data, ex.id), idx = st.stage || 0;
+      if(!ex.stages){
+        h += `<div class="srow ${on ? "" : "off"}">${fig(ex.id, 0)}<span class="xt"><b>${esc(ex.name)}</b></span>${sw(ex.id, on)}</div>`; continue;
+      }
+      const stg = ex.stages[idx], mx = st.max?.[idx];
+      h += `<div class="scard ${on ? "" : "off"}" id="st-${ex.id}"><div class="srow">${fig(ex.id, idx)}<span class="xt"><b>${esc(ex.name)}</b>${ex.A ? '<span class="tag a">Annahme</span>' : ""}</span>${sw(ex.id, on)}</div>
+        ${on ? `<div class="sfields"><label class="f"><span>Aktuelle Stufe</span><select data-a="stage" data-ex="${ex.id}">${ex.stages.map((s, i) => `<option value="${i}" ${i === idx ? "selected" : ""}>${s.lvl === "–" ? "" : esc(s.lvl) + " · "}${esc(s.name)}</option>`).join("")}</select></label>
+          <label class="f max"><span>Max (${OG.unitOf(stg.kind)})</span><input type="number" inputmode="numeric" min="0" step="1" value="${mx ?? ""}" placeholder="Test" data-a="max" data-ex="${ex.id}"></label></div>` : ""}</div>`;
+    }
+    h += `</div></section>`;
+  }
+  return h;
+}
+const sw = (id, on) => `<label class="switch" title="Im Plan"><input type="checkbox" data-a="toggle" data-ex="${id}" ${on ? "checked" : ""} aria-label="Im Plan"><i></i></label>`;
+
+function renderSheet(){
+  const el = $("#sheet");
+  if(!ui.sheet){ el.hidden = true; return; }
+  const ex = OG.byId[ui.sheet], st = OG.stOf(data, ex.id), rx = OG.prescribe(ex, st, data.settings.mode), idx = st.stage || 0;
+  const s = data.settings, inPair = OG.planBlocks(data).pairs.some(p => p.length > 1 && p.includes(ex));
+  const rest = ex.cat === "skill" ? s.restSkill : ex.cat === "finish" ? (rx.restSec ?? s.restFinish) : inPair ? s.restPair : ex.cat === "warm" ? 0 : s.restSingle;
+  const sg = ex.stages && OG.stagnation(data, ex.id);
+  el.hidden = false;
+  el.innerHTML = `<div class="sheet-bg" data-a="close"></div><div class="sheet-in" role="dialog" aria-label="${esc(ex.name)}">
+    <button class="x" data-a="close" aria-label="Schließen">✕</button>
+    ${fig(ex.id, idx, "bigfig")}
+    <h2>${esc(ex.name)}</h2>${ex.stages ? `<div class="muted">${esc(ex.stages[idx].name)} <span class="tag lvl">${esc(ex.stages[idx].lvl)}</span></div>` : ""}
+    <div class="sum"><div><b>${esc(short(rx))}</b><span>${rx.test ? "Testsatz" : rx.kind === "reps" ? "Sätze × Wdh." : rx.kind === "timer" ? "Dauer" : rx.kind === "count" ? "Vorgabe" : "Sätze × Sekunden"}</span></div>
+      <div><b>${rest ? mmss(rest) : "–"}</b><span>Pause</span></div>${ex.stages ? `<div><b>${st.max?.[idx] ?? "–"}</b><span>Max</span></div>` : ""}</div>
+    ${ex.cue ? `<p>${esc(ex.cue)}</p>` : ""}
+    ${rx.up ? `<div class="note good"><b>Aufstieg:</b> ${esc(rx.up.text)}${rx.up.A ? ' <span class="tag a">Annahme</span>' : ""}</div>` : ""}
+    ${sg ? `<div class="note warn">${esc(sg.text)}</div>` : ""}
+    ${rx.notes.map(n => `<div class="note">${n.includes("Annahme") ? '<span class="tag a">Annahme</span> ' : ""}${esc(n.replace("Annahme: ", ""))}</div>`).join("")}
+    <details><summary>Woher kommen die Zahlen?</summary><div class="small muted">${esc(rx.book || "")} ${rx.book ? "·" : ""} Übung: ${esc(ex.p)}${rx.A ? " · Diese Vorgabe enthält eigene Annahmen (siehe README)." : ""}</div></details>
+    ${ex.stages ? `<button class="btn" data-a="gostand" data-ex="${ex.id}">Stufe oder Max ändern</button>` : ""}</div>`;
 }
 
 function renderWeek(){
   const g = OG.weekGrid(data), tgt = data.settings.weeklyTarget;
   const head = `<div class="wk head"><span></span>${["Mo","Di","Mi","Do","Fr","Sa","So"].map(d => `<span>${d}</span>`).join("")}<span></span></div>`;
-  const rows = g.map(w => `<div class="wk"><span class="l">${w.start.slice(8)}.${w.start.slice(5,7)}.</span>${w.cells.map(c => `<i class="${c.c ? "on" : ""} ${c.today ? "today" : ""} ${c.future ? "fut" : ""}" title="${c.k}${c.c ? ": " + c.c + " Einheit(en)" : ""}"></i>`).join("")}<span class="n ${w.n >= tgt ? "ok" : w.cells.some(c => c.future) ? "" : "lo"}">${w.n}/${tgt}</span></div>`).join("");
+  const rows = g.map(w => `<div class="wk"><span class="l">${w.start.slice(8)}.${w.start.slice(5,7)}.</span>${w.cells.map(c => `<i class="${c.c ? "on" : ""} ${c.today ? "today" : ""} ${c.future ? "fut" : ""}" title="${c.k}"></i>`).join("")}<span class="n ${w.n >= tgt ? "ok" : w.cells.some(c => c.future) ? "" : "lo"}">${w.n}/${tgt}</span></div>`).join("");
   const done = g.filter(w => !w.cells.some(c => c.future)), hit = done.filter(w => w.n >= tgt).length;
   const ses = data.sessions.slice().sort((a,b) => b.date.localeCompare(a.date)).slice(0, 40);
-  return `<div class="card"><h2>Letzte 8 Wochen</h2><div class="small muted">Soll ${tgt}× pro Woche (S. 89). Konstanz ist der Schlüssel (S. 91).</div>
-      <div class="weeks">${head}${rows}</div><div class="small">${hit} von ${done.length} abgeschlossenen Wochen erreicht.</div>
+  return `<div class="hero"><div><h1>Verlauf</h1><div class="muted small">Soll ${tgt}× pro Woche. ${hit} von ${done.length} abgeschlossenen Wochen geschafft.</div></div></div>
+    <div class="card"><div class="weeks">${head}${rows}</div>
       <div class="row"><button class="btn" data-a="manual">+ Einheit ohne Trainingsmodus</button><button class="btn ghost" data-a="undo" ${undoStack.length ? "" : "disabled"}>↶ Rückgängig</button></div></div>
-    <div class="card"><h2>Einheiten</h2>${ses.length ? `<div class="slist">${ses.map(sesRow).join("")}</div>` : '<div class="muted">Noch keine Einheit.</div>'}</div>`;
+    <section class="blk"><div class="blk-h"><h2>Einheiten</h2></div>${ses.length ? `<div class="list">${ses.map(sesRow).join("")}</div>` : '<div class="muted">Noch keine Einheit.</div>'}</section>`;
 }
 function sesRow(x){
   const armed = ui.delArm === x.id;
   const items = (x.items||[]).filter(i => i.values?.length && OG.byId[i.exId]?.stages);
   return `<div class="ses"><div class="top"><b>${dFmt(x.date)}</b><span class="small muted">${x.manual ? "ohne Trainingsmodus" : (OG.MODE_LABEL[x.mode]||"") + (x.durationSec ? " · " + Math.round(x.durationSec/60) + " min" : "")}</span></div>
-    ${items.length ? `<div class="small">${items.map(i => `${esc(OG.byId[i.exId].name)}: ${i.values.join("/")} ${OG.unitOf(i.kind)}${i.test ? " (Test)" : ""}`).join(" · ")}</div>` : ""}
+    ${items.length ? `<div class="small">${items.map(i => `${esc(OG.byId[i.exId].name)}: <b>${i.values.join("/")}</b> ${OG.unitOf(i.kind)}${i.test ? " (Test)" : ""}`).join("<br>")}</div>` : ""}
     <div><button class="btn sm ${armed ? "danger" : "ghost"}" data-a="delses" data-id="${x.id}">${armed ? "Wirklich löschen?" : "Löschen"}</button></div></div>`;
 }
 
 function renderData(){
   const sy = ls.get(KEY_SYNC, {}), s = data.settings;
-  return `<div class="card"><h2>Sync über GitHub Gist</h2>
-      <div class="small muted">Classic Token mit nur dem Recht „gist“. Der Token bleibt nur auf diesem Gerät.</div>
-      <label class="f">Token<input type="password" id="tok" autocomplete="off" value="${esc(sy.token || "")}" placeholder="ghp_…"></label>
+  return `<div class="hero"><div><h1>Daten</h1></div></div>
+    <div class="card"><h2>Sync über GitHub Gist</h2>
+      <div class="small muted">Classic Token mit nur dem Recht „gist“. Der Token bleibt auf diesem Gerät.</div>
+      <label class="f"><span>Token</span><input type="password" id="tok" autocomplete="off" value="${esc(sy.token || "")}" placeholder="ghp_…"></label>
       <div class="row"><button class="btn primary" data-a="connect">${sy.gistId ? "Neu verbinden" : "Verbinden"}</button>${sy.gistId ? `<button class="btn" data-a="syncnow">Jetzt abgleichen</button><button class="btn ghost" data-a="disconnect">Trennen</button>` : ""}</div>
-      <div class="small muted" id="syncInfo">${sy.gistId ? `Gist ${esc(sy.gistId.slice(0,8))}… · zuletzt ${sy.last ? new Date(sy.last).toLocaleString("de-AT") : "noch nie"}` : "Nicht verbunden."}</div></div>
-    <div class="card"><h2>Für Claude exportieren</h2><div class="small muted">Markdown mit Stufen, Max-Werten, Zielen, Einheiten pro Woche, Pausen, Verlauf und Rohdaten.</div>
+      <div class="small muted">${sy.gistId ? `Verbunden · zuletzt ${sy.last ? new Date(sy.last).toLocaleString("de-AT") : "noch nie"}` : "Nicht verbunden."}</div></div>
+    <div class="card"><h2>Für Claude exportieren</h2><div class="small muted">Zusammenfassung mit Stufen, Max, Zielen, Einheiten pro Woche, Pausen, Verlauf und Rohdaten.</div>
       <div class="row"><button class="btn primary" data-a="export">Für Claude exportieren</button>${ui.exportMd ? `<button class="btn" data-a="copymd">Kopieren</button><button class="btn" data-a="dlmd">Herunterladen</button>` : ""}</div>
       ${ui.exportMd ? `<textarea readonly id="mdOut">${esc(ui.exportMd)}</textarea>` : ""}</div>
     <div class="card"><h2>Backup</h2><div class="row"><button class="btn" data-a="dljson">JSON speichern</button><label class="btn">JSON laden<input type="file" accept="application/json,.json" id="loadJson" hidden></label></div>
-      <div class="small muted">Laden führt das Backup mit den vorhandenen Daten zusammen, es geht nichts verloren.</div></div>
-    <div class="card"><h2>Einstellungen</h2>
+      <div class="small muted">Laden führt das Backup mit den vorhandenen Daten zusammen.</div></div>
+    <details class="card"><summary><b>Einstellungen</b></summary>
       <div class="grid2">
-        <label class="f">Soll pro Woche<input type="number" min="1" max="7" data-set="weeklyTarget" value="${s.weeklyTarget}"></label>
-        <label class="f">Pause Paar (s)<input type="number" min="30" step="15" data-set="restPair" value="${s.restPair}"></label>
-        <label class="f">Pause einzeln (s)<input type="number" min="60" step="15" data-set="restSingle" value="${s.restSingle}"></label>
-        <label class="f">Pause Skill (s)<input type="number" min="15" step="15" data-set="restSkill" value="${s.restSkill}"></label>
-        <label class="f">Pause Abschluss (s)<input type="number" min="15" step="15" data-set="restFinish" value="${s.restFinish}"></label>
+        <label class="f"><span>Soll pro Woche</span><input type="number" min="1" max="7" data-set="weeklyTarget" value="${s.weeklyTarget}"></label>
+        <label class="f"><span>Pause Paar (s)</span><input type="number" min="30" step="15" data-set="restPair" value="${s.restPair}"></label>
+        <label class="f"><span>Pause einzeln (s)</span><input type="number" min="60" step="15" data-set="restSingle" value="${s.restSingle}"></label>
+        <label class="f"><span>Pause Skill (s)</span><input type="number" min="15" step="15" data-set="restSkill" value="${s.restSkill}"></label>
+        <label class="f"><span>Pause Abschluss (s)</span><input type="number" min="15" step="15" data-set="restFinish" value="${s.restFinish}"></label>
       </div>
-      <div class="small muted">Buch: 3–5 min zwischen Kraftsätzen, nie unter 3 min; als Paar halbiert (S. 78–79). Skill- und Abschlusspausen sind Annahmen.</div>
-      <div class="row"><button class="btn" data-a="cycle">Neuen Zyklus starten</button></div>
-      <div class="small muted">${s.cycleStart ? "Zyklus seit " + dFmt(s.cycleStart) + ". " : ""}Zyklus 4–8 Wochen, danach Deload-Woche und Max-Test (S. 68, 104).</div></div>`;
+      <div class="small muted">Buch: 3–5 min zwischen Kraftsätzen, als Paar halbiert (S. 78–79).</div>
+      <button class="btn" data-a="cycle">Neuen Zyklus starten</button>
+      <div class="small muted">${s.cycleStart ? "Zyklus seit " + dFmt(s.cycleStart) + ". " : ""}Nach 4–8 Wochen eine Deload-Woche (S. 68, 90).</div></details>`;
 }
 
 /* ---------------- Aktionen ---------------- */
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-a],[data-tab]"); if(!b) return;
-  if(b.dataset.tab){ tab = b.dataset.tab; ls.set(KEY_TAB, tab); render(); window.scrollTo({top:0}); return; }
+  const b = e.target.closest("[data-a],[data-tab]"); if(!b || b.closest("#train")) return;
+  if(b.dataset.tab){ tab = b.dataset.tab; ls.set(KEY_TAB, tab); ui.sheet = null; render(); window.scrollTo({top:0}); return; }
   const a = b.dataset.a, id = b.dataset.ex;
+  if(b.tagName === "SELECT" || b.tagName === "INPUT") return;
   if(a !== "delses") ui.delArm = null;
   switch(a){
-    case "mode": data.settings.mode = b.dataset.m; touchSettings(); save(); render(); break;
-    case "stage": { const st = OG.stOf(data, id), i = +b.dataset.i; if(i === (st.stage||0)){ ui.confirm = null; render(); break; } ui.confirm = {exId:id, to:i}; render(); break; }
-    case "stageok": { const c = ui.confirm; if(c){ const st = OG.stOf(data, c.exId); st.stage = c.to; delete st.max[c.to]; delete st.target[c.to]; delete st.retest[c.to]; touchEx(c.exId); save(); toast("Stufe gewechselt – nächstes Training startet mit einem Testsatz"); } ui.confirm = null; render(); break; }
-    case "stageno": ui.confirm = null; render(); break;
-    case "deact": setActive(id, false); break;
-    case "act": setActive(id, true); break;
+    case "sheet": ui.sheet = id; renderSheet(); break;
+    case "close": ui.sheet = null; renderSheet(); break;
+    case "gostand": ui.sheet = null; tab = "stand"; ls.set(KEY_TAB, tab); render(); setTimeout(() => $("#st-" + id)?.scrollIntoView({block:"center"}), 30); break;
     case "start": startWorkout(); break;
     case "resume": resumeWorkout(); break;
-    case "finishcur": { const cur = ls.get(KEY_CUR, null); if(cur){ W = cur; finishWorkout(); } break; }
+    case "finishcur": { const cur = ls.get(KEY_CUR, null); if(cur){ W = cur; $("#train").hidden = false; document.body.style.overflow = "hidden"; finishWorkout(); } break; }
     case "dropcur": ls.del(KEY_CUR); render(); toast("Training verworfen"); break;
     case "manual": addManual(); break;
     case "undo": doUndo(); break;
@@ -723,22 +1018,31 @@ document.addEventListener("click", e => {
   }
 });
 document.addEventListener("change", e => {
-  const t = e.target;
-  if(t.dataset.a === "max"){
-    const st = OG.stOf(data, t.dataset.ex), v = t.value === "" ? null : Math.max(0, Math.round(+t.value)), i = st.stage || 0;
+  const t = e.target; if(t.closest("#train")) return;
+  const a = t.dataset.a, id = t.dataset.ex;
+  if(a === "mode"){ data.settings.mode = t.value; touchSettings(); save(); render(); }
+  if(a === "toggle") setActive(id, t.checked);
+  if(a === "stage"){
+    const st = OG.stOf(data, id), i = +t.value; st.stage = i; delete st.max[i]; delete st.target[i]; delete st.retest[i]; touchEx(id); save(); render();
+    toast("Stufe gesetzt – Max eintragen oder beim nächsten Training testen");
+  }
+  if(a === "max"){
+    const st = OG.stOf(data, id), v = t.value === "" ? null : Math.max(0, Math.round(+t.value)), i = st.stage || 0;
     if(v == null) delete st.max[i]; else st.max[i] = v;
-    delete st.target[i]; delete st.retest[i]; touchEx(t.dataset.ex); save(); render();
+    delete st.target[i]; delete st.retest[i]; touchEx(id); save(); toast("Max gespeichert");
   }
   if(t.dataset.set){ const v = Math.round(+t.value); if(v > 0){ data.settings[t.dataset.set] = v; touchSettings(); save(); render(); } }
   if(t.id === "loadJson" && t.files[0]){
-    t.files[0].text().then(txt => { const inc = JSON.parse(txt); data = OG.merge(data, inc); save(); render(); toast("Backup zusammengeführt"); }).catch(() => toast("Datei konnte nicht gelesen werden"));
+    t.files[0].text().then(txt => { data = OG.merge(data, JSON.parse(txt)); save(); render(); toast("Backup zusammengeführt"); }).catch(() => toast("Datei konnte nicht gelesen werden"));
   }
 });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && ui.sheet){ ui.sheet = null; renderSheet(); } });
 function setActive(id, on){
   let act = (data.active || OG.DEFAULT_ACTIVE).filter(x => x !== id);
   if(on) act.push(id);
   data.active = OG.CATALOG.map(e => e.id).filter(x => act.includes(x)); data.activeAt = Date.now(); save(); render();
-  toast(on ? "Zum Plan hinzugefügt" : "Aus dem Plan genommen – unter „Weitere Übungen“ wieder hinzufügbar");
+  const n = c => OG.activeList(data).filter(e => e.cat === c).length;
+  if(on && (n("push") > 2 || n("pull") > 2)) toast("Mehr als 2 Drück- oder Zugübungen – das Buch empfiehlt 2 + 2 (S. 49)");
 }
 function download(name, text, type){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 function addManual(){
@@ -767,7 +1071,7 @@ function beep(freq = 880, dur = .12, when = 0){
     o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + .02); }catch(e){}
 }
 const vib = p => { try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} };
-async function wakeOn(){ try{ if("wakeLock" in navigator && !wake) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => wake = null); } }catch(e){} }
+async function wakeOn(){ try{ if("wakeLock" in navigator && !wake){ wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => wake = null); } }catch(e){} }
 function wakeOff(){ try{ wake && wake.release(); }catch(e){} wake = null; }
 function persistW(){ if(W) ls.set(KEY_CUR, W); }
 
@@ -778,15 +1082,14 @@ function startWorkout(){
   W = {id:uid(), start:new Date().toISOString(), mode:data.settings.mode, steps, i:0, phase:"set", vals:{}, restEnd:0, restTotal:0, holdStart:0, cur:null};
   initStepValue(); persistW(); openTrain();
 }
-function resumeWorkout(){ audio(); W = ls.get(KEY_CUR, null); if(!W) return; if(W.phase === "rest" && W.restEnd < Date.now()) nextStep(); openTrain(); }
+function resumeWorkout(){ audio(); W = ls.get(KEY_CUR, null); if(!W) return; if(W.phase === "rest" && W.restEnd < Date.now()){ W.phase = "set"; W.i++; if(W.i >= W.steps.length) return finishWorkout(); initStepValue(); } openTrain(); }
 function openTrain(){ $("#train").hidden = false; document.body.style.overflow = "hidden"; wakeOn(); clearInterval(tick); tick = setInterval(onTick, 200); renderTrain(); }
 function closeTrain(){ $("#train").hidden = true; document.body.style.overflow = ""; wakeOff(); clearInterval(tick); tick = null; render(); }
 function step(){ return W.steps[W.i]; }
 function initStepValue(){
   const s = step(); if(!s) return;
-  W.holdStart = 0; W.beeped = {};
+  W.holdStart = 0; W.beeped = {}; W.timerEnd = 0;
   W.cur = s.kind === "reps" ? (s.test ? 0 : (s.reps ?? 0)) : s.kind === "timer" ? null : 0;
-  if(s.kind === "timer") W.timerEnd = 0;
 }
 function recordValue(v){
   const s = step();
@@ -795,24 +1098,23 @@ function recordValue(v){
     e.values.push(v);
   }
   const rest = s.rest || 0;
-  if(rest > 0){ W.phase = "rest"; W.restTotal = rest; W.restEnd = Date.now() + rest*1000; W.restBeeped = {}; }
-  else nextStep(true);
-  persistW(); renderTrain();
+  if(rest > 0){ W.phase = "rest"; W.restTotal = rest; W.restEnd = Date.now() + rest*1000; W.restBeeped = {}; persistW(); renderTrain(); }
+  else nextStep();
 }
-function nextStep(silent){
+function nextStep(){
   W.i++; W.phase = "set";
   if(W.i >= W.steps.length){ finishWorkout(); return; }
-  initStepValue(); persistW(); if(!silent) renderTrain();
+  initStepValue(); persistW(); renderTrain();
 }
 function onTick(){
-  if(!W) return;
+  if(!W || W.done) return;
   const s = step(); if(!s) return;
   if(W.phase === "rest"){
     const left = Math.ceil((W.restEnd - Date.now()) / 1000);
     if(left <= 3 && left >= 1 && !W.restBeeped[left]){ W.restBeeped[left] = 1; beep(660, .1); }
     if(left <= 0){ beep(1320, .35); vib([180, 80, 180]); nextStep(); return; }
     const el = $("#restClock"); if(el) el.textContent = mmss(left);
-    const c = $("#ringArc"); if(c){ const f = Math.max(0, (W.restEnd - Date.now()) / (W.restTotal*1000)); c.style.strokeDashoffset = String(565.5 * (1 - f)); }
+    const c = $("#ringArc"); if(c){ const fr = Math.max(0, (W.restEnd - Date.now()) / (W.restTotal*1000)); c.style.strokeDashoffset = String(565.5 * (1 - fr)); }
   } else if(W.holdStart){
     const t = (Date.now() - W.holdStart) / 1000, el = $("#holdClock");
     if(el){ el.textContent = String(Math.floor(t)); el.className = "huge " + (s.hi && t >= s.hi ? "hi" : s.lo && t >= s.lo ? "lo" : ""); }
@@ -825,76 +1127,88 @@ function onTick(){
     if(left <= 0 && !W.beeped.end){ W.beeped.end = 1; beep(1320, .35); vib([180, 80, 180]); renderTrain(); }
   }
 }
-function targetText(s){
-  if(s.test) return `Testsatz: ${s.goal}`;
-  if(s.kind === "reps") return `Ziel: ${s.reps} Wdh.`;
-  if(s.kind === "timer") return `${mmss(s.sec)} min`;
+function bigTarget(s){
+  if(s.test) return s.kind === "reps" ? "Max Wdh." : "Max halten";
+  if(s.kind === "reps") return `${s.reps} Wdh.`;
+  if(s.kind === "timer") return mmss(s.sec);
   if(s.kind === "count") return s.text;
-  if(s.kind === "skill") return `Konstant ≥ ${s.lo} s · Obergrenze ${s.hi} s`;
-  return `Ziel: ${s.lo}${s.hi !== s.lo ? "–" + s.hi : ""} s`;
+  if(s.kind === "skill") return `≥ ${s.lo} s`;
+  return `${s.lo}${s.hi !== s.lo ? "–" + s.hi : ""} s`;
 }
-function nextName(){ const n = W.steps[W.i + 1]; return n ? `${n.name}${n.of > 1 ? ` · Satz ${n.n}/${n.of}` : ""}` : "Auswertung"; }
+function exCounter(){
+  const ids = []; W.steps.forEach(x => { if(ids[ids.length - 1] !== x.exId) ids.push(x.exId); });
+  let k = 0, last = null; for(let i = 0; i <= W.i; i++){ if(W.steps[i].exId !== last){ k++; last = W.steps[i].exId; } }
+  return `${W.i + 1} / ${W.steps.length}`;
+}
+function nextCard(){
+  const n = W.steps[W.i + 1];
+  if(!n) return `<div class="next"><span class="muted small">Als Nächstes</span><b>Auswertung</b></div>`;
+  return `<div class="next">${fig(n.exId, n.stageIdx, "thumb")}<span class="xt"><span class="muted small">Als Nächstes</span><b>${esc(n.name.split(":")[0])}</b><span class="small">${n.of > 1 ? `Satz ${n.n}/${n.of} · ` : ""}${esc(n.test ? "Testsatz" : bigTarget(n))}</span></span></div>`;
+}
 function renderTrain(){
   const T = $("#train"); if(!W){ T.hidden = true; return; }
   const s = step(), pct = Math.round(W.i / W.steps.length * 100), ex = OG.byId[s.exId];
   let body = "", act = "";
+  const top = `<div class="tr-top"><button class="btn sm ghost" data-t="close">‹ Pause</button><div class="prog"><i style="width:${pct}%"></i></div><span class="small muted">${exCounter()}</span><button class="btn sm" data-t="finish">Ende</button></div>`;
   if(W.phase === "rest"){
     const left = Math.ceil((W.restEnd - Date.now())/1000);
     body = `<div class="muted">${esc(s.restLabel || "Pause")}</div>
       <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="var(--sunk)" stroke-width="14"/><circle id="ringArc" cx="100" cy="100" r="90" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0"/></svg>
-      <div class="c"><b id="restClock">${mmss(left)}</b><span class="muted small">Pause</span></div></div>
-      <div class="muted">Danach: <b style="color:var(--ink)">${esc(nextName())}</b></div>`;
+      <div class="c"><b id="restClock">${mmss(left)}</b><span class="muted small">Pause</span></div></div>${nextCard()}`;
     act = `<div class="row"><button class="btn" data-t="plus15">+15 s</button><button class="btn primary" data-t="skip">Überspringen</button></div>`;
   } else {
-    const head = `<div class="ename">${esc(s.name)}</div>${s.stageName ? `<div class="stage">${esc(s.stageName)}</div>` : ""}
-      <div class="muted">${s.test ? "Testsatz – wird als neuer Max gespeichert" : s.of > 1 ? `Satz ${s.n} von ${s.of}` : ""}</div>
-      <div class="target">${esc(targetText(s))}</div>`;
-    const cue = ex.cue ? `<div class="cue">${esc(ex.cue)}</div>` : "";
+    const chip = s.test ? `<span class="chip test">Testsatz · wird dein neuer Max</span>` : s.of > 1 ? `<span class="chip">Satz ${s.n} von ${s.of}</span>` : "";
+    const head = `${fig(s.exId, s.stageIdx, "tfig")}<div class="ename">${esc(s.name.split(":")[0])}</div>${s.stageName ? `<div class="stage">${esc(s.stageName)}</div>` : ""}${chip}`;
+    const cue = ex.cue ? `<details class="cue"><summary>Technik-Hinweis</summary>${esc(ex.cue)}</details>` : "";
     if(s.kind === "reps"){
-      body = head + `<div class="stepper"><button data-t="minus" aria-label="weniger">−</button><div class="v" id="repv">${W.cur}</div><button data-t="plus" aria-label="mehr">+</button></div>` + cue;
-      act = `<button class="btn primary big" data-t="done">Satz fertig ✓</button>`;
+      body = head + `<div class="goal">${s.test ? "So viele saubere Wdh. wie möglich" : "Ziel"} <b>${esc(s.test ? "" : bigTarget(s))}</b></div>
+        <div class="stepper"><button data-t="minus" aria-label="weniger">−</button><div class="v" id="repv">${W.cur}</div><button data-t="plus" aria-label="mehr">+</button></div><div class="small muted">geschaffte Wiederholungen</div>` + cue;
+      act = `<button class="btn primary big" data-t="done">✓ Satz fertig</button>`;
     } else if(s.kind === "timer"){
       const run = !!W.timerEnd, left = run ? Math.ceil((W.timerEnd - Date.now())/1000) : s.sec;
       body = head + `<div class="huge" id="timerClock">${mmss(left)}</div>` + cue;
-      act = run ? `<button class="btn primary big" data-t="next">Weiter</button>` : `<div class="row"><button class="btn primary" data-t="tstart">Timer starten</button><button class="btn" data-t="next">Überspringen</button></div>`;
+      act = run ? `<button class="btn primary big" data-t="next">Weiter</button>` : `<div class="row"><button class="btn primary" data-t="tstart">▶ Timer starten</button><button class="btn" data-t="next">Überspringen</button></div>`;
     } else if(s.kind === "count"){
-      body = head + cue; act = `<button class="btn primary big" data-t="next">Erledigt ✓</button>`;
+      body = head + `<div class="goal"><b>${esc(s.text)}</b></div>` + cue; act = `<button class="btn primary big" data-t="next">✓ Erledigt</button>`;
     } else {
-      const running = !!W.holdStart;
-      body = head + `<div class="marks">${s.lo ? `<span class="tag">Untergrenze ${s.lo} s ♪</span>` : ""}${s.hi && s.hi !== s.lo ? `<span class="tag">Obergrenze ${s.hi} s ♪♪</span>` : ""}</div>` +
-        (running ? `<div class="huge" id="holdClock">0</div>` :
-         `<div class="stepper"><button data-t="minus" aria-label="weniger">−</button><div class="v" id="repv">${W.cur}</div><button data-t="plus" aria-label="mehr">+</button></div><div class="small muted">Sekunden – mit der Stoppuhr messen oder einstellen</div>`) + cue;
-      act = running ? `<button class="btn primary big" data-t="hstop">Stopp</button>` : `<div class="row"><button class="btn" data-t="hstart">▶ Stoppuhr</button><button class="btn primary" data-t="done" ${W.cur > 0 ? "" : "disabled"}>Speichern ✓</button></div>`;
+      const running = !!W.holdStart, measured = !running && W.cur > 0;
+      body = head + `<div class="goal">${s.test ? "So lange wie sauber möglich" : "Halten"} <b>${esc(s.test ? "" : bigTarget(s))}</b></div>` +
+        (running ? `<div class="huge" id="holdClock">0</div><div class="small muted">Piep bei ${s.lo ? s.lo + " s" : ""}${s.hi && s.hi !== s.lo ? " und " + s.hi + " s" : ""}</div>` :
+         measured ? `<div class="stepper"><button data-t="minus" aria-label="weniger">−</button><div class="v" id="repv">${W.cur}</div><button data-t="plus" aria-label="mehr">+</button></div><div class="small muted">Sekunden gehalten – bei Bedarf korrigieren</div>` :
+         `<div class="small muted">Start drücken, halten, Stopp drücken</div>`) + cue;
+      act = running ? `<button class="btn primary big" data-t="hstop">■ Stopp</button>` :
+            measured ? `<div class="row"><button class="btn" data-t="hstart">↺ Nochmal</button><button class="btn primary" data-t="done">✓ Speichern</button></div>` :
+            `<button class="btn primary big" data-t="hstart">▶ Start</button><button class="btn ghost sm" data-t="manualv">Zeit ohne Stoppuhr eintragen</button>`;
     }
+    if(W.steps[W.i + 1]) body += nextCard();
   }
-  T.innerHTML = `<div class="tr-top"><div class="row" style="justify-content:space-between"><button class="btn sm ghost" data-t="close">‹ Pause</button><span class="small muted">${W.i + 1}/${W.steps.length} · ${OG.MODE_LABEL[W.mode]}</span><button class="btn sm" data-t="finish">Beenden</button></div>
-      <div class="prog"><i style="width:${pct}%"></i></div></div>
-    <div class="tr-body">${body}</div><div class="tr-act">${act}</div>`;
+  T.innerHTML = top + `<div class="tr-body">${body}</div><div class="tr-act">${act}</div>`;
   if(W.phase === "rest") onTick();
 }
 $("#train").addEventListener("click", e => {
   const b = e.target.closest("[data-t]"); if(!b || !W) return; audio();
   const s = step();
   switch(b.dataset.t){
-    case "plus": W.cur++; persistW(); $("#repv").textContent = W.cur; renderTrain(); break;
+    case "plus": W.cur++; persistW(); renderTrain(); break;
     case "minus": W.cur = Math.max(0, W.cur - 1); persistW(); renderTrain(); break;
+    case "manualv": W.cur = s.lo || 1; persistW(); renderTrain(); break;
     case "done": recordValue(W.cur); break;
     case "next": nextStep(); break;
     case "tstart": W.timerEnd = Date.now() + s.sec*1000; W.beeped = {}; persistW(); renderTrain(); break;
     case "hstart": W.holdStart = Date.now(); W.beeped = {}; persistW(); renderTrain(); break;
-    case "hstop": W.cur = Math.floor((Date.now() - W.holdStart)/1000); W.holdStart = 0; persistW(); renderTrain(); break;
+    case "hstop": W.cur = Math.max(1, Math.floor((Date.now() - W.holdStart)/1000)); W.holdStart = 0; persistW(); renderTrain(); break;
     case "plus15": W.restEnd += 15000; W.restTotal += 15; persistW(); onTick(); break;
     case "skip": nextStep(); break;
-    case "close": persistW(); closeTrain(); toast("Training pausiert – im Plan fortsetzen"); break;
+    case "close": persistW(); closeTrain(); toast("Training pausiert – unter „Heute“ fortsetzen"); break;
     case "finish": finishWorkout(); break;
-    case "nextstage": { const st = OG.stOf(data, b.dataset.ex); st.stage = (st.stage||0) + 1; touchEx(b.dataset.ex); save(); b.disabled = true; b.textContent = "Nächste Stufe gesetzt – Test beim nächsten Training"; break; }
+    case "nextstage": { const st = OG.stOf(data, b.dataset.ex); st.stage = (st.stage||0) + 1; touchEx(b.dataset.ex); save(); b.disabled = true; b.textContent = "✓ Nächste Stufe gesetzt – Test beim nächsten Training"; break; }
     case "endsum": W = null; closeTrain(); break;
   }
 });
 
 function finishWorkout(){
   const end = new Date(), items = Object.values(W.vals);
-  ls.del(KEY_CUR);
+  ls.del(KEY_CUR); W.done = true;
   let res = [];
   if(items.length){
     const ses = {id:W.id, date:W.start, end:end.toISOString(), durationSec:Math.round((end - new Date(W.start))/1000), mode:W.mode, manual:false, items, updatedAt:Date.now()};
@@ -906,12 +1220,16 @@ function finishWorkout(){
   const T = $("#train"); T.hidden = false; clearInterval(tick); wakeOff();
   const stag = res.map(r => ({r, sg: OG.stagnation(data, r.exId)})).filter(x => x.sg);
   const adv = OG.globalAdvice(data);
-  T.innerHTML = `<div class="tr-top"><h2 style="font-size:24px">Auswertung</h2><div class="muted small">${items.length ? `${Math.round((end - new Date(W.start))/60000)} min · ${OG.MODE_LABEL[W.mode]}` : "Keine Sätze eingetragen – nichts gespeichert."}</div></div>
-    <div class="tr-body" style="align-content:start">${res.map(r => `<div class="sum-ex"><b>${esc(r.name)}</b><div class="small muted">${esc(r.stageName)}${r.test ? " · Test" : ""}</div>
-      <div>${r.vals.join(" · ")} ${OG.unitOf(W.vals[r.exId].kind)}</div>${r.notes.map(n => `<div class="small">${esc(n)}</div>`).join("")}
-      ${r.up ? `<div class="note good">Aufstiegsziel erreicht: ${esc(r.upText)}<br><button class="btn sm primary" data-t="nextstage" data-ex="${r.exId}" style="margin-top:6px">Nächste Stufe</button></div>` : ""}</div>`).join("")}
-      ${stag.map(x => `<div class="note warn sum-ex"><b>${esc(x.r.name)}</b> ${esc(x.sg.text)}</div>`).join("")}
-      ${adv.map(a => `<div class="note ${a.lvl === "warn" ? "warn" : ""} sum-ex">${esc(a.text)}</div>`).join("")}</div>
+  const ups = res.filter(r => r.up);
+  T.innerHTML = `<div class="tr-top"><span></span><h2 style="font-size:22px;flex:1;text-align:center">Auswertung</h2><span></span></div>
+    <div class="tr-body" style="align-content:start">
+      <div class="sum"><div><b>${Math.round((end - new Date(W.start))/60000)} min</b><span>Dauer</span></div><div><b>${res.length}</b><span>Übungen</span></div><div><b>${ups.length}</b><span>Aufstiege</span></div></div>
+      ${items.length ? "" : '<div class="note">Keine Sätze eingetragen – nichts gespeichert.</div>'}
+      ${ups.map(r => `<div class="note good sum-ex"><b>Aufstiegsziel erreicht: ${esc(r.name)}</b><div class="small">${esc(r.upText)}</div><button class="btn sm primary" data-t="nextstage" data-ex="${r.exId}">Nächste Stufe</button></div>`).join("")}
+      ${res.map(r => `<div class="sum-ex">${fig(r.exId, r.stageIdx, "thumb")}<div><b>${esc(r.name)}</b><div class="small muted">${esc(r.stageName)}${r.test ? " · Test" : ""}</div>
+        <div class="vals">${r.vals.join(" · ")} ${OG.unitOf(W.vals[r.exId].kind)}</div>${r.notes.map(n => `<div class="small">${esc(n)}</div>`).join("")}</div></div>`).join("")}
+      ${stag.map(x => `<div class="note warn sum-ex"><div><b>${esc(x.r.name)}</b> ${esc(x.sg.text)}</div></div>`).join("")}
+      ${adv.map(a => `<div class="note ${a.lvl === "warn" ? "warn" : ""} sum-ex"><div>${esc(a.text)}</div></div>`).join("")}</div>
     <div class="tr-act"><button class="btn primary big" data-t="endsum">Fertig</button></div>`;
 }
 
