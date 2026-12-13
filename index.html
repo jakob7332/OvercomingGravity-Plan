@@ -130,15 +130,15 @@ label.f{display:grid;gap:6px;font-size:14px;color:var(--muted)}
 .sum-ex{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;text-align:left;width:100%}
 
 /* ===== v2 Layout ===== */
-:root{--fig:#d9692b; --fig2:#9c4516; --eq:#8d9196; --box:#ddd8ce}
-@media (prefers-color-scheme:dark){:root{--fig:#f08a4b; --fig2:#a85a2c; --eq:#6f767c; --box:#2a2f33}}
+:root{--fig:#d9692b; --fig2:#9c4516; --fig3:#d9692b; --eq:#8d9196; --box:#ddd8ce}
+@media (prefers-color-scheme:dark){:root{--fig:#f08a4b; --fig2:#a85a2c; --fig3:#f08a4b; --eq:#6f767c; --box:#2a2f33}}
 .fg-eq{stroke:var(--eq);fill:none} .fg-eqf{fill:var(--eq)} .fg-box{fill:var(--box);stroke:var(--eq);stroke-width:1.5} .fg-acc{stroke:var(--good)} .fg-accf{fill:var(--good)}
 body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
 header.top{border-bottom:0}
 .bar{display:flex;align-items:center;gap:10px;padding:10px 16px}
 .logo{width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:13px}
 .brand{font-weight:700;flex:1}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px)}
 .nav .tab{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--muted);padding:6px 0;min-height:52px;border-radius:12px}
 .nav .tab svg{width:24px;height:24px;fill:currentColor}
 .nav .tab[aria-selected="true"]{color:var(--accent);background:var(--accent-soft)}
@@ -206,6 +206,37 @@ label.f.max input{text-align:center;font-weight:700}
 details.cue{font-size:14px;color:var(--muted);max-width:480px} details.cue summary{font-size:14px;min-height:28px}
 .sum-ex{display:flex;gap:12px;align-items:flex-start;text-align:left}
 .sum-ex .vals{font-weight:700;font-size:18px}
+
+.nav .tab{font-size:11px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--sunk);border-radius:12px;padding:4px}
+.seg2 button{border:0;background:none;border-radius:9px;padding:10px;font-weight:650;color:var(--muted);min-height:42px}
+.seg2 button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.chev{font-size:24px;color:var(--muted)}
+.stagec{gap:10px}
+.stg-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stg-h b{font-size:18px}
+.tag.cur{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.setup{margin:0}
+ul.cues{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+ul.cues li{position:relative;padding-left:24px;font-size:15px}
+ul.cues.ok li::before{content:"✓";position:absolute;left:2px;color:var(--good);font-weight:800}
+ul.cues.bad li::before{content:"✗";position:absolute;left:3px;color:var(--bad);font-weight:800}
+details.cue ul.cues{text-align:left;margin-top:6px}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);-webkit-overflow-scrolling:touch}
+.ptab{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%}
+.ptab th,.ptab td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:3px;vertical-align:middle;text-align:center}
+.ptab thead th{position:sticky;top:0;background:var(--surface);min-width:92px;font-weight:650;z-index:1}
+.ptab thead th .thumb{width:56px;height:45px;margin:0 auto 3px}
+.ptab thead th span{display:block;line-height:1.15}
+.ptab th.lv{position:sticky;left:0;background:var(--surface);z-index:2;min-width:58px;text-align:left;padding-left:8px}
+.ptab th.lv b{display:block;font-size:14px} .ptab th.lv span{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.ptab tr.tfirst th,.ptab tr.tfirst td{border-top:2px solid var(--ink)}
+.ptab td button{border:0;background:var(--sunk);border-radius:8px;padding:6px 4px;width:100%;min-height:44px;font-size:11.5px;line-height:1.2;color:var(--ink)}
+.ptab td[rowspan] button{min-height:100%;height:100%}
+.ptab td.me button{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.ptab td.done button{background:var(--good-soft)}
+.lg{display:inline-block;padding:1px 6px;border-radius:6px;font-size:11px}
+.lg.me{background:var(--accent);color:var(--accent-ink)} .lg.done{background:var(--good-soft);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -214,6 +245,7 @@ details.cue{font-size:14px;color:var(--muted);max-width:480px} details.cue summa
 <nav class="nav" role="tablist">
   <button class="tab" role="tab" data-tab="today"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>Heute</button>
   <button class="tab" role="tab" data-tab="stand"><svg viewBox="0 0 24 24"><path d="M4 20h4v-6H4zM10 20h4V10h-4zM16 20h4V4h-4z"/></svg>Stand</button>
+  <button class="tab" role="tab" data-tab="ex"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><path d="M12 8v7M12 10l-5 3M12 10l5-2M12 15l-3 6M12 15l3 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Übungen</button>
   <button class="tab" role="tab" data-tab="week"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 9h16M9 3v4M15 3v4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Verlauf</button>
   <button class="tab" role="tab" data-tab="data"><svg viewBox="0 0 24 24"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 18h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Daten</button>
 </nav>
@@ -686,13 +718,17 @@ function equipment(eq, j, box, over){
   return out.join("");
 }
 
+function shift(j, dx, dy){ const m = q => [q[0] + dx, q[1] + dy]; return {hip:m(j.hip), sh:m(j.sh), head:m(j.head), A:j.A.map(m), B:j.B.map(m), Lf:j.Lf.map(m), Lb:j.Lb.map(m)}; }
+function anchorPt(j, a){ return a === "feet" ? j.Lf[2] : a === "hip" ? j.hip : a === "knee" ? j.Lf[1] : j.A[2]; }
 function render(p, opt = {}){
   const j = solve(p), box = pts(j).map(x => [...x]);
+  let ghost = null;
+  if(p.from){ const gp = typeof p.from === "string" ? P[p.from] : p.from; let g = solve({...gp, t:gp.t}); const a = anchorPt(j, p.anchor), b = anchorPt(g, p.anchor); g = shift(g, a[0] - b[0], a[1] - b[1]); ghost = {g, gp}; box.push(...pts(g), [g.head[0] - L.head, g.head[1] - L.head], [g.head[0] + L.head, g.head[1] + L.head]); }
   box.push([j.head[0] - L.head, j.head[1] - L.head], [j.head[0] + L.head, j.head[1] + L.head]);
   const over = [], eqs = equipment(p.eq, j, box, over);
   const arrow = p.arrow ? (() => { const [x1, y1, x2, y2] = p.arrow; box.push([x1, y1], [x2, y2]);
       return `<path d="M${x1} ${y1} L${x2} ${y2}" class="fg-acc" stroke-width="2.4" stroke-dasharray="4 4" fill="none" marker-end="url(#fgArr)"/>`; })() : "";
-  const back = "var(--fig2)", front = "var(--fig)";
+  const drawFig = (j, p, front, back) => {
   const limb = (q, w1, w2, c) => line([q[0], q[1]], w1, c) + line([q[1], q[2]], w2, c);
   const foot = (q, c, w) => { const sa = Math.atan2(q[2][1] - q[1][1], q[2][0] - q[1][0]) * 180 / Math.PI; const fa = p.pt ? sa : sa - 90 * (p.fd ?? 1); return line([q[2], go(q[2], fa, p.pt ? 5 : 9)], w, c); };
   const hand = (q, c) => `<circle cx="${f(q[2][0])}" cy="${f(q[2][1])}" r="4.2" fill="${c}"/>`;
@@ -705,11 +741,19 @@ function render(p, opt = {}){
     `<circle cx="${f(j.head[0])}" cy="${f(j.head[1])}" r="${L.head}" fill="${front}"/>`,
     limb(j.A, 9.5, 8, front), hand(j.A, front),
   ].join("");
+  return body; };
+  const body = drawFig(j, p, "var(--fig)", "var(--fig2)");
+  let gh = "";
+  if(ghost){ gh = `<g opacity=".32">${drawFig(ghost.g, ghost.gp, "var(--fig3)", "var(--fig3)")}</g>`;
+    const h1 = ghost.g.head, h2 = j.head, d = Math.hypot(h2[0] - h1[0], h2[1] - h1[1]);
+    if(d > 18 && !p.noArrow){ const k = (L.head + 5) / d, a = [h1[0] + (h2[0]-h1[0])*k, h1[1] + (h2[1]-h1[1])*k], b = [h2[0] - (h2[0]-h1[0])*k, h2[1] - (h2[1]-h1[1])*k];
+      const mx = (a[0]+b[0])/2 + (b[1]-a[1])*.25, my = (a[1]+b[1])/2 - (b[0]-a[0])*.25;
+      gh += `<path d="M${f(a[0])} ${f(a[1])} Q${f(mx)} ${f(my)} ${f(b[0])} ${f(b[1])}" class="fg-acc" stroke-width="2.4" fill="none" marker-end="url(#fgArr)"/>`; } }
   const xs = box.map(b => b[0]), ys = box.map(b => b[1]), pad = 8;
   let x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - x0 + pad, h = Math.max(...ys) - y0 + pad;
   const ar = opt.ratio || 1.25; // Breite/Höhe, damit alle Bilder gleich groß wirken
   if(w / h < ar){ const nw = h * ar; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / ar; y0 -= (nh - h) / 2; h = nh; }
-  return `<svg class="fig" viewBox="${f(x0)} ${f(y0)} ${f(w)} ${f(h)}" role="img" aria-label="${opt.label || ""}"><defs><marker id="fgArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fg-accf"/></marker></defs>${eqs}${arrow}${body}${over.join("")}</svg>`;
+  return `<svg class="fig" viewBox="${f(x0)} ${f(y0)} ${f(w)} ${f(h)}" role="img" aria-label="${opt.label || ""}"><defs><marker id="fgArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fg-accf"/></marker></defs>${eqs}${gh}${arrow}${body}${over.join("")}</svg>`;
 }
 
 /* ---------- Posen ---------- */
@@ -741,23 +785,23 @@ def("vs45",       {t:-100, a:T(-9,2), b:T(-12,2), l:T(42,-41), m:T(40,-43), pt:1
 def("vs75",       {t:-110, a:T(-15,2), b:T(-18,2), l:T(16,-57), m:T(13,-57), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
 def("vs100",      {t:-118, a:T(-20,3), b:T(-23,3), l:T(-10,-58), m:T(-13,-57), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
 // HSPU-Leiter (untere Position)
-def("pike-hespu", {t:128, h:150, a:T(-24,55,-1), b:T(-20,55,-1), l:T(22,56), m:T(18,57), eq:[{k:"floor"}]});
-def("box-hespu",  {t:100, h:115, a:T(-3,72,-1), b:T(1,72,-1), l:T(36,10,-1), m:T(33,12,-1), eq:[{k:"floor", at:"hands"},{k:"box", at:"feet", w:36, h:62, dx:4}]});
-def("wall-hespu", {t:90, h:90, a:T(-21,75,-1), b:T(-17,75,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"},{k:"wall", x:10}]});
-def("wall-hspu",  {t:90, h:90, a:T(-15,64,-1), b:T(-11,64,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16},{k:"wall", x:10}]});
-def("free-hespu", {t:90, h:90, a:T(-21,75,-1), b:T(-17,75,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"}]});
-def("free-hspu",  {t:90, h:90, a:T(-15,64,-1), b:T(-11,64,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
+def("pike-hespu", {t:128, h:150, a:T(-24,55,-1), b:T(-20,55,-1), l:T(22,56), m:T(18,57), eq:[{k:"floor"}], from:"pike-top", anchor:"feet"});
+def("box-hespu",  {t:100, h:115, a:T(-3,72,-1), b:T(1,72,-1), l:T(36,10,-1), m:T(33,12,-1), eq:[{k:"floor", at:"hands"},{k:"box", at:"feet", w:36, h:62, dx:4}], from:"box-top", anchor:"feet"});
+def("wall-hespu", {t:90, h:90, a:T(-21,75,-1), b:T(-17,75,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"},{k:"wall", x:10}], from:"hs-top", anchor:"feet"});
+def("wall-hspu",  {t:90, h:90, a:T(-15,64,-1), b:T(-11,64,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16},{k:"wall", x:10}], from:"hs-top", anchor:"feet"});
+def("free-hespu", {t:90, h:90, a:T(-21,75,-1), b:T(-17,75,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"}], from:"hs-top", anchor:"feet"});
+def("free-hspu",  {t:90, h:90, a:T(-15,64,-1), b:T(-11,64,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}], from:"hs-top", anchor:"feet"});
 // Dips
-def("dip-jump",   {t:-80, a:T(14,-20,-1), b:T(10,-20,-1), l:T(10,40,1), m:T(4,42,1), eq:[{k:"pbars", h:64},{k:"floor", at:"feet", dy:-2}]});
-def("dip",        {t:-75, a:T(17,-22,-1), b:T(13,-22,-1), l:T(-20,42,1), m:T(-26,38,1), eq:[{k:"pbars", h:84}]});
-def("dip-ldip",   {t:-80, a:T(14,-20,-1), b:T(10,-20,-1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"pbars", h:84}]});
-def("dip-lean",   {t:-45, h:-40, a:T(38,-12,-1), b:T(34,-12,-1), l:T(-34,44,1), m:T(-40,38,1), eq:[{k:"pbars", h:84}]});
+def("dip-jump",   {t:-80, a:T(14,-20,-1), b:T(10,-20,-1), l:T(10,40,1), m:T(4,42,1), eq:[{k:"pbars", h:64},{k:"floor", at:"feet", dy:-2}], from:"dip-top-j", anchor:"hands"});
+def("dip",        {t:-75, a:T(17,-22,-1), b:T(13,-22,-1), l:T(-20,42,1), m:T(-26,38,1), eq:[{k:"pbars", h:84}], from:"dip-top", anchor:"hands"});
+def("dip-ldip",   {t:-80, a:T(14,-20,-1), b:T(10,-20,-1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"pbars", h:84}], from:"dip-top-l", anchor:"hands"});
+def("dip-lean",   {t:-45, h:-40, a:T(38,-12,-1), b:T(34,-12,-1), l:T(-34,44,1), m:T(-40,38,1), eq:[{k:"pbars", h:84}], from:"dip-top", anchor:"hands"});
 // Pushups
 def("pushup",     {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"floor"}]});
-def("pushup-dn",  {t:-8, h:-6, a:T(38,11,-1), b:T(34,11,-1), l:T(-58,10), m:T(-57,12), eq:[{k:"floor"}]});
+def("pushup-dn",  {t:-8, h:-6, a:T(38,11,-1), b:T(34,11,-1), l:T(-58,10), m:T(-57,12), eq:[{k:"floor"}], from:"pu-top", anchor:"feet"});
 def("pushup-ring",{t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"rings", len:40},{k:"floor", at:"feet"}]});
-def("pushup-arch",{t:-8, h:-6, a:T(38,11,-1), b:T(88,10), l:T(-58,10), m:T(-57,12), eq:[{k:"floor"}]});
-def("pppu",       {t:-10, h:-8, a:T(14,14,-1), b:T(10,14,-1), l:T(-58,10), m:T(-57,12), eq:[{k:"rings", len:40},{k:"floor", at:"feet"}]});
+def("pushup-arch",{t:-8, h:-6, a:T(38,11,-1), b:T(88,10), l:T(-58,10), m:T(-57,12), eq:[{k:"floor"}], from:"pu-top", anchor:"feet"});
+def("pppu",       {t:-10, h:-8, a:T(14,14,-1), b:T(10,14,-1), l:T(-58,10), m:T(-57,12), eq:[{k:"rings", len:40},{k:"floor", at:"feet"}], from:"pppu-top", anchor:"feet"});
 // Planche
 def("frog",       {t:-30, h:-20, a:T(36,30,-1), b:T(32,30,-1), l:T(8,10,1), m:T(4,12,1), eq:[{k:"floor", at:"hands"}]});
 def("frog-sa",    {t:-20, h:-15, a:T(36,30), b:T(32,30), l:T(4,4,1), m:T(0,6,1), eq:[{k:"floor", at:"hands"}]});
@@ -765,53 +809,91 @@ def("pl-tuck",    {t:-5, h:-5, a:T(32,40), b:T(30,40), l:T(-6,2,1), m:T(-10,4,1)
 def("pl-adv",     {t:-2, h:-2, a:T(30,42), b:T(28,42), l:T(-26,26,1), m:T(-30,24,1), eq:[{k:"floor", at:"hands"}]});
 def("pl-str",     {t:0, h:0, a:T(28,44), b:T(26,44), l:T(-59,-2), m:T(-58,4), pt:1, eq:[{k:"floor", at:"hands"}]});
 // Pullups / Muscle-up
-def("pull-jump",  {t:-90, a:T(5,-92), b:T(1,-92), l:T(10,50,1), m:T(5,52,1), eq:[{k:"bar"},{k:"floor", at:"feet"}]});
-def("pull-top",   {t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(4,58), m:T(-2,58), pt:1, eq:[{k:"bar"}]});
-def("pull-ecc",   {t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(4,58), m:T(-2,58), pt:1, eq:[{k:"bar"}], arrow:[34,-60,34,-20]});
-def("pull-l",     {t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"bar"}]});
+def("pull-jump",  {t:-90, a:T(5,-92), b:T(1,-92), l:T(10,50,1), m:T(5,52,1), eq:[{k:"bar"},{k:"floor", at:"feet"}], from:"jump-low", anchor:"hands"});
+def("pull-top",   {t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(4,58), m:T(-2,58), pt:1, eq:[{k:"bar"}], from:"pull-hang", anchor:"hands"});
+def("pull-ecc",   {t:-90, a:T(5,-92), b:T(1,-92), l:T(4,58), m:T(-2,58), pt:1, eq:[{k:"bar"}], from:"pull-top-g", anchor:"hands"});
+def("pull-top-g", {t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(4,58), m:T(-2,58), pt:1});
+def("pull-l",     {t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"bar"}], from:"pull-hang-l", anchor:"hands"});
 def("pullover",   {t:182, h:185, a:T(-4,-8,-1), b:T(-8,-8,-1), l:T(57,-14), m:T(58,-8), pt:1, eq:[{k:"bar"}]});
-def("mu-trans",   {t:-62, h:-50, a:T(24,-12,-1), b:T(20,-12,-1), l:T(-4,56,1), m:T(-10,55,1), eq:[{k:"rings", len:40}]});
-def("mu-bar",     {t:-62, h:-50, a:T(24,-12,-1), b:T(20,-12,-1), l:T(-4,56,1), m:T(-10,55,1), eq:[{k:"bar"}]});
+def("mu-trans",   {t:-62, h:-50, a:T(24,-12,-1), b:T(20,-12,-1), l:T(-4,56,1), m:T(-10,55,1), eq:[{k:"rings", len:40}], from:"mu-hang", anchor:"hands"});
+def("mu-bar",     {t:-62, h:-50, a:T(24,-12,-1), b:T(20,-12,-1), l:T(-4,56,1), m:T(-10,55,1), eq:[{k:"bar"}], from:"mu-hang", anchor:"hands"});
 // Rows (Füße rechts am Boden, Kopf oben links)
-def("row",        {t:-150, h:-150, a:T(-30,-32,1), b:T(-34,-32,1), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46},{k:"floor", at:"feet"}]});
-def("row-arch",   {t:-150, h:-150, a:T(-30,-32,1), b:T(-62,-60), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46},{k:"floor", at:"feet"}]});
-def("row-oa",     {t:-150, h:-150, a:T(-30,-32,1), b:T(-12,-14), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46, one:true},{k:"floor", at:"feet"}]});
+def("row",        {t:-150, h:-150, a:T(-30,-32,1), b:T(-34,-32,1), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46},{k:"floor", at:"feet"}], from:"row-low", anchor:"feet"});
+def("row-arch",   {t:-150, h:-150, a:T(-30,-32,1), b:T(-62,-60), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46},{k:"floor", at:"feet"}], from:"row-low", anchor:"feet"});
+def("row-oa",     {t:-150, h:-150, a:T(-30,-32,1), b:T(-12,-14), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46, one:true},{k:"floor", at:"feet"}], from:"row-low", anchor:"feet"});
 // Lever (Körper waagrecht, Ringe über den Schultern)
-def("bl-tuck",    {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(14,14,-1), m:T(10,16,-1), eq:[{k:"rings", len:34}]});
-def("bl-adv",     {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(30,30,-1), m:T(27,32,-1), eq:[{k:"rings", len:34}]});
+def("bl-tuck",    {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[150,-20], m:[145,-25], eq:[{k:"rings", len:34}]});
+def("bl-adv",     {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[90,0], m:[85,-3], eq:[{k:"rings", len:34}]});
 def("bl",         {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(59,0), m:T(58,3), pt:1, eq:[{k:"rings", len:34}]});
-def("fl-tuck",    {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(12,-14,1), m:T(8,-16,1), eq:[{k:"rings", len:34}]});
-def("fl-adv",     {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(30,-30,1), m:T(27,-32,1), eq:[{k:"rings", len:34}]});
+def("fl-tuck",    {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[-150,20], m:[-145,25], eq:[{k:"rings", len:34}]});
+def("fl-adv",     {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[-90,0], m:[-85,3], eq:[{k:"rings", len:34}]});
 def("fl",         {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(59,0), m:T(58,-3), pt:1, eq:[{k:"rings", len:34}]});
+def("bl-str",     {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[-6,-6], m:[6,6], pt:1, eq:[{k:"rings", len:34}]});
+def("bl-half",    {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[0,90], m:[2,92], eq:[{k:"rings", len:34}]});
+def("fl-str",     {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[-6,-6], m:[6,6], pt:1, eq:[{k:"rings", len:34}]});
+def("fl-half",    {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[0,-90], m:[2,-88], eq:[{k:"rings", len:34}]});
+def("hs-str",     {t:90, h:92, a:T(-2,90), b:T(2,90), l:T(26,-53), m:T(-26,-53), pt:1, eq:[{k:"floor", at:"hands"}]});
+// Rows nach Buch: Körper waagerecht, Bauch oben, Füße auf Schulterhöhe erhöht
+def("row-h",      {t:180, h:180, a:T(-40,-24,1), b:T(-36,-24,1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"rings", len:40},{k:"box", at:"feet", w:22, h:22, dy:5},{k:"floor", at:"feet", dy:21}], from:"row-h0", anchor:"feet"});
+def("row-h0",     {t:180, h:180, a:T(-44,-46), b:T(-42,-46), l:T(59,0), m:T(58,2), pt:1});
+def("row-h-arch", {t:180, h:180, a:T(-40,-24,1), b:T(-80,-30), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"rings", len:40},{k:"box", at:"feet", w:22, h:22, dy:5},{k:"floor", at:"feet", dy:21}], from:"row-h0", anchor:"feet"});
+def("row-h-oa",   {t:180, h:180, a:T(-40,-24,1), b:T(-10,6), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"rings", len:40, one:true},{k:"box", at:"feet", w:22, h:22, dy:5},{k:"floor", at:"feet", dy:21}], from:"row-h0", anchor:"feet"});
+def("row-h-oas",  {t:180, h:180, a:T(-40,-24,1), b:T(-10,6), l:T(58,-8), m:T(58,8), pt:1, eq:[{k:"rings", len:40, one:true},{k:"box", at:"feet", w:22, h:28, dy:-2},{k:"floor", at:"feet", dy:21}], from:"row-h0", anchor:"feet"});
+def("mu-neg",     {t:-90, a:T(5,-92), b:T(1,-92), l:T(4,58), m:T(-2,58), pt:1, eq:[{k:"rings", len:30}], from:"mu-sup", anchor:"hands"});
 // Beine
-def("squat",      {t:-62, h:-55, a:T(62,-40), b:T(60,-37), l:T(14,30,-1), m:T(10,31,-1), eq:[{k:"floor"}]});
-def("split",      {t:-90, a:T(4,2), b:T(-2,2), l:T(34,46,-1), m:T(-38,30,1), eq:[{k:"floor", at:"feet"}]});
-def("bulgar",     {t:-88, a:T(4,2), b:T(-2,2), l:T(32,48,-1), m:T(-44,26,1), eq:[{k:"floor", at:"feet"},{k:"box", at:"backfoot", w:28, h:20, dx:-6}]});
-def("pistol-a",   {t:-60, h:-50, a:T(50,-44), b:T(48,-42), l:T(12,30,-1), m:T(59,-4), pt:1, eq:[{k:"post", y2:40},{k:"floor", at:"feet"}]});
-def("pistol",     {t:-60, h:-50, a:T(62,-40), b:T(60,-37), l:T(12,30,-1), m:T(59,-4), eq:[{k:"floor", at:"feet"}]});
+def("squat",      {t:-62, h:-55, a:T(62,-40), b:T(60,-37), l:T(14,30,-1), m:T(10,31,-1), eq:[{k:"floor"}], from:"stand-arms", anchor:"feet"});
+def("split",      {t:-90, a:T(4,2), b:T(-2,2), l:T(34,46,-1), m:T(-38,30,1), eq:[{k:"floor", at:"feet"}], from:"split-up", anchor:"feet"});
+def("bulgar",     {t:-88, a:T(4,2), b:T(-2,2), l:T(32,48,-1), m:T(-44,26,1), eq:[{k:"floor", at:"feet"},{k:"box", at:"backfoot", w:28, h:20, dx:-6}], from:"bulg-up", anchor:"feet"});
+def("pistol-a",   {t:-60, h:-50, a:T(50,-44), b:T(48,-42), l:T(12,30,-1), m:T(59,-4), pt:1, eq:[{k:"post", y2:40},{k:"floor", at:"feet"}], from:"pistol-up", anchor:"feet"});
+def("pistol",     {t:-60, h:-50, a:T(62,-40), b:T(60,-37), l:T(12,30,-1), m:T(59,-4), eq:[{k:"floor", at:"feet"}], from:"pistol-up", anchor:"feet"});
 // Core / Abschluss
 def("plank",      {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"floor"}]});
 def("plank-1",    {t:-25, h:-22, a:T(42,25), b:T(86,-30), l:T(-53,25), m:T(-58,-4), eq:[{k:"floor"}]});
-def("wheel-knee", {t:-18, h:-15, a:T(86,22), b:T(84,22), l:T(-14,29,-1), m:T(-18,29,-1), eq:[{k:"wheel"},{k:"floor", at:"hands", dy:13}]});
+def("wheel-knee", {t:-18, h:-15, a:T(86,22), b:T(84,22), l:T(-14,29,-1), m:T(-18,29,-1), eq:[{k:"wheel"},{k:"floor", at:"hands", dy:13}], from:"wheel-start", anchor:"knee"});
 def("wheel",      {t:-4, h:-2, a:T(90,12), b:T(88,12), l:T(-59,6), m:T(-58,8), eq:[{k:"wheel"},{k:"floor", at:"hands", dy:13}]});
 def("comp",       {t:-80, h:-55, a:T(30,-2), b:T(28,-2), l:T(58,-10), m:T(57,-7), pt:1, eq:[{k:"floor", at:"hip", dy:4}]});
-def("rhyper",     {t:180, h:185, a:T(-40,30), b:T(-36,30), l:T(55,-22), m:T(56,-16), pt:1, eq:[{k:"box", at:"hip", w:64, h:34, dx:-26, dy:7}]});
+def("rhyper",     {t:180, h:185, a:T(-40,30), b:T(-36,30), l:T(55,-22), m:T(56,-16), pt:1, eq:[{k:"box", at:"hip", w:64, h:34, dx:-26, dy:7}], from:"rh-down", anchor:"hands"});
 def("stretch",    {t:-38, h:-28, a:T(57,-6), b:T(55,-4), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"floor", at:"hip", dy:4}]});
+
+
+// ---- Startpositionen (blass dargestellt) für Bewegungsübungen ----
+def("pike-top",   {t:118, h:135, a:T(-24,55), b:T(-20,55), l:T(22,56), m:T(18,57)});
+def("box-top",    {t:96, h:105, a:T(-3,72), b:T(1,72), l:T(36,10,-1), m:T(33,12,-1)});
+def("hs-top",     {t:90, h:92, a:T(-21,75), b:T(-17,75), l:T(1,-59), m:T(-1,-59), pt:1});
+def("dip-top",    {t:-82, a:T(6,0), b:T(3,0), l:T(-20,42,1), m:T(-26,38,1)});
+def("dip-top-l",  {t:-88, a:T(4,0), b:T(1,0), l:T(59,0), m:T(58,2), pt:1});
+def("dip-top-j",  {t:-82, a:T(6,0), b:T(3,0), l:T(10,52,1), m:T(4,54,1)});
+def("pull-hang",  {t:-90, a:T(5,-92), b:T(1,-92), l:T(4,58), m:T(-2,58), pt:1});
+def("pull-hang-l",{t:-90, a:T(5,-92), b:T(1,-92), l:T(59,0), m:T(58,2), pt:1});
+def("jump-low",   {t:-75, h:-70, a:T(8,-92), b:T(4,-92), l:T(26,40,-1), m:T(22,42,-1)});
+def("row-low",    {t:-160, h:-160, a:T(-62,-28), b:T(-64,-26), l:T(53,26), m:T(52,28)});
+def("mu-hang",    {t:-90, a:T(5,-92), b:T(1,-92), l:T(4,58), m:T(-2,58), pt:1});
+def("mu-sup",     {t:-90, a:T(4,0), b:T(1,0), l:T(4,58), m:T(-2,58), pt:1});
+def("stand-arms", {t:-90, a:T(46,-30), b:T(44,-26), l:T(3,58), m:T(-3,58)});
+def("split-up",   {t:-90, a:T(4,2), b:T(-2,2), l:T(30,56,-1), m:T(-30,52,1)});
+def("bulg-up",    {t:-88, a:T(4,2), b:T(-2,2), l:T(26,57,-1), m:T(-38,38,1)});
+def("pistol-up",  {t:-88, a:T(46,-30), b:T(44,-26), l:T(3,58), m:T(40,30)});
+def("wheel-start",{t:-60, h:-50, a:T(34,32), b:T(32,32), l:T(-14,29,-1), m:T(-18,29,-1)});
+def("wheel-pike", {t:142, h:150, a:T(-70,55), b:T(-68,55), l:T(30,52), m:T(27,53)});
+def("rh-down",    {t:180, h:185, a:T(-40,30), b:T(-36,30), l:T(30,48), m:T(32,46), pt:1});
+def("pu-top",     {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27)});
+def("pppu-top",   {t:-24, h:-20, a:T(20,26), b:T(18,26), l:T(-53,25), m:T(-52,27)});
+def("pullover-st",{t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(30,48), m:T(26,50)});
 
 /* Stufe → Pose */
 const MAP = {
   "w-wrist":["wrist"], "w-disl":["disloc"], "w-supp":["support"], "w-ghang":["ghang"], "w-burp":["burpee"],
-  hs:["hs-wall","hs-free","hs-free","hs-free","hs-free","hs-free","hs-oa"],
+  hs:["hs-wall","hs-free","hs-str","hs-str","hs-str","hs-str","hs-oa"],
   el:["el","el-rings","el-oa","el-oa"],
   ls:["ls-tuck","ls-one","ls","ls-str","ls-rings","vs45","vs75","vs100"],
   hspu:["pike-hespu","box-hespu","wall-hespu","wall-hspu","free-hespu","free-hspu"],
   dips:["dip-jump","dip","dip","dip-ldip","dip-lean"],
   pu:["pushup-dn","pushup-dn","pushup-ring","pushup-ring","pushup-ring","pushup-arch","pppu"],
   pl:["frog","frog-sa","pl-tuck","pl-adv","pl-str"],
-  mu:["mu-trans","mu-trans","mu-trans","mu-trans","mu-bar"],
+  mu:["mu-neg","mu-trans","mu-trans","mu-trans","mu-bar"],
   pull:["pull-jump","pull-ecc","pull-top","pull-l","pullover"],
-  row:["row","row","row-arch","row-oa","row-oa"],
-  bl:["bl-tuck","bl-adv","bl","bl","bl"], fl:["fl-tuck","fl-adv","fl","fl","fl"],
+  row:["row-h","row-h","row-h-arch","row-h-oas","row-h-oa"],
+  bl:["bl-tuck","bl-adv","bl-str","bl-half","bl"], fl:["fl-tuck","fl-adv","fl-str","fl-half","fl"],
   legs:["squat","split","bulgar","pistol-a","pistol"],
   comp:["comp"], core:["plank","plank","plank-1","wheel-knee","wheel","wheel","wheel"], rh:["rhyper"], str:["stretch"],
 };
@@ -820,6 +902,1377 @@ return {render, forEx, P, MAP};
 })();
 
 /*FIG-END*/
+
+</script>
+<script>
+/* Ausführung je Stufe: Zusammenfassung von Anhang B (Overcoming Gravity, 1. Aufl.) in eigenen Worten. A = eigene Annahme. */
+const INFO = {
+"hs": [
+{
+"p": "S. 278",
+"setup": "Hände schulterbreit nah an der Wand aufsetzen, mit dem Bauch zur Wand hochkommen, bis nur die Zehenspitzen die Wand berühren. Körper wie ein starres Brett halten, Balance nur über Finger/Handgelenke.",
+"cues": [
+"Hände schulterbreit, so nah an der Wand wie möglich",
+"Arme gestreckt, Schultern maximal hochdrücken (Ohren verdeckt)",
+"Brustkorb offen, Becken leicht nach hinten kippen: Gesäß und Bauch anspannen",
+"Beine geschlossen, Knie gestreckt, Füße gestreckt",
+"Finger spreizen, Korrekturen mit Fingerdruck/Handgelenken"
+],
+"errors": [
+"Hohlkreuz (Bauch berührt die Wand)",
+"Schultern/Hüfte statt Handgelenke zur Balance nutzen",
+"Ellbogen oder Knie nicht gestreckt"
+],
+"next": "Wenn du die Zehen kurz von der Wand lösen und frei balancieren kannst: ab ca. 15-20 s zusätzlich freie Kick-ups üben; ab konstant über 30 s sauberer Wandhalte nur noch freien Handstand trainieren."
+},
+{
+"p": "S. 282",
+"setup": "Wie Wandhandstand, aber ohne Wand: aus dem Ausfallschritt mit geradem Körper hochkicken und die Position mit möglichst wenig Wacklern halten.",
+"cues": [
+"Gleiche Technik wie Wandhandstand",
+"Kick-up: Schwungbein fast gestreckt, Hände zuerst, Fingerspitzen krallen",
+"Beine oben zusammenführen, nicht auseinanderfallen lassen",
+"Kleine Korrekturen nur mit den Handgelenken",
+"Möglichst täglich üben"
+],
+"errors": [
+"Überbalancieren und mit Handlaufen/Hohlkreuz ausgleichen",
+"Zu schwacher Kick-up und sofort wieder runterkommen",
+"Mit Schultern/Hüfte wackeln statt mit den Händen"
+]
+},
+{
+"p": "S. 283",
+"setup": "Freier gestreckter Handstand mit Gewichtsverlagerung auf einen Arm (am besten im Grätsch-Handstand): die freie Hand bleibt nur noch mit vier Fingern (Daumen bis Ringfinger, kleiner Finger weg) am Boden.",
+"cues": [
+"Erst solider Handstand, dann Grätsche (tieferer Schwerpunkt)",
+"Schulter der Standhand aktiv und fest verriegeln",
+"Gewicht langsam seitlich auf die Standhand schieben",
+"Balance über das Handgelenk, Rumpf und Beine bleiben ruhig",
+"Auf hartem Boden oder Parallettes üben"
+],
+"errors": [
+"Wackeln in Rumpf oder Beinen statt im Handgelenk",
+"Zu schnelles Verlagern",
+"Schmerzende Gelenke ignorieren (bei anhaltender Reizung 2 Tage Pause)"
+],
+"next": "Wenn der Körper beim Gewichtsverlagern ruhig bleibt und die Balance über das Handgelenk der Standhand kommt, einen weiteren Finger entfernen."
+},
+{
+"p": "S. 286",
+"setup": "Wie die 4-Finger-Stufe, nur mit drei Fingern der Hilfshand: meist Ringfinger weglassen, Daumen, Zeige- und Mittelfinger bleiben am Boden.",
+"cues": [
+"Arm gestreckt, Schultergürtel fest",
+"Körperspannung in Beinen, Rumpf und Schulter halten",
+"Mehr Gewicht auf die Standhand bringen",
+"Wackeln kommt meist von lockeren Beinen/Rumpf"
+],
+"errors": [
+"Lockere Beine oder Rumpf",
+"Schulter lässt nach"
+]
+},
+{
+"p": "S. 286",
+"setup": "Wie 3-Finger-Stufe, nur noch zwei Finger der Hilfshand (meist Daumen und Zeigefinger oder Zeige- und Mittelfinger) am Boden; fast das ganze Gewicht liegt auf der Standhand.",
+"cues": [
+"Noch mehr Neigung zur Standhand",
+"Aktive Schulter halten (Kraftbedarf steigt)",
+"Handgelenke gezielt mit Griffkraft vorbereiten",
+"Zwei Finger tragen kaum Last"
+],
+"errors": [
+"Schulter der Standhand fällt zusammen",
+"Körperspannung geht verloren"
+]
+},
+{
+"p": "S. 286",
+"setup": "Wie 2-Finger-Stufe, aber nur ein Finger (meist Zeigefinger) der Hilfshand am Boden; er gibt nur noch seitliche Stabilität, die Standhand leistet fast alles.",
+"cues": [
+"Vorwärts-Rückwärts-Balance macht die Standhand",
+"Finger liefert nur etwas Links-Rechts-Stabilität",
+"Körperposition bleibt eingeprägt, Umfang und Häufigkeit entscheiden"
+],
+"errors": [
+"Überkompensieren mit Rumpf oder Beinen",
+"Zu früh runterkommen, weil Kleiner Finger/Handgelenk noch zu schwach"
+],
+"next": "Wenn die Standhand die Balance allein hält und der eine Finger nicht mehr gebraucht wird, ist der Einarmhandstand dran."
+},
+{
+"p": "S. 287",
+"setup": "Handstand nur auf einer Hand, Gegenhand gelöst; zuerst meist mit gegrätschten Beinen, später Beine geschlossen. Der Körper bleibt eine Linie über der Standhand.",
+"cues": [
+"Gleiche Schlüsselpunkte wie freier Handstand",
+"Balance direkt über dem Handgelenk der Standhand",
+"Schulter aktiv und fest",
+"Wenig Training, aber hohe Konstanz und Wiederholung",
+"Handgelenke progressiv konditionieren"
+],
+"errors": [
+"Wackeln in Rumpf oder Beinen",
+"Ausweichbewegungen statt Handgelenkskorrektur"
+]
+}
+],
+"hspu": [
+{
+"p": "S. 292",
+"setup": "Im Vierfüßlerstand mit gestreckten Beinen die Füße so nah wie möglich an die Hände laufen, Gewicht möglichst auf die Hände bringen, dann den Kopf zum Boden senken und wieder hochdrücken.",
+"cues": [
+"Rumpf bleibt senkrecht, Hüfte hoch über den Schultern",
+"Möglichst viel Gewicht auf die Arme, ohne umzukippen",
+"Schulterwinkel offen, wie nach oben (Richtung Decke) drücken",
+"Ellbogen eng am Körper, nicht nach außen"
+],
+"errors": [
+"Ellbogen flaren (belastet Brust/Trapez statt Schulter)",
+"Hüfte zu weit hinten, zu wenig Gewicht auf den Armen"
+]
+},
+{
+"p": "S. 293",
+"setup": "Wie Pike-Headstand-Pushup, aber die Füße stehen auf einer Box, wodurch mehr Gewicht auf die Arme kommt und der Schulterwinkel weiter öffnet.",
+"cues": [
+"Ellbogen eng am Körper, kontrolliert absenken und hochdrücken",
+"Nicht nach vorne kippen (Kraftmangel Schulter/Trizeps)",
+"Gewicht nicht zurück auf die Füße schieben",
+"Kopf nicht zu weit nach vorne schieben (sonst Rücken im Hohlkreuz)"
+],
+"errors": [
+"Ellbogen flaren",
+"Kopf zu weit vorne, Hohlkreuz, mehr Brustbeteiligung",
+"Gewicht auf die Füße ausweichen"
+]
+},
+{
+"p": "S. 295",
+"setup": "Im Handstand zur Wand (Bauch zur Wand) wird der Kopf zum Boden abgesenkt und wieder hochgedrückt; Hände nahe der Wand. Eine Vorstufe ist das Negative: 5-10 s langsames Absenken (S. 294).",
+"cues": [
+"Kontrolle und Haltung statt viele Wiederholungen",
+"Ellbogen eng am Körper",
+"Gerader Körper, Hohlkreuz vermeiden",
+"Bei Ermüdung aufhören (Arch verlagert Arbeit auf Brust/Trapez)"
+],
+"errors": [
+"Hohlkreuz mit zunehmender Ermüdung",
+"Ellbogen flaren",
+"Schultern weg von der Wand schieben"
+]
+},
+{
+"p": "S. 296",
+"setup": "Wandhandstand-Pushup mit Händen auf erhöhten Flächen (z. B. Parallettes), sodass der Kopf tiefer als die Hände sinkt; volle Bewegungsweite.",
+"cues": [
+"Maximale Spannung in Schultern und Trizeps im tiefsten Punkt",
+"Ellbogen eng am Körper, nicht flaren",
+"Stabile Unterlage wählen, Ausrollen/Pirouette üben",
+"Wenn zu schwer: langsame Negative oder erhöhte Kopfunterlage mit steigender Tiefe"
+],
+"errors": [
+"Im tiefen Punkt locker lassen",
+"Ellbogen flaren",
+"Wackelige Unterlage (z. B. Stühle)"
+]
+},
+{
+"p": "S. 297",
+"setup": "Freier (frei stehender) Pushup im Handstand ohne Wand, Absenken, bis der Kopf nur den Boden streift, dann zurückdrücken.",
+"cues": [
+"Gleiche Technik wie vorherige Stufen",
+"Kopf nur streifen, kein Gewicht auf den Kopf legen",
+"Freien Handstand parallel trainieren",
+"Ellbogen eng, Körper straff"
+],
+"errors": [
+"Gewicht auf den Kopf legen",
+"Hohlkreuz zum Ausgleichen",
+"Ellbogen flaren (kaum Kontrolle vor/zurück)"
+]
+},
+{
+"p": "S. 299",
+"setup": "Freier Handstand-Pushup auf Parallettes (oder erhöhten Händen): im Handstand tief absenken und zurückdrücken, ohne Wand.",
+"cues": [
+"Hauptfehler vermeiden: Hohlkreuz und Ellbogen flaren",
+"Parallettes mit rutschfester Oberfläche, fester Griff hilft Balance",
+"Bei Überforderung langsame Negative oder Teilbewegungen mit variabler Handhöhe",
+"Zurück zur Vorstufe, wenn Körperposition leidet"
+],
+"errors": [
+"Hohlkreuz",
+"Ellbogen flaren",
+"Wackeln / Gliedmaßen fuchteln"
+]
+}
+],
+"ls": [
+{
+"p": "S. 334",
+"setup": "Im Stütz auf gestreckten Armen (am Boden oder auf erhöhten Griffen) die Knie angezogen halten.",
+"cues": [
+"Arme gestreckt, Schulterblätter maximal nach unten",
+"Oberschenkel ca. 45° zum Rumpf",
+"Unterschenkel ca. 90° zu den Oberschenkeln",
+"Hände möglichst nach hinten oder seitlich drehen"
+],
+"errors": [
+"Schultern zu den Ohren gezogen",
+"Arme gebeugt"
+],
+"next": "Wenn der Tuck-Halt mühelos klappt: Beine strecken oder direkt weiter zur nächsten Stufe."
+},
+{
+"p": "S. 335",
+"setup": "Übergang zwischen Tuck und vollem L-Sit: ein Bein gestreckt in L-Position, das andere gebeugt.",
+"cues": [
+"Wie L-Sit: Arme gestreckt, Schulter tief",
+"Gestrecktes Bein parallel zum Boden",
+"Krämpfe sind normal und verschwinden mit höherer Frequenz",
+"Hamstring-Mobilität ergänzen"
+],
+"errors": [
+"Gestrecktes Bein hängt unterhalb Waagrechter",
+"Schultern hochgezogen"
+]
+},
+{
+"p": "S. 336",
+"setup": "Nur auf gestreckten Armen abstützen, beide Beine gestreckt parallel zum Boden (90° zum Rumpf).",
+"cues": [
+"Schultergürtel nach unten gedrückt",
+"Knie zur Brust ziehen statt Zehen heben, Quadrizeps anspannen",
+"Hüftbeuger und Bauch ziehen fest",
+"Zusätzlich Kompressionsarbeit am Boden",
+"Volumen etwa 50/50 Halt und Kompression"
+],
+"errors": [
+"Rumpf kippt nach hinten, wenn die Zehen gehoben werden",
+"Schultern zu den Ohren"
+]
+},
+{
+"p": "S. 337",
+"setup": "Sitz mit Grätsche (mind. 90°), Hände innerhalb der Beine etwa schulterbreit; nach vorne verlagern und die gegrätschten Beine heben.",
+"cues": [
+"Schultern tief",
+"Gewicht nach vorne auf die Hände",
+"Leiste Richtung Bauch drehen",
+"Krämpfe ausschütteln und weitermachen"
+],
+"errors": [
+"Gewicht bleibt zu weit hinten",
+"Krämpfe in Hüftbeugern und Quadrizeps"
+]
+},
+{
+"p": "S. 338",
+"setup": "L-Sit oder Straddle-L an den Ringen mit nach außen gedrehten Ringen (RTO), eng am Körper.",
+"cues": [
+"Technik wie am Boden",
+"Ringe eng an den Körper pressen",
+"Schulter tief",
+"Alles anspannen, das stabilisiert die Ringe"
+],
+"errors": [
+"Ringe schwanken, weil Spannung fehlt",
+"Schultern hochgezogen"
+]
+},
+{
+"p": "S. 339",
+"setup": "V-Sit: wie L-Sit, aber die Beine werden über die Waagrechte gehoben (Buchwinkel 45°). Als Weg gilt die Manna-Progression mit Händen nach hinten.",
+"cues": [
+"Hände nach hinten an die Hüfte, Gewicht stark auf die Hände",
+"Schultergürtel maximal absenken",
+"Becken einrollen, Zehen zu den Schultern ziehen",
+"Hände nach hinten in den Boden schieben, nach hinten lehnen, Beine heben"
+],
+"errors": [
+"Zu wenig Kompression",
+"Schultern hochgezogen"
+]
+},
+{
+"p": "S. 339",
+"setup": "Wie V-Sit 45°, aber Beine höher gehoben (Buchwinkel 75°); die Hüfte kommt weiter von den Händen weg.",
+"cues": [
+"Hüfte nach vorne schieben, nicht nach oben",
+"Hände in den Boden nach hinten schieben und gleichzeitig komprimieren",
+"Nicht zurücklehnen",
+"Kompressionsarbeit mit Hüfte-vor-Training koppeln"
+],
+"errors": [
+"Zurücklehnen auf die Hände",
+"Schultern hochgezogen"
+]
+},
+{
+"p": "S. 341",
+"setup": "Phase III: Hüfte steigt auf Schulterhöhe, Beine deutlich über Waagerecht (Buchwinkel 100°).",
+"cues": [
+"Hüfte kräftig nach vorne treiben",
+"Hintere Schultermuskulatur stärker einsetzen",
+"Hohe Halte/Exzentrik mit Stuhl oder Helfer",
+"Speed Pushes für Kraft im vollen Bewegungsraum"
+],
+"errors": [
+"Nach hinten fallen",
+"Zu wenig Hüfte nach vorne"
+]
+}
+],
+"el": [
+{
+"p": "S. 487",
+"setup": "Hände schulterbreit-minus aufsetzen, Ellbogen in den Bauch (unter Bauchnabel, über Beckenkamm) stützen, Körper strecken und nach vorn lehnen bis waagrecht.",
+"cues": [
+"Hände leicht enger als schulterbreit, Finger seitlich oder vorn",
+"Ellbogen in den Bauch unterhalb des Nabels",
+"Beim Vorlehnen Ellbogenwinkel auf ca. 120° öffnen",
+"Körper gerade, parallel zum Boden",
+"Spiegel/Kamera/Spotter helfen"
+],
+"errors": [
+"Ellbogen nicht öffnen: Fall nach vorn",
+"Körper hängt durch oder Hohlkreuz zu stark"
+]
+},
+{
+"p": "S. 488",
+"setup": "Gleicher Ablauf wie beim Boden-Elbow-Lever, aber an Ringen (RTO bringt mehr Kontrolle). Einstieg aus L-Sit oder aus Ringschulterstand.",
+"cues": [
+"Körper komplett waagerecht",
+"Ringe nach außen drehen für Kontrolle",
+"Aus L-Sit: Ringe ranziehen, vorlehnen, Ellbogen öffnen",
+"Aus Schulterstand: Beine senken, Arme öffnen"
+],
+"errors": [
+"Körper hängt oder fällt aus der Waagerechten",
+"Ringe unkontrolliert"
+]
+},
+{
+"p": "S. 489",
+"setup": "Nur ein Arm stützt (Ellbogen im Bauch), Beine gegrätscht; Balance über den Unterarm.",
+"cues": [
+"Ellbogen im Bauch wie Zweiarm, ca. 120° öffnen",
+"Hand seitlich (Daumen in Körperachse) ist oft am besten",
+"Körper zur Standhand krümmen hilft",
+"Beine zum Standarm hin führen kann helfen (nur Grätsche)",
+"Balance mit den Unterarmen, Körper ruhig halten"
+],
+"errors": [
+"Mit Körper statt Unterarm balancieren",
+"Ellbogen nicht geöffnet"
+]
+},
+{
+"p": "S. 490",
+"setup": "Wie One-Arm-Straddle-EL, aber Beine geschlossen; Gewicht über dem Ellbogen zentrieren, indem der Körper 15-20° auf den Standarm gerollt wird.",
+"cues": [
+"Gleiche Hand-/Ellbogenposition wie Grätsche",
+"Füße langsam und kontrolliert zusammenführen",
+"Körper ca. 15-20° zur Standhand rollen",
+"Seite weg von der Hand leicht Richtung Decke drehen"
+],
+"errors": [
+"Füße zu schnell zusammenführen",
+"Körper zu wenig rollen, Gleichgewicht verloren"
+]
+}
+],
+"pull": [
+{
+"p": "S. 374",
+"setup": "Aus dem Hang an der Stange springst du mit den Beinen leicht ab und ziehst dich hoch; die Beine sollen nur wenig helfen, die Arme leisten die Hauptarbeit, auch beim langsamen Absenken.",
+"cues": [
+"Sprung nur als kleine Starthilfe, Zug und Absenken mit den Armen",
+"Ziel: Schlüsselbeine auf Stangenhöhe, nicht nur das Kinn über die Stange",
+"Hals lang lassen, Kopf nicht nach vorn strecken",
+"Möglichst großen Bewegungsumfang trainieren"
+],
+"errors": [
+"Nacken überstrecken, nur um das Kinn über die Stange zu bekommen",
+"Zu viel Schwung aus den Beinen, sodass die Arme kaum arbeiten"
+]
+},
+{
+"p": "S. 375",
+"setup": "Du kommst oben in die Pullup-Position (Sprung oder Hilfe) und senkst dich so langsam wie möglich bis zum gestreckten Hang ab. Ziel sind Negativen von etwa 6-8 s, 2-3 Wiederholungen, 2-3 Sätze.",
+"cues": [
+"Absenken über 6-8 s, gleichmäßig langsam",
+"Lat und Bizeps bewusst anspannen",
+"Zum Hochkommen sind Hilfen erlaubt: Band am Fuß, Spotter, Gravitron",
+"Langsame Negativen plus unterstützte Positiven wirken sehr gut"
+],
+"errors": [
+"Zu schnelles Fallenlassen",
+"Ohne Körperspannung in den Hang sacken"
+],
+"next": "Wenn du die Negative sauber 6-8 s kontrollierst, bist du bereit für ganze Pullups."
+},
+{
+"p": "S. 376",
+"setup": "Aus dem Hang ziehst du dich hoch, bis die Schlüsselbeine etwa auf Stangenhöhe sind, und senkst dich kontrolliert wieder in den Hang ab. Die Ellbogen laufen dabei nah am Körper nach unten.",
+"cues": [
+"Vor dem Zug Rumpf und Schultergürtel fest anspannen",
+"Ellbogen in Körperlinie führen, nicht seitlich abspreizen",
+"Schlüsselbeine auf Stangenhöhe, ohne den Nacken zu strecken",
+"Kontrolliert zurück in den Hang"
+],
+"errors": [
+"Ellbogen weit nach außen: schränkt den Zug ein und erschwert spätere Varianten (Brust über die Stange, Muscle-up)",
+"Nacken strecken, um mit dem Kinn über die Stange zu kommen",
+"Locker im Rumpf, Kraft geht verloren"
+],
+"next": "Wenn es noch nicht klappt: Negativen, unterstützte Pullups oder Gravitron. Danach geht es mit schwereren Varianten weiter (L-Pullups)."
+},
+{
+"p": "S. 377",
+"setup": "Du hängst mit angehobenen, gestreckten Beinen im L-Sit an der Stange und ziehst die Hände etwa 10-15 cm vor dem Körper nach oben bis zu den Schlüsselbeinen.",
+"cues": [
+"Hände bewusst etwas nach vorn schieben wie beim Front Lever",
+"Arm aktiv in die Schulterpfanne ziehen, um die Schulter zu lösen",
+"Hardest Points: Start (Schulter lösen) und oben (Muskeln verkürzt)",
+"Beine während des ganzen Zugs oben halten"
+],
+"errors": [
+"Übung ans Trainingsende legen, wenn die Rotatorenmanschette schon müde ist (Impingement-Gefahr)",
+"Beine absinken lassen, dadurch fällt der L-Sit-Reiz weg"
+]
+},
+{
+"p": "S. 378",
+"setup": "Du ziehst dich hoch (Brust möglichst zur Stange), lehnst dich zurück und drehst die Hüfte an die Stange, streckst dabei die Arme, und rollst dann den Körper über die Stange bis in den Stütz oben.",
+"cues": [
+"Phase 1: Pullup so hoch wie möglich, am besten Brust zur Stange",
+"Phase 2: zurücklehnen, Arme strecken, Hüfte zur Stange drehen",
+"Phase 3: halb invertiert nachziehen, Hüfte und Beine über die Stange schieben",
+"Zuerst gehockt oder gepikt üben, später mit gestrecktem Körper",
+"Spotter an der Hüfte hilft; rückwärts üben von oben schult das Gefühl"
+],
+"errors": [
+"Hüfte zu spät oder zu wenig zur Stange gebracht",
+"Zug nicht hoch genug begonnen"
+]
+}
+],
+"row": [
+{
+"p": "S. 369",
+"setup": "Du hängst an den Ringen, Füße auf Schulterhöhe erhöht, Körper gerade oder leicht hohl, und ziehst die Ringe mit eng geführten Ellbogen (0-30 Grad am Arm-Achsel-Winkel) zum Körper, bis sie etwa auf Brusthöhe sind.",
+"cues": [
+"Schulterblätter zusammenziehen, Ringe bis auf Brustwarzenhöhe ziehen",
+"Ellbogen dicht am Körper oder nur bis ca. 30 Grad abgespreizt",
+"Gesäß und Rumpf fest, Körper bleibt eine Linie",
+"Oben 5-10 s halten, wenn die hintere Schulter schwach ist"
+],
+"errors": [
+"Körper sackt durch und die Hüfte hängt (C-Form)"
+]
+},
+{
+"p": "S. 370",
+"setup": "Wie Ring Rows, aber mit weit abgespreizten Ellbogen (60-90 Grad zur Achsel) und senkrechten Unterarmen; Körper gestreckt, Füße auf Schulterhöhe, Ringe bis zur Brust ziehen.",
+"cues": [
+"Ellbogen weit außen, Unterarme bleiben senkrecht",
+"Schulterblätter zusammenziehen",
+"Ringe bis zur Brust",
+"Rumpf und Gesäß fest, Körper bleibt gerade"
+],
+"errors": [
+"Körper hängt durch (C-Form)"
+],
+"next": "Gut bei schwacher hinterer Schulter, weil die weiten Ellbogen den hinteren Deltamuskel stärker fordern."
+},
+{
+"p": "S. 371",
+"setup": "Körper gerade, Füße auf Schulterhöhe. Ein Arm beugt und zieht sich zum Körper, der andere bleibt gestreckt und wird seitlich wie bei einer Reverse Fly nach außen gezogen. Dann kontrolliert absenken und Seite wechseln.",
+"cues": [
+"Ziehender Arm: Ellbogen eher innen (passt besser zu Front-Lever-Pullups)",
+"Gestreckter Arm zieht seitlich nach außen, Schulterblatt zurück",
+"Beide Hände enden etwa auf Körperhöhe",
+"Körper bleibt starr und gerade"
+],
+"errors": [
+"Körper sackt durch (C-Form)",
+"Beide Arme ziehen gleich viel statt Armwechsel"
+]
+},
+{
+"p": "S. 372",
+"setup": "Einarmig an einem Ring, Füße gegrätscht auf einem Block in Schulterhöhe, Körper gerade. Mit eng geführtem Ellbogen die Hand so nah wie möglich zum Körper ziehen.",
+"cues": [
+"Hüfte und Rumpf fest, Körper bleibt gerade",
+"Ellbogen nah am Körper",
+"Hand so nah wie möglich zum Körper, ganz bis dahin klappt es meist nicht",
+"Zum Abschluss den Körper zum Zugarm eindrehen, bis die Gegenschulter den Ring berührt"
+],
+"errors": [
+"Hüfte sackt durch",
+"Körper dreht sich unkontrolliert statt bewusst am Ende"
+]
+},
+{
+"p": "S. 373",
+"setup": "Wie Straddle One-Arm Rows, aber die Beine sind geschlossen und die Füße liegen zusammen auf dem Block in Schulterhöhe.",
+"cues": [
+"Hüfte und Rumpf fest",
+"Ellbogen eng, Hand möglichst nah zum Körper",
+"Zum Abschluss mit dem Körper zum Zugarm eindrehen",
+"Wird es zu leicht: Weste mit Gewicht oder Front-Lever-Pullups"
+],
+"errors": [
+"Körper sackt durch",
+"Ellbogen weit weg vom Körper"
+],
+"next": "Letzte Stufe der Reihe; danach Front-Lever-Pullups oder Zusatzgewicht (Weste)."
+}
+],
+"mu": [
+{
+"p": "S. 473",
+"setup": "Du führst die Muscle-up-Technik exakt rückwärts aus: vom Stütz oben langsam in die tiefe Dip-Position, dann durch die Umkehr (Transition) zurück in den Hang.",
+"cues": [
+"Aus dem Stütz langsam in den Dip, Ringe eng am Körper",
+"Im Tiefpunkt gleichzeitig zurücklehnen, Hände in die Ringe rutschen lassen (False Grip) und Ellbogen eng halten",
+"Dann langsam bis in den Hang absenken",
+"Negativen helfen, früher Muscle-ups aneinanderzureihen"
+],
+"errors": [
+"Ringe driften vom Körper weg",
+"Transition ohne False Grip oder ohne Zurücklehnen"
+]
+},
+{
+"p": "S. 474",
+"setup": "Mit Schwung (Kip) aus Hohlkreuz-Hohl-Bewegung ziehst du dich bis zur Brust hoch, kippst dann nach vorn, schiebst die Hände eng am Körper zu den Achseln und streckst die Ellbogen nach hinten in den Dip, dann in den Stütz.",
+"cues": [
+"Kip: Hüfte und Schultern gleichzeitig vor und zurück, letzten Schwung für den Zug nutzen",
+"Zug weiter als Kinn, bis zur Brustwarzenhöhe",
+"Dann nach vorn lehnen, Hände eng am Körper zu den Achseln",
+"Ellbogen schnell nach hinten, aus dem Dip in den Stütz drücken",
+"Ringe an die Seiten kleben, damit du oben nicht wackelst"
+],
+"errors": [
+"Zu niedrig gezogen, Transition scheitert",
+"Instabil oben im Stütz, Ringe weg vom Körper"
+],
+"next": "Auch mit Spotter, Band oder Rudern in niedrigen Ringen übbar; Transition separat trainieren, falls sie das Problem ist."
+},
+{
+"p": "S. 475",
+"setup": "Strikt ohne Schwung: kräftiger Zug bis zur Brustwarzenhöhe, dann Transition wie beim Kipping-Muscle-up (False Grip, Hände zu den Achseln, nach vorn lehnen), danach Dip hoch in den Stütz.",
+"cues": [
+"Transition ist der Engpass, daher rohe Kraft aufbauen",
+"Richtwert: 4-5 Pullups mit Brustwarzen an den Ringen und 4-5 Ringdips bis die Hände an den Achseln sind",
+"Transition wie Rudern denken, Ellbogen eng",
+"Assistenz: Ringe tief mit Fußberührung, Theraband, Spotter, Rudern-Muscle-up"
+],
+"errors": [
+"Zug nicht hoch genug",
+"Zu weit vom Körper weg in der Transition"
+]
+},
+{
+"p": "S. 476",
+"setup": "Wie Muscle-up an den Ringen, aber mit weiter auseinander stehenden Händen und Ellbogen (weite Variante, False Grip) oder ganz ohne False Grip; Technik im Grunde gleich.",
+"cues": [
+"Weit: Hände und Ellbogen weg von den Schultern, Hebel schlechter, Schultern leisten mehr",
+"Ohne False Grip: weniger Hebel am Handgelenk, Ellbogen und Schultern müssen mehr leisten",
+"Ohne False Grip die Hände aktiv über die Ringe schieben",
+"Rest wie beim normalen Muscle-up"
+],
+"errors": [
+"Hände bleiben unter dem Ring hängen, das tut weh",
+"Zu wenig Zug nach oben"
+]
+},
+{
+"p": "S. 477",
+"setup": "Ohne Schwung bis zur Brust ziehen. Der Körper muss hinter die Stange wandern; sobald die Brust über den Händen ist, nach vorn lehnen, die Hände zum Bauch treiben und aus dem Dip in den Stütz drücken.",
+"cues": [
+"Halber L-Sit hält den Rumpf hinter der Stange",
+"Hände und Handgelenke während des Zugs unter Druck halten",
+"Sobald die Brustwarzen an den Händen vorbei sind, nach vorn lehnen",
+"Hände zum Bauch, Beine dürfen dann abgesenkt werden",
+"False Grip ist möglich"
+],
+"errors": [
+"Zu niedrig gezogen",
+"Nicht rechtzeitig nach vorn gelehnt, hängt hinter der Stange fest"
+]
+}
+],
+"bl": [
+{
+"p": "S. 345",
+"setup": "Du ziehst die Knie mit Bauch und Hüftbeugern eng zur Brust und senkst dich aus dem umgekehrten Hang langsam nach hinten ab, bis die Hüfte auf Schulterhöhe ist, dann hältst du an.",
+"cues": [
+"Pecs, Lat und vordere Schulter beim Absenken anspannen",
+"Hüfte genau auf Schulterhöhe halten",
+"Brust offen, Rücken nicht nach vorn runden",
+"Arme nicht durch Lat-Druck an den Körper ziehen",
+"Notfalls Negativen und Pullouts aus dem German Hang"
+],
+"errors": [
+"Arme zum Körper ziehen, um es leichter zu machen",
+"Rundrücken und Brust nach vorn fallen lassen"
+]
+},
+{
+"p": "S. 346",
+"setup": "Wie Tuck Back Lever, aber der Rücken wird gestreckt, sodass Schulter, Hüfte in einer Linie liegen; später öffnest du Hüfte und Knie bis auf je ca. 90 Grad.",
+"cues": [
+"Rücken gerade von Schulter zur Hüfte",
+"Wenn leicht: Knie weiter von der Brust weg, bis Hüfte und Knie je 90 Grad",
+"Untergriff (Handflächen zu dir/zu den Füßen) behalten",
+"Brust offen, Hände nicht zusammenpressen"
+],
+"errors": [
+"Rücken rund lassen",
+"Hände zusammenpressen"
+],
+"next": "Wenn der Advanced Tuck sich leicht halten lässt, Hüftwinkel öffnen."
+},
+{
+"p": "S. 347",
+"setup": "Du gehst im umgedrehten Hang ins Grätschen und senkst dich in den Back Lever (oder streckst aus dem Tuck in die Grätsche), so dass Hüfte, Knie und Zehen in einer Linie liegen.",
+"cues": [
+"Grätschbeweglichkeit ist wichtig (Kompression, Straddle-L üben)",
+"Körper von Hüfte über Knie bis Zehen ausrichten",
+"Technik sonst wie Tuck",
+"Krämpfe in der Hüfte aushalten und wiederholen"
+],
+"errors": [
+"Hüfte sackt unter Schulterlinie",
+"Beine nicht ausgerichtet, schwacher Grätsch"
+]
+},
+{
+"p": "S. 348",
+"setup": "Halbes Layout: Rumpf ausgerichtet, Knie 90 Grad gebeugt, Beine zusammen. Alternativ ein Bein ganz gestreckt, das andere eng gebeugt (Zeh am Knie des gestreckten Beins).",
+"cues": [
+"Beim halben Layout beide Knie auf Hüfthöhe halten",
+"1-Bein-Variante ist meist leichter zu halten",
+"Beide Varianten sind Zwischenschritte zum vollen Back Lever",
+"Torso gerade lassen"
+],
+"errors": [
+"Hüfte sackt",
+"Gebeugtes Bein zieht den Rumpf aus der Linie"
+]
+},
+{
+"p": "S. 349",
+"setup": "Wie Straddle Back Lever, aber Beine geschlossen: Schulter, Hüfte, Knie, Knöchel und Zehen in einer Linie, Körper parallel zum Boden.",
+"cues": [
+"Alles aufeinander ausrichten, Körper waagerecht",
+"Rücken nicht rund machen und Schultern nicht hochziehen",
+"Partner, Kamera oder Spiegel zur Kontrolle nutzen"
+],
+"errors": [
+"Rundrücken und hochgezogene Schultern"
+],
+"next": "Danach folgen dynamische Varianten wie der Back Lever Pullout."
+}
+],
+"fl": [
+{
+"p": "S. 354",
+"setup": "Körper waagerecht, Gesicht nach oben, Knie zur Brust, Rücken darf rund sein. Hände drücken nach unten, Schulterblätter zusammenziehen.",
+"cues": [
+"Schulterblätter zusammen, während du nach unten drückst (gepackte Schulter)",
+"Obergriff oder paralleler Griff, beides gleichwertig",
+"Obergriff ist am praktischsten, weil man ihn überall üben kann",
+"Hüfte und Schultern auf einer Höhe"
+],
+"errors": [
+"Schultern nicht stabil",
+"Hüfte zu tief"
+]
+},
+{
+"p": "S. 355",
+"setup": "Wie Tuck Front Lever, aber der Rücken wird gestreckt; später öffnest du Hüfte und Knie bis auf je ca. 90 Grad, also gleiche Rumpfposition wie im vollen Front Lever.",
+"cues": [
+"Rücken gerade",
+"Knie von der Brust weglösen, bis Hüft- und Kniewinkel je ca. 90 Grad",
+"Vorstellung: Stange zu Hüfte/Knien ziehen",
+"Schulterblätter zusammenhalten",
+"Bei Schwäche Negativen oder Pullouts aus der Vorstufe"
+],
+"errors": [
+"Rücken rund lassen",
+"Schulterblätter nicht fixiert"
+]
+},
+{
+"p": "S. 356",
+"setup": "Beine so weit wie möglich grätschen, Rücken gerade, Schulter, Hüfte, Knie und Knöchel in einer Linie; von der Seite sieht der Körper gerade aus.",
+"cues": [
+"Rücken flach halten, halbe Positionen zählen nicht",
+"Bei Schwierigkeiten Negativen oder Pullouts aus der Vorstufe",
+"Grätschbeweglichkeit trainieren (Kompression, Straddle-L)",
+"Hintere Schulter stärken, z. B. mit Manna-Progressionen"
+],
+"errors": [
+"Rundrücken",
+"Schwäche der hinteren Schulter ignorieren"
+],
+"next": "Wenn die Schulterstabilisatoren stocken, zurückgehen und Manna-Training einschieben."
+},
+{
+"p": "S. 357",
+"setup": "Halbes Layout: Rumpf ausgerichtet, Knie 90 Grad gebeugt, Beine zusammen. Alternativ ein Bein gestreckt, das andere eng gebeugt (Zeh am Knie des gestreckten Beins).",
+"cues": [
+"Halbes Layout bringt die Knie auf Hüfthöhe; schwerer als 1 Bein",
+"Zwischenschritt zum vollen Front Lever",
+"Beide Varianten abwechselnd üben",
+"Torso gerade halten"
+],
+"errors": [
+"Hüfte sinkt ab",
+"Rumpf rund durch das gebeugte Bein"
+]
+},
+{
+"p": "S. 358",
+"setup": "Der ganze Körper von Schulter bis zu den gestreckten Zehen bildet eine gerade, waagerechte Linie; spanne vor dem Einnehmen den ganzen Körper an.",
+"cues": [
+"Gesamtspannung vor dem Einsteigen aufbauen",
+"Rücken und Schultern nicht runden",
+"Partner, Kamera oder Spiegel zur Kontrolle",
+"Helfen: hintere Schulter, Front-Lever-Pullups, langsame Negativen, schwere Kreuzheben"
+],
+"errors": [
+"Rundrücken und Schultern, um Hebel zu verbessern"
+],
+"next": "Danach folgen dynamische Varianten wie der Pull to Inverted Hang."
+}
+],
+"dips": [
+{
+"p": "S. 457",
+"setup": "Aus dem Stütz an den Barren tief absenken, bis die Hände auf Höhe der Achseln sind, und mit Hilfe der Beine (Sprung oder Fuß am Boden/Block) wieder hochdrücken. Die Arme sollen die Hauptarbeit leisten, besonders beim Absenken.",
+"cues": [
+"Start im Stütz, Schultern nach unten gedrückt, nicht zu den Ohren gezogen",
+"So tief wie die Beweglichkeit erlaubt, Hände neben den Achseln",
+"Beine nur zum Hochkommen nutzen, Absenken mit Trizeps und Schultern bremsen",
+"Dehnung in Brust und Lat zulassen und bewusst in sie hineinsinken",
+"Kopf nicht nach oben recken"
+],
+"errors": [
+"Nur halbe Tiefe, Bewegungsumfang abkürzen",
+"Schultern im Stütz zu den Ohren hochgezogen",
+"Mit Schmerz weitertrainieren statt Schulterbeweglichkeit zu verbessern"
+]
+},
+{
+"p": "S. 458",
+"setup": "Nur die Abwärtsphase des Dips: aus dem Stütz kontrolliert bis zur Tiefposition (Hände neben den Achseln) absenken, danach oben neu ansetzen. Ziel etwa 6-8 s pro Wiederholung, 2-3 Wdh. pro Satz, 2-3 Sätze.",
+"cues": [
+"Gleichmäßig absenken, nicht anfangs zu langsam und unten durchfallen",
+"Körper gerade, Schultern aktiv und tief",
+"Bis zur Tiefposition mit Händen an den Achseln",
+"Oben zurück in den Stütz, etwa durch Abspringen oder Absteigen"
+],
+"errors": [
+"Anfang quälend langsam, Ende unkontrolliert herunterfallen",
+"Kein voller Bewegungsumfang",
+"Schmerz in der Schulter ignorieren"
+],
+"next": "Wenn du die Absenkung sauber und gleichmäßig über 6-8 s schaffst, kannst du den vollen Dip versuchen."
+},
+{
+"p": "S. 459",
+"setup": "Wie die Dip-Exzentrik, aber ohne Beinhilfe und mit anschließendem Hochdrücken: Aus dem Stütz bis zu den Achseln absenken und wieder strecken, Körper dabei gerade und Rumpf angespannt.",
+"cues": [
+"Körper gerade, Core angespannt, Schultergürtel nach unten",
+"Unten Hände auf Achselhöhe oder so tief wie die Beweglichkeit erlaubt",
+"Oben die Arme vollständig strecken",
+"Kopf neutral halten, nicht nach oben recken"
+],
+"errors": [
+"Kopf in den Nacken recken beim Hochdrücken",
+"Halbe Bewegungsamplitude",
+"Schultern oben nicht abgesenkt"
+]
+},
+{
+"p": "S. 460",
+"setup": "Wie der normale Dip, aber die Beine werden dabei im L-Sitz waagerecht nach vorn gehalten. Dadurch wandert der Schwerpunkt einige Zentimeter nach hinten, der Dip wird schwerer und verlangt mehr Balance.",
+"cues": [
+"Beine durchgehend parallel zum Boden halten",
+"So tief wie möglich absenken für vollen Kraftgewinn",
+"Balance zuerst durch viel Übung verbessern",
+"Schultern aktiv und tief"
+],
+"errors": [
+"Beine sinken während der Bewegung ab",
+"Zu geringe Tiefe wegen Balanceproblemen"
+]
+},
+{
+"p": "S. 461",
+"setup": "Dip mit Vorlage von etwa 45 Grad bei gerader oder leicht hohler Körperlinie. Leichtere Variante: Aus dem senkrechten Stütz starten und die Vorlage beim Absenken steigern, sodass unten 45 Grad erreicht sind. Schwerere Variante: Schon oben mit 45 Grad Vorlage starten und diese die ganze Zeit halten.",
+"cues": [
+"Körper gerade oder leicht hohl, kein Hohlkreuz",
+"Vorlage bewusst gleichmäßig aufbauen",
+"Schwierigste Stellen: Herausdrücken unten und Lockout oben",
+"Schultern aktiv und tief halten"
+],
+"errors": [
+"Ins Hohlkreuz ausweichen, wodurch es leichter wird",
+"Vorlage nicht erreicht oder inkonsistent",
+"Oben nicht komplett strecken"
+]
+}
+],
+"pu": [
+{
+"p": "S. 439",
+"setup": "Standard-Liegestütz: Körper vom Kopf bis zu den Fersen gerade oder minimal hohl, Gesäß und Bauch angespannt. Brust bis zum Boden absenken, oben die Ellbogen komplett strecken.",
+"cues": [
+"Gesäß und Bauch anspannen, Körper wie ein Brett",
+"Ellbogen eng, etwa 30 Grad zum Körper (0-45 Grad ok)",
+"Brust berührt unten den Boden, oben Arme durchstrecken",
+"Kräftig hoch, aber Bewegung nicht hetzen",
+"Körper senkt sich als Einheit"
+],
+"errors": [
+"Hohlkreuz (Rückenschmerz durch Psoas)",
+"Ellbogen 90 Grad abgespreizt",
+"Verkürzter Bewegungsumfang"
+],
+"next": "Wenn 10-15 Wiederholungen sauber gehen, zur nächsten Stufe wechseln."
+},
+{
+"p": "S. 440",
+"setup": "Wie der normale Liegestütz, aber die Hände stehen eng zusammen, bis Daumen und Zeigefinger ein Dreieck/eine Raute bilden. Das belastet Trizeps und Brust stärker.",
+"cues": [
+"Zeigefinger und Daumen berühren sich unter der Brust",
+"Körper gerade, Core und Gesäß angespannt",
+"Ellbogen eng am Körper führen",
+"Volle Tiefe, oben komplett strecken"
+],
+"errors": [
+"Hände zu weit auseinander",
+"Hohlkreuz oder durchhängende Hüfte",
+"Gelenkschmerzen (Ellbogen/Schulter) ignorieren"
+]
+},
+{
+"p": "S. 441",
+"setup": "Liegestütz an Ringen kurz über dem Boden. Ellbogen bleiben in einer Linie mit Schlüsselbeinen, beim Absenken gehen die Hände auseinander, danach wieder zusammendrücken.",
+"cues": [
+"Ellbogen auf Linie mit den Schlüsselbeinen halten",
+"Hände wandern beim Absenken nach außen",
+"Aus der Tiefe wieder nach innen zusammenführen",
+"Körper gerade, Brust im Fokus"
+],
+"errors": [
+"Zu früh in die Stufe gehen, Schmerzen am Brustbein ignorieren",
+"Wackelnde Ringe nicht kontrollieren",
+"Körper hängt durch"
+]
+},
+{
+"p": "S. 442",
+"setup": "Normaler Liegestütz an tief hängenden Ringen (Hände auf Fußhöhe) oder mit erhöhten Füßen. Ellbogen etwa 30 Grad (0-45) am Körper, Hände unten auf Höhe des Oberkörpers, oben Arme gestreckt.",
+"cues": [
+"Ellbogen eng, etwa 30 Grad zum Körper",
+"Volle Tiefe, Hände bis zum Oberkörper",
+"Oben vollständig strecken",
+"Ringe stabil halten, Körper gerade"
+],
+"errors": [
+"Halbe Wiederholungen für höhere Zahlen",
+"Ellbogen abgespreizt",
+"Körperposition verliert Spannung"
+]
+},
+{
+"p": "S. 443",
+"setup": "Ringliegestütz mit nach außen gedrehten Ringen: Handflächen zeigen mindestens 45 Grad, besser 90 Grad nach vorn. Dann absenken, bis die Hände auf Körperhöhe sind, und oben mit gestreckten Armen schließen.",
+"cues": [
+"Handflächen mindestens 45 Grad, besser 90 Grad nach außen/vorn",
+"Ringe auch unten gedreht halten",
+"Hände unten auf Höhe des Oberkörpers",
+"Oben Arme komplett strecken"
+],
+"errors": [
+"Ringe drehen beim Absenken zurück",
+"Zu wenig Außendrehung",
+"Instabilität nicht ausgleichen"
+]
+},
+{
+"p": "S. 444",
+"setup": "Wie der RTO-Pushup, aber als Archer: Ein Arm bleibt die ganze Zeit gestreckt und geht unten seitlich weit nach außen, der andere beugt sich und drückt hoch. Ringe nach außen gedreht, dann Seite wechseln.",
+"cues": [
+"Ein Arm bleibt komplett gestreckt",
+"Gestreckter Arm unten seitlich weit draußen wie bei einer Fliege",
+"Der gebeugte Arm drückt, der gestreckte unterstützt nur",
+"Schwächere Seite bevorzugt trainieren"
+],
+"errors": [
+"Der gestreckte Arm beugt sich",
+"Ringe drehen nach innen",
+"Körper hängt oder verdreht sich"
+]
+},
+{
+"p": "S. 445",
+"setup": "Pseudo-Planche-Liegestütz an nach außen gedrehten Ringen: Der Körper ist gerade bis leicht hohl, die Schultern werden etwa 40 Grad vor die Hände gelehnt. Von dort ganz hinunter, unten kurz pausieren, hochdrücken und oben 1-2 s halten.",
+"cues": [
+"Vorlage etwa 40 Grad zwischen Senkrechter durch die Hände und Linie Hand-Schulter",
+"Körper gerade bis leicht hohl, Hüfte zeigt nach unten",
+"Ringe die ganze Zeit außen gedreht",
+"Unten und oben kurz pausieren",
+"Füße auf Schulterhöhe erhöht ist schwerer, aber wirksamer"
+],
+"errors": [
+"Hüfte zu hoch oder Hohlkreuz",
+"Ringe drehen unten zurück",
+"Pausen oben und unten ausgelassen"
+]
+}
+],
+"pl": [
+{
+"p": "S. 411",
+"setup": "Mit gebeugten Armen nach vorn lehnen und nacheinander die Knie auf die Ellbogen legen. Wenn das Gleichgewicht steht, weiter vorlehnen, bis Schultern und Hüfte auf gleicher Höhe sind. Eher Balanceübung als Kraftübung.",
+"cues": [
+"Boden oder Parallettes fest greifen",
+"Knie einzeln auf die leicht gebeugten Ellbogen setzen",
+"Schultern und Hüfte auf eine Höhe",
+"Das Gefühl nach vorn zu kippen aushalten und mit den Schultern dagegenhalten"
+],
+"errors": [
+"Zu wenig Vorlage, Gewicht bleibt auf den Füßen",
+"Hüfte zu hoch",
+"Angst vor dem Kippen nicht überwinden"
+]
+},
+{
+"p": "S. 412",
+"setup": "Wie der Frog Stand, aber mit gestreckten Armen: Nach vorn lehnen und die Knie über die Ellbogen bringen, ohne dass die Ellbogen als Ablage dienen. Schultern und Bauch tragen mehr, die Vorlage ist größer.",
+"cues": [
+"Arme gestreckt, Schultern aktiv, fester Griff",
+"Knie über den Ellbogen platzieren",
+"Noch weiter vorlehnen als beim Frog Stand",
+"Gegen das Kippgefühl arbeiten"
+],
+"errors": [
+"Ellbogen beugen",
+"Zu wenig Vorlage",
+"Schultern nicht aktiv"
+]
+},
+{
+"p": "S. 413",
+"setup": "Aus der tiefen Hocke Hände auf den Boden, Arme strecken, Schultern aktiv, nach vorn lehnen bis die Füße abheben und die Hüfte auf Schulterhöhe kommt. Knie fest zur Brust, Fersen zum Gesäß.",
+"cues": [
+"Arme gestreckt, Schultern tight und aktiv",
+"Vorlehnen, bis das Gewicht nur auf den Händen liegt",
+"Hüfte auf Schulterhöhe heben",
+"Knie zur Brust, Fersen zum Gesäß",
+"Kissen vor die Hände legen gegen Angst"
+],
+"errors": [
+"Füße oder Knie schleifen am Boden",
+"Schultern nicht aktiv",
+"Fester Hocke fehlt (Kompressionskraft)"
+]
+},
+{
+"p": "S. 414",
+"setup": "Wie der Tuck Planche, aber der Rücken wird flach. Hüfte und Schultern bleiben in einer Linie parallel zum Boden. Aus dem Tuck heraus Rücken strecken, dabei weiter vorlehnen.",
+"cues": [
+"Aus dem Tuck heraus den Rücken glätten",
+"Arme und Schultern verriegeln, weit vorlehnen",
+"Hüfte und Schultern parallel zum Boden",
+"Füße sinken: mehr Vorlage oder zurück zur vorigen Stufe"
+],
+"errors": [
+"Füße sacken nach unten",
+"Rücken bleibt rund",
+"Zu wenig Vorlehnen"
+]
+},
+{
+"p": "S. 416",
+"setup": "Gestreckter Körper waagerecht über den Händen, Beine gespreizt. Linie Schulter-Hüfte-Knie-Knöchel gerade und parallel zum Boden. Einstieg: Hüfte leicht gebeugt in die Position lehnen und Beine abheben, oder hineinspringen.",
+"cues": [
+"Körper und Beine gestreckt, Linie parallel zum Boden",
+"Beine so weit wie möglich spreizen",
+"Arme gestreckt, Hüfte nicht höher als Schultern",
+"Schultern aktiv, Kamera oder Spiegel zur Kontrolle"
+],
+"errors": [
+"Arme beugen",
+"Hüfte zu hoch",
+"Hohlkreuz/rund gewölbter Rücken"
+]
+}
+],
+"core": [
+{
+"p": "S. 493",
+"setup": "Plank im Liegestützsupport halten (Ziel 25 s): Körper gerade oder leicht rund, Bauch fest anspannen und leichte Kuppel zwischen Händen und Füßen. Ziel ist die Körperspannung zu lernen (Hollow).",
+"cues": [
+"Liegestützposition einnehmen",
+"Bauch angespannt, Rücken leicht rund",
+"Weder Hohlkreuz noch Durchhängen",
+"Hüftbeuger sollen nicht die Arbeit übernehmen"
+],
+"errors": [
+"Durchhängende Hüfte oder Hohlkreuz (Psoas, Rückenschmerz)",
+"Position während des Haltens verändern",
+"Hüfte zu hoch"
+]
+},
+{
+"p": "S. 493",
+"setup": "Wie der Plank mit 25 s, aber das Ziel ist 60 s sauber zu halten. Gleiche Position, nur längere Haltezeit.",
+"cues": [
+"Gleiche Position wie Plank 25 s",
+"Bauch durchgehend anspannen",
+"Keine Abweichung von der Form",
+"Seitlich ausführen trainiert andere Stabilisatoren"
+],
+"errors": [
+"Form verliert sich gegen Ende (Durchhängen)",
+"Hohlkreuz, Psoas übernimmt",
+"Hüfte wandert nach oben"
+]
+},
+{
+"p": "S. 493",
+"setup": "Wie Plank, aber ein Arm und das gegenüberliegende Bein werden gleichzeitig angehoben. Nur zwei diagonale Kontaktpunkte bleiben, das erzeugt Instabilität und Rotationskräfte. Das Buch gibt keine Zeit vor, empfiehlt aber später 25-60 s.",
+"cues": [
+"Einen Arm und das gegenüberliegende Bein anheben",
+"Becken und Schultern bleiben parallel, keine Rotation",
+"Bauch fest, leichte Rundung statt Hohlkreuz",
+"Auf beiden Seiten üben"
+],
+"errors": [
+"Rumpf verdreht sich",
+"Hüfte hängt durch oder geht hoch",
+"Hohlkreuz"
+],
+"next": "Ziel laut Buch: mindestens 25, eher 60 Sekunden."
+},
+{
+"p": "S. 494",
+"setup": "Ab Wheel aus dem Kniestand: Arme gestreckt, aus der Pike-ähnlichen Position nach vorn rollen und Hüfte und Schultern gleichmäßig öffnen, damit der Rumpf parallel zum Boden bleibt, dann zurückrollen. Erst bei 3 Sätzen mit 10 Wdh. zur nächsten Stufe.",
+"cues": [
+"Arme bleiben gestreckt",
+"Schulter- und Hüftwinkel öffnen sich gleich stark",
+"Rumpf bleibt parallel zum Boden",
+"Nur so weit rollen, wie man zurückkommt",
+"Rücken darf nichts spüren, nur Bauch"
+],
+"errors": [
+"Rückenschmerz durch Psoas, Hüfte sackt durch",
+"Hüfte öffnet sich schneller als Schultern",
+"Zu weit rollen und einbrechen"
+],
+"next": "Wenn 3 Sätze mit 10 Wiederholungen sauber gehen, zur nächsten Stufe."
+},
+{
+"p": "S. 495",
+"setup": "Wie Ab Wheel von den Knien, aber aus dem Stand auf den Füßen mit dem Rad auf einer ansteigenden Rampe. Die Steigung erschwert das Herausrollen. Je steiler die Rampe, desto leichter, daher bei Schwierigkeiten steiler.",
+"cues": [
+"Start aus dem Stand/Pike mit gestreckten Armen",
+"Hüfte und Schultern öffnen sich gleich",
+"Steigung der Rampe nach Können wählen",
+"Rücken nicht belasten"
+],
+"errors": [
+"Rampe zu flach gewählt",
+"Hüfte sackt durch, Rücken arbeitet",
+"Winkel Schulter und Hüfte ungleich"
+]
+},
+{
+"p": "S. 495",
+"setup": "Ausrollen so langsam und kontrolliert wie möglich vom flachen Boden aus. Bricht man ein, geht man auf die Knie und legt sich ab. Zurück: aus der Streckung bis dahin, wo man wieder auf den Füßen stützen kann, dann von den Knien auf die Füße hochkommen.",
+"cues": [
+"Langsam und kontrolliert herausrollen",
+"Zum Einbrechen: auf die Knie gehen und ablegen",
+"Zurückziehen und dann von den Knien zurück auf die Füße",
+"So wird die ganze Bewegung abgedeckt"
+],
+"errors": [
+"Zu schnell ausrollen",
+"Rückenschmerz durch Psoas",
+"Winkel von Schultern und Hüfte unterschiedlich"
+]
+},
+{
+"p": "S. 494",
+"setup": "Voller Ab-Wheel-Rollout aus dem Stand auf den Füßen: aus der Pike mit gestreckten Armen so weit herausrollen, bis der Körper fast waagerecht ist, dabei Schultern und Hüfte gleich öffnen. Dann zurück in die Pike.",
+"cues": [
+"Arme gestreckt, Hüfte und Schultern öffnen gleichmäßig",
+"Rumpf parallel zum Boden",
+"Kein Gefühl im unteren Rücken",
+"Wenn Rücken Beschwerden: Stufe zurück"
+],
+"errors": [
+"Rückenschmerz (Psoas überaktiv)",
+"Hüfte hängt oder Hohlkreuz",
+"Nicht weit genug oder unkontrolliert"
+]
+}
+],
+"w-wrist": [
+{
+"p": "S. 244",
+"setup": "Als Teil des Aufwärmens die Handgelenke je Richtung etwa 15-mal kreisen lassen. Danach auf dem Boden in allen Richtungen dehnen, sowohl gebeugt als auch gestreckt. Zusammen mit den Schulter-Dislocates dauert das etwa 60-90 Sekunden.",
+"cues": [
+"Handgelenke langsam und voll durch den Bewegungsradius kreisen, je Richtung ca. 15 Wiederholungen.",
+"Auf dem Boden Handflächen aufsetzen, Finger zu den Knien, Arme strecken, sanft nach hinten lehnen.",
+"Danach Handrücken aufsetzen (Finger zu den Knien) und die Gegenrichtung dehnen.",
+"Ellbogeninnenseite möglichst nach vorn drehen, das verstärkt die Dehnung.",
+"Dehnung bis zur Grenze, nie schmerzhaft."
+],
+"errors": [
+"Ruckartig statt kontrolliert kreisen.",
+"Zu tief in Schmerz dehnen, bevor die Handgelenke warm sind."
+],
+"next": "Danach Shoulder Dislocates."
+}
+],
+"w-disl": [
+{
+"p": "S. 244",
+"setup": "Mit einem Band oder Stab breit greifen und die gestreckten Arme von vorn über den Kopf nach hinten Richtung Gesäß führen. Das mobilisiert Schulterblätter und Schultergelenk. Im Aufwärmen etwa 30-45 Sekunden.",
+"cues": [
+"Band oder Stab breiter als schulterbreit greifen, Arme bleiben gestreckt.",
+"Arme langsam vor dem Körper nach oben und hinter den Rücken führen.",
+"Rumpf aufrecht, Rippen unten, nicht ins Hohlkreuz fallen.",
+"Gleiche Strecke zurück; mit der Zeit den Griff enger wählen.",
+"Bewegung kontrolliert, an der Grenze des Bewegungsumfangs."
+],
+"errors": [
+"Griff zu eng, Arme müssen beugen oder reißen.",
+"Hohlkreuz, um mehr Weg zu bekommen.",
+"Zu schnelles Schwingen."
+],
+"next": "Danach Stütz mit gestreckten Armen."
+}
+],
+"w-supp": [
+{
+"p": "S. 245",
+"setup": "Auf Barren oder Ringen mit komplett gestreckten Armen stützen, 1-3 Sätze, bis etwa 60 Sekunden Halt. Wärmt Ellbogen, Schultern und Bizeps auf. Fortgeschrittene drehen die Handflächen nach vorn (RTO).",
+"cues": [
+"Arme komplett gestreckt und gesperrt, Schultern nach unten gedrückt.",
+"Körper gerade, leicht hohl, Beine zusammen.",
+"Ringe nah am Körper; bei Fortgeschrittenen nach außen drehen (RTO) und die Drehung halten.",
+"Aufhören bei deutlichem Zittern oder starkem Bizepsdruck.",
+"Anfänger: erst Barren oder Parallettes, an Ringen Band oder Hilfe nutzen."
+],
+"errors": [
+"Ringe kommen beim Drehen wieder nach innen.",
+"Ellbogen leicht gebeugt oder überstreckt, Schultern hochgezogen.",
+"Zu hart belasten und dadurch müde ins Training starten."
+],
+"next": "Mit 60 bis 90 Sekunden RTO die Ringe etwas weiter stellen, das erschwert deutlich."
+}
+],
+"w-ghang": [
+{
+"p": "S. 245",
+"setup": "An den Ringen kopfüber in Tuck oder Pike nach hinten durchdrehen und die Schultern in die Überstreckung ablassen. Anfänger lassen sich bei tiefen Ringen nur in die Position ab und halten 5-10 Sekunden. Insgesamt 3-4 kurze Dehnungen, nicht länger als ca. 15 Sekunden je Halt.",
+"cues": [
+"Aus dem Hang Knie oder Hüfte hochziehen, mit den Beinen kopfüber nach hinten durchdrehen.",
+"Hüfte nach unten sinken lassen, Arme bleiben hinter dem Körper gestreckt.",
+"Langsam bis an die Grenze der Schulterüberstreckung gehen.",
+"Dehnung 5-15 Sekunden halten, dann wieder in Tuck oder Pike zurück.",
+"Gedacht als dynamische Dehnung der Brust, Latissimus und vorderen Schulter."
+],
+"errors": [
+"Zu lange statisch halten, das senkt die Kraft im Training.",
+"Mit Ruck in die Endposition fallen.",
+"Ohne ausreichend warme Schultern einsteigen."
+],
+"next": "Danach Burpees."
+}
+],
+"w-burp": [
+{
+"p": "S. 245",
+"setup": "Eine Serie von 15-20 Burpees am Stück, um Kreislauf und Körpertemperatur hochzubringen. Dauert etwa eine Minute. Es bleibt ein Aufwärmen, deshalb die Anzahl bei Bedarf reduzieren.",
+"cues": [
+"Aus dem Stand in die Hocke gehen, Hände neben die Füße.",
+"Füße nach hinten in die Liegestützposition springen.",
+"Optional einen Liegestütz, dann Füße wieder zu den Händen springen.",
+"Aufrichten und nach oben springen.",
+"Gleichmäßiges Tempo, nicht erschöpfen."
+],
+"errors": [
+"Hüfte hängt im Stütz durch.",
+"Zu hohe Anzahl und müde ins Training starten."
+],
+"next": "Danach ist man bereit für Skill-Arbeit oder schwerere Übungen."
+}
+],
+"comp": [
+{
+"p": "S. 83-84",
+"setup": "Aktive Kompression trainiert Bauch und Hüftbeuger zusammen mit der Flexibilität. Setz dich mit gestreckten Beinen, Hände neben den Knien. Ziehe die Knie aktiv Richtung Gesicht. Ans Ende des Flexibilitätsblocks oder zum L-Sit-Training.",
+"cues": [
+"Zuerst Hamstrings etwa 30 Sekunden dehnen.",
+"Arme gestreckt, Hände neben den Knien aufstützen.",
+"Mit gestreckten Beinen die Knie durch Bauchspannung zum Gesicht ziehen.",
+"Position 10 Sekunden halten, Krämpfe sind normal.",
+"Ablauf etwa 5-mal wiederholen; schaffst du es meistens, Hände näher zu den Zehen setzen."
+],
+"errors": [
+"Beine werden mit Armen statt mit Bauchmuskeln hochgezogen.",
+"Rücken rund und Schultern hängen statt gedrückt.",
+"Bei Krampf aufgeben statt kurz lockern und neu ansetzen."
+],
+"next": "Hände näher zu den Zehen setzen."
+}
+],
+"rh": [
+{
+"p": "S. 84",
+"setup": "Das Buch nennt Reverse Hyperextensions nur als Übung für den unteren Rücken, ohne Technik. Aufbau (allgemein üblich): Bauch auf eine Bank, Hüfte an der Kante, Oberkörper abgestützt, Beine hängen frei und werden angehoben.",
+"cues": [
+"Oberkörper fest auf der Bank, Hände halten sich vorn fest.",
+"Beine gestreckt und zusammen, Gesäß anspannen.",
+"Beine bis etwa Körperhöhe anheben, nicht höher.",
+"Oben kurz halten, dann langsam in 2-3 Sekunden absenken.",
+"Ohne Schwung, bewusst vorsichtig bei Rückenproblemen."
+],
+"errors": [
+"Beine mit Schwung hochschleudern.",
+"Zu hoch anheben und ins Hohlkreuz gehen.",
+"Zu viel Gewicht oder zu schnelles Tempo."
+],
+"next": "Mit Knöchelgewicht oder langsamerer Absenkphase steigern.",
+"A": true
+}
+],
+"str": [
+{
+"p": "S. 58, 203-204",
+"setup": "Ziel ist in der Pike-Dehnung Gesicht zu den Knien und im Straddle Brust zum Boden. Normale Dehnungen sind der Einstieg. Wenn sie nicht reichen, kann PNF-Dehnung helfen. Dehne Hamstrings und Adduktoren und kombiniere es mit aktiver Kompression (Halte 10 s).",
+"cues": [
+"Pike: Sitz, Beine gestreckt und geschlossen, aus der Hüfte nach vorn falten.",
+"Brustkorb zu den Oberschenkeln führen, Ziel Gesicht zu den Knien.",
+"Straddle: Beine breit gegrätscht, aus der Hüfte nach vorn Richtung Boden beugen.",
+"Dehnung etwa 30 Sekunden halten, danach aktive Kompression anschließen.",
+"Bei fehlendem Fortschritt PNF probieren."
+],
+"errors": [
+"Rücken wird rund statt aus der Hüfte zu falten.",
+"Mit Schwung wippen.",
+"Knie sind gebeugt oder rotieren nach innen."
+],
+"next": "Mit PNF oder aktiver Kompression weiter vertiefen."
+}
+],
+"legs": [
+{
+"p": "Annahme",
+"setup": "Fußabstand ca. schulterbreit, Zehen leicht nach außen. Hüfte nach hinten und unten in die Hocke, Oberkörper aufrecht, dann wieder hoch.",
+"cues": [
+"Gewicht auf der ganzen Fußsohle, Fersen bleiben am Boden.",
+"Knie folgen der Richtung der Zehen.",
+"Brust offen, Rücken neutral, Blick nach vorn.",
+"So tief wie ohne runden Rücken möglich.",
+"Beim Hochkommen Boden wegdrücken."
+],
+"errors": [
+"Knie fallen nach innen.",
+"Fersen heben ab.",
+"Rücken rundet sich unten."
+],
+"next": "Split Squat oder Pistol-Progression.",
+"A": true
+},
+{
+"p": "Annahme",
+"setup": "Großer Schritt nach vorn, hinteres Bein bleibt gestreckt hinten. Auf- und abbewegen, bis das hintere Knie fast den Boden berührt.",
+"cues": [
+"Schrittlänge so, dass vorn das Knie über dem Fuß bleibt.",
+"Oberkörper aufrecht, Hüfte bleibt gerade.",
+"Senkrecht absenken, nicht nach vorn schieben.",
+"Gewicht vorwiegend auf dem vorderen Fuß.",
+"Vorderes Knie zeigt in Richtung der Zehen."
+],
+"errors": [
+"Zu kurzer Schritt, Knie schiebt weit über die Zehen.",
+"Oberkörper kippt nach vorn.",
+"Vorderes Knie fällt nach innen."
+],
+"next": "Bulgarian Split Squat.",
+"A": true
+},
+{
+"p": "Annahme",
+"setup": "Hinterer Fuß liegt erhöht auf Bank oder Stuhl, der vordere Fuß steht weit davor. Senke das Becken senkrecht ab.",
+"cues": [
+"Vorderer Fuß weit genug vor der Bank platzieren.",
+"Oberkörper leicht nach vorn geneigt, Rücken gerade.",
+"Tief absenken, bis der vordere Oberschenkel waagrecht ist.",
+"Gewicht auf dem vorderen Fuß, ganze Sohle belastet.",
+"Hinterer Fuß dient nur zur Balance."
+],
+"errors": [
+"Vorderer Fuß zu nah an der Bank.",
+"Gewicht verlagert sich auf das hintere Bein.",
+"Knie fällt nach innen."
+],
+"next": "Pistol Squat assistiert.",
+"A": true
+},
+{
+"p": "Annahme",
+"setup": "Halte dich an Türrahmen oder Stange fest, stehe auf einem Bein, das andere Bein ist nach vorn gestreckt. Gehe tief in die Hocke und komme hoch, mit Armen nur so viel Hilfe wie nötig.",
+"cues": [
+"Mit einer oder zwei Händen festhalten und die Arme gestreckt halten.",
+"Freies Bein gestreckt nach vorn halten.",
+"Fersen am Boden, Rücken möglichst gerade.",
+"Langsam absenken, Hilfe mit den Armen minimieren.",
+"Hilfe mit der Zeit verringern."
+],
+"errors": [
+"Zu viel Zug mit den Armen.",
+"Ferse hebt ab.",
+"Knie fällt nach innen."
+],
+"next": "Pistol Squat.",
+"A": true
+},
+{
+"p": "Annahme",
+"setup": "Stehe auf einem Bein, das andere Bein ist gestreckt nach vorn gehoben. Gehe kontrolliert in die tiefe Hocke und stehe ohne Hilfe wieder auf.",
+"cues": [
+"Arme nach vorn strecken, das hilft beim Gleichgewicht.",
+"Ferse bleibt fest am Boden.",
+"Knie folgt der Richtung der Zehen.",
+"Langsam absenken, ohne zu fallen.",
+"Freies Bein bleibt über dem Boden."
+],
+"errors": [
+"Kippen nach hinten, weil es keine Mobilität gibt.",
+"Ferse hebt ab.",
+"Fallen in den Tiefpunkt."
+],
+"next": "Mit Gewicht oder Pistol auf erhöhter Fläche.",
+"A": true
+}
+]
+};
 
 </script>
 <script>
@@ -834,7 +2287,7 @@ const ls = {get(k, f){ try{ const v = localStorage.getItem(k); return v == null 
 
 let data = OG.normalize(ls.get(KEY, null));
 let tab = ls.get(KEY_TAB, "today");
-let ui = {exportMd:"", delArm:null, sheet:null};
+let ui = {exportMd:"", delArm:null, sheet:null, exView:"list", exSel:null, exStage:null};
 let undoStack = [];
 
 function save(opts = {}){ ls.set(KEY, data); if(!opts.noSync) scheduleSync(); }
@@ -865,7 +2318,7 @@ function estMinutes(steps){
 /* ---------------- Rendering ---------------- */
 function render(){
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
-  $("#main").innerHTML = tab === "today" ? renderToday() : tab === "stand" ? renderStand() : tab === "week" ? renderWeek() : renderData();
+  $("#main").innerHTML = tab === "today" ? renderToday() : tab === "stand" ? renderStand() : tab === "ex" ? renderExercises() : tab === "week" ? renderWeek() : renderData();
   renderSheet(); renderSyncState();
 }
 
@@ -936,12 +2389,70 @@ function renderSheet(){
     <h2>${esc(ex.name)}</h2>${ex.stages ? `<div class="muted">${esc(ex.stages[idx].name)} <span class="tag lvl">${esc(ex.stages[idx].lvl)}</span></div>` : ""}
     <div class="sum"><div><b>${esc(short(rx))}</b><span>${rx.test ? "Testsatz" : rx.kind === "reps" ? "Sätze × Wdh." : rx.kind === "timer" ? "Dauer" : rx.kind === "count" ? "Vorgabe" : "Sätze × Sekunden"}</span></div>
       <div><b>${rest ? mmss(rest) : "–"}</b><span>Pause</span></div>${ex.stages ? `<div><b>${st.max?.[idx] ?? "–"}</b><span>Max</span></div>` : ""}</div>
-    ${ex.cue ? `<p>${esc(ex.cue)}</p>` : ""}
+    ${infoFor(ex.id, idx) ? `<div>${infoBlock(infoFor(ex.id, idx), true)}</div>` : (ex.cue ? `<p>${esc(ex.cue)}</p>` : "")}
     ${rx.up ? `<div class="note good"><b>Aufstieg:</b> ${esc(rx.up.text)}${rx.up.A ? ' <span class="tag a">Annahme</span>' : ""}</div>` : ""}
     ${sg ? `<div class="note warn">${esc(sg.text)}</div>` : ""}
     ${rx.notes.map(n => `<div class="note">${n.includes("Annahme") ? '<span class="tag a">Annahme</span> ' : ""}${esc(n.replace("Annahme: ", ""))}</div>`).join("")}
     <details><summary>Woher kommen die Zahlen?</summary><div class="small muted">${esc(rx.book || "")} ${rx.book ? "·" : ""} Übung: ${esc(ex.p)}${rx.A ? " · Diese Vorgabe enthält eigene Annahmen (siehe README)." : ""}</div></details>
-    ${ex.stages ? `<button class="btn" data-a="gostand" data-ex="${ex.id}">Stufe oder Max ändern</button>` : ""}</div>`;
+    <div class="row"><button class="btn" data-a="goex" data-ex="${ex.id}">Ausführung aller Stufen</button>${ex.stages ? `<button class="btn" data-a="gostand" data-ex="${ex.id}">Stufe oder Max ändern</button>` : ""}</div></div>`;
+}
+
+/* ---------------- Übungen: Ausführung + Tabelle ---------------- */
+const lvlRange = l => { const m = String(l).match(/L(\d+)(?:–(\d+))?/); return m ? [+m[1], +(m[2] || m[1])] : null; };
+function infoFor(id, i){ return (typeof INFO !== "undefined" && INFO[id] && INFO[id][i]) || null; }
+function infoBlock(inf, compact){
+  if(!inf) return "";
+  return `${inf.setup ? `<p class="setup">${esc(inf.setup)}</p>` : ""}
+    ${inf.cues?.length ? `<ul class="cues ok">${inf.cues.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+    ${!compact && inf.errors?.length ? `<div class="small muted" style="margin-top:4px">Häufige Fehler</div><ul class="cues bad">${inf.errors.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+    ${!compact && inf.next ? `<div class="note good small"><b>Weiter, wenn:</b> ${esc(inf.next)}</div>` : ""}
+    ${inf.A ? '<span class="tag a">Annahme – nicht aus dem Buch</span>' : ""}`;
+}
+function renderExercises(){
+  const seg = `<div class="seg2"><button data-a="exview" data-v="list" aria-pressed="${ui.exView !== "table"}">Ausführung</button><button data-a="exview" data-v="table" aria-pressed="${ui.exView === "table"}">Tabelle</button></div>`;
+  if(ui.exView === "table") return `<div class="hero"><div><h1>Übungen</h1></div></div>${seg}${renderTable()}`;
+  if(ui.exSel) return renderExDetail(OG.byId[ui.exSel]);
+  const groups = [["warm","Aufwärmen"],["skill","Skills"],["push","Drücken"],["pull","Ziehen"],["legs","Beine"],["finish","Core & Abschluss"]];
+  return `<div class="hero"><div><h1>Übungen</h1><div class="muted small">Ausführung jeder Stufe nach Anhang B, in eigenen Worten zusammengefasst.</div></div></div>${seg}` +
+    groups.map(([c, t]) => `<section class="blk"><div class="blk-h"><h2>${t}</h2></div><div class="list">${OG.CATALOG.filter(e => e.cat === c).map(e => {
+      const st = OG.stOf(data, e.id); return `<button class="xrow" data-a="exsel" data-ex="${e.id}">${fig(e.id, st.stage || 0)}<span class="xt"><b>${esc(e.name)}</b><span>${e.stages ? e.stages.length + " Stufen" : "Ausführung"}${isAct(e.id) ? "" : " · nicht im Plan"}</span></span><span class="chev">›</span></button>`; }).join("")}</div></section>`).join("");
+}
+function renderExDetail(ex){
+  const st = OG.stOf(data, ex.id), cur = st.stage || 0;
+  const stages = ex.stages || [{name:ex.name, lvl:"", p:ex.p}];
+  return `<div class="row" style="flex-wrap:nowrap"><button class="btn sm ghost" data-a="exback">‹ Übungen</button></div>
+    <div class="hero"><div><h1 style="font-size:26px">${esc(ex.name)}</h1><div class="muted small">${esc(ex.p)}</div></div></div>
+    ${ex.cue ? `<div class="note small">${esc(ex.cue)}</div>` : ""}
+    ${stages.map((s, i) => { const inf = infoFor(ex.id, i), me = ex.stages && i === cur;
+      return `<div class="card stagec ${me ? "accent" : ""}" id="stg-${i}">
+        <div class="stg-h"><span class="tag lvl">${esc(s.lvl || "")}</span><b>${esc(s.name)}</b>${me ? '<span class="tag cur">Deine Stufe</span>' : ""}</div>
+        ${fig(ex.id, i, "bigfig")}
+        ${infoBlock(inf)}
+        <div class="small muted">${esc(inf?.p || s.p || "")}</div>
+        ${ex.stages && !me ? `<button class="btn sm" data-a="setstage" data-ex="${ex.id}" data-i="${i}">Als meine Stufe setzen</button>` : ""}</div>`; }).join("")}`;
+}
+function renderTable(){
+  const cols = OG.CATALOG.filter(e => e.stages && e.stages.some(s => lvlRange(s.lvl)));
+  const maxL = Math.max(...cols.flatMap(e => e.stages.map(s => (lvlRange(s.lvl) || [0,0])[1])));
+  const tier = l => l <= 5 ? "Novice" : l <= 9 ? "Intermediate" : l <= 13 ? "Advanced" : "Elite";
+  let rows = "";
+  for(let l = 1; l <= maxL; l++){
+    const first = l === 1 || tier(l) !== tier(l - 1);
+    rows += `<tr class="${first ? "tfirst" : ""}"><th class="lv"><b>L${l}</b>${first ? `<span>${tier(l)}</span>` : ""}</th>`;
+    for(const e of cols){
+      const st = OG.stOf(data, e.id), cur = st.stage || 0;
+      const k = e.stages.findIndex(s => { const r = lvlRange(s.lvl); return r && r[0] === l; });
+      const covered = e.stages.some(s => { const r = lvlRange(s.lvl); return r && r[0] < l && r[1] >= l; });
+      if(covered) continue;
+      if(k < 0){ rows += `<td></td>`; continue; }
+      const r = lvlRange(e.stages[k].lvl), span = r[1] - r[0] + 1;
+      rows += `<td ${span > 1 ? `rowspan="${span}"` : ""} class="${k === cur ? "me" : k < cur ? "done" : ""}"><button data-a="tcell" data-ex="${e.id}" data-i="${k}">${esc(e.stages[k].name)}</button></td>`;
+    }
+    rows += `</tr>`;
+  }
+  return `<div class="muted small">Level L1–L${maxL} nach den Progressionstabellen (S. 41–44). <span class="lg me">deine Stufe</span> <span class="lg done">geschafft</span> · Antippen zeigt die Ausführung.</div>
+    <div class="tscroll"><table class="ptab"><thead><tr><th class="lv">Level</th>${cols.map(e => `<th>${fig(e.id, OG.stOf(data, e.id).stage || 0)}<span>${esc(e.name.replace(" (Barren)", "").replace(" (Ringe)", ""))}</span></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="small muted">Novice L1–5 · Intermediate L6–9 · Advanced L10–13 (S. 88). Ein Level gilt als erreicht bei 3 Wdh., 6 s statisch bzw. 5–6 s Balance (S. 35).</div>`;
 }
 
 function renderWeek(){
@@ -1000,6 +2511,12 @@ document.addEventListener("click", e => {
     case "sheet": ui.sheet = id; renderSheet(); break;
     case "close": ui.sheet = null; renderSheet(); break;
     case "gostand": ui.sheet = null; tab = "stand"; ls.set(KEY_TAB, tab); render(); setTimeout(() => $("#st-" + id)?.scrollIntoView({block:"center"}), 30); break;
+    case "exview": ui.exView = b.dataset.v; ui.exSel = null; render(); break;
+    case "exsel": ui.exSel = id; render(); window.scrollTo({top:0}); { const c = OG.stOf(data, id).stage || 0; if(c) setTimeout(() => $("#stg-" + c)?.scrollIntoView({block:"start"}), 30); } break;
+    case "exback": ui.exSel = null; render(); break;
+    case "tcell": ui.exView = "list"; ui.exSel = id; render(); setTimeout(() => $("#stg-" + b.dataset.i)?.scrollIntoView({block:"start"}), 30); break;
+    case "goex": ui.sheet = null; tab = "ex"; ls.set(KEY_TAB, tab); ui.exView = "list"; ui.exSel = id; render(); setTimeout(() => $("#stg-" + (OG.stOf(data, id).stage || 0))?.scrollIntoView({block:"start"}), 30); break;
+    case "setstage": { const st = OG.stOf(data, id), i = +b.dataset.i; st.stage = i; delete st.max[i]; delete st.target[i]; delete st.retest[i]; touchEx(id); save(); render(); toast("Stufe gesetzt – Max beim nächsten Training testen"); break; }
     case "start": startWorkout(); break;
     case "resume": resumeWorkout(); break;
     case "finishcur": { const cur = ls.get(KEY_CUR, null); if(cur){ W = cur; $("#train").hidden = false; document.body.style.overflow = "hidden"; finishWorkout(); } break; }
@@ -1159,7 +2676,8 @@ function renderTrain(){
   } else {
     const chip = s.test ? `<span class="chip test">Testsatz · wird dein neuer Max</span>` : s.of > 1 ? `<span class="chip">Satz ${s.n} von ${s.of}</span>` : "";
     const head = `${fig(s.exId, s.stageIdx, "tfig")}<div class="ename">${esc(s.name.split(":")[0])}</div>${s.stageName ? `<div class="stage">${esc(s.stageName)}</div>` : ""}${chip}`;
-    const cue = ex.cue ? `<details class="cue"><summary>Technik-Hinweis</summary>${esc(ex.cue)}</details>` : "";
+    const inf = infoFor(s.exId, s.stageIdx ?? 0);
+    const cue = inf?.cues?.length ? `<details class="cue"><summary>Worauf achten?</summary><ul class="cues ok">${inf.cues.map(c => `<li>${esc(c)}</li>`).join("")}</ul></details>` : ex.cue ? `<details class="cue"><summary>Technik-Hinweis</summary>${esc(ex.cue)}</details>` : "";
     if(s.kind === "reps"){
       body = head + `<div class="goal">${s.test ? "So viele saubere Wdh. wie möglich" : "Ziel"} <b>${esc(s.test ? "" : bigTarget(s))}</b></div>
         <div class="stepper"><button data-t="minus" aria-label="weniger">−</button><div class="v" id="repv">${W.cur}</div><button data-t="plus" aria-label="mehr">+</button></div><div class="small muted">geschaffte Wiederholungen</div>` + cue;

@@ -77,7 +77,7 @@ Wichtig fürs iPhone: Die App vom Home-Bildschirm hat einen eigenen Speicher, ge
 
 ## Bedienung in Kürze
 
-Unten gibt es vier Reiter:
+Unten gibt es fünf Reiter:
 
 - **Heute**
   - **Situation** wählen: normal, nach einer Pause (Woche 1 oder 2) oder Deload-Woche.
@@ -88,6 +88,9 @@ Unten gibt es vier Reiter:
   - Pro Übung die aktuelle Stufe einstellen und den Max eintragen.
   - Mit dem Schalter nimmst du eine Übung in den Plan oder heraus.
   - Ohne Max gibt es beim nächsten Training einen Testsatz.
+- **Übungen**
+  - **Ausführung:** Jede Übung mit allen Stufen. Zu jeder Stufe gibt es eine Skizze, den Ablauf, Technikpunkte (✓), häufige Fehler (✗), „Weiter, wenn …“ und die Buchseite. Mit „Als meine Stufe setzen“ übernimmst du eine Stufe direkt.
+  - **Tabelle:** Progressionstabelle L1–L10 mit allen Übungen nebeneinander. Deine Stufe ist farbig, geschaffte Stufen sind grün. Antippen öffnet die Ausführung.
 - **Verlauf**
   - Wochenraster der letzten 8 Wochen gegen das Soll von 3× pro Woche.
   - „Einheit ohne Trainingsmodus“ eintragen, Rückgängig.
@@ -110,7 +113,7 @@ Unten gibt es vier Reiter:
   - erreichte Aufstiegsziele mit dem Button „Nächste Stufe“,
   - Hinweise auf Stagnation.
 
-Die Übungsbilder sind eigene Zeichnungen, die direkt in der App erzeugt werden. Es gibt keine zusätzlichen Bilddateien.
+Die Übungsbilder sind eigene Zeichnungen, die direkt in der App erzeugt werden; es gibt keine zusätzlichen Bilddateien. Bei Bewegungsübungen zeigt eine blasse Figur die Startposition und ein grüner Pfeil die Bewegung. Die Ausführungstexte fassen Anhang B des Buchs in eigenen Worten zusammen. Abbildungen und längere Textpassagen aus dem Buch sind nicht enthalten, weil die App öffentlich auf GitHub Pages liegt.
 
 ---
 
