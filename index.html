@@ -708,6 +708,11 @@ function solveRot(p, r){
   const hip = [0, 0], sh = go(hip, p.t + r, L.torso), head = go(sh, (p.h ?? p.t) + r, L.neck + L.head);
   const ik = (root, s, L1, L2, oldTot, defBend) => {
     if(Array.isArray(s)){ const m = go(root, s[0] + r, L1); return [root, m, go(m, s[1] + r, L2)]; }
+    if(s.e){ const e = rot(s.e, r), h = rot(s.w, r); const m = [root[0] + e[0], root[1] + e[1]]; return [root, m, [root[0] + h[0], root[1] + h[1]]]; }
+    if(s.v){ const v = rot(s.v, r), d0 = Math.hypot(v[0], v[1]), th = deg(Math.atan2(v[1], v[0]));
+      if(d0 >= L1 + L2 - .05){ const m = go(root, th, L1); return [root, m, go(m, th, L2)]; }
+      const d = Math.max(Math.abs(L1 - L2) + .01, d0), al = deg(Math.acos((L1*L1 + d*d - L2*L2) / (2*L1*d)));
+      const m = go(root, th + (s.bend ?? defBend) * al, L1); return [root, m, go(root, th, d)]; }
     const to = rot(s.to, r), v = [to[0] - root[0], to[1] - root[1]], d0 = Math.hypot(v[0], v[1]);
     if(d0 >= oldTot * .985){ const th = deg(Math.atan2(v[1], v[0])); const m = go(root, th, L1); return [root, m, go(m, th, L2)]; }
     const k = (L1 + L2) / oldTot, dx = v[0] * k, dy = v[1] * k;
@@ -720,7 +725,7 @@ function solveRot(p, r){
 }
 const cpt = (j, c) => c === "hands" ? j.A[2] : c === "feet" ? j.Lf[2] : c === "feetB" ? j.Lb[2] : c === "knees" ? j.Lf[1] : c === "hip" ? j.hip : j.head;
 function solve(p){
-  if(!p.level) return solveRot(p, 0);
+  if(!p.level) return solveRot(p, p.rot || 0);
   const [c1, c2] = p.level, fn = r => { const j = solveRot(p, r); return cpt(j, c1)[1] + (p.levelOff || 0) - cpt(j, c2)[1]; };
   let lo = -35, hi = 35, flo = fn(lo);
   if(flo * fn(hi) > 0) return solveRot(p, 0);
@@ -744,16 +749,33 @@ function torsoPath(hip, sh){ // Rumpf: breite Brust, schmalere Taille, Becken
   const A = [at(-.06, 8.6), at(.45, 7.6), at(.82, 10.4), at(1.04, 8.4)], B = [at(1.04, -8.4), at(.82, -10.2), at(.45, -7.8), at(-.06, -8.8)];
   return `M${P2(A[0])} Q${P2(A[1])} ${P2(A[2])} Q${P2(at(1.12, 4))} ${P2(at(1.1, 0))} Q${P2(at(1.12, -4))} ${P2(B[1])} Q${P2(B[2])} ${P2(B[3])} Q${P2(at(-.16, 0))} ${P2(A[0])}Z`;
 }
+/* Steht ein Fuß auf Boden/Box? Dann flach bzw. Zehen am Boden, sonst gestreckt (hängend, in der Luft). */
+function groundFlags(j, p){
+  const eq = p.eq || [], feet = [j.Lf[2], j.Lb[2]], all = pts(j), maxY = Math.max(...all.map(q => q[1]));
+  const fl = eq.find(e => e.k === "floor"), boxes = eq.filter(e => e.k === "box" && (e.at === "feet" || e.at === "backfoot" || !e.at));
+  return feet.map((ft, k) => {
+    if(boxes.some(b => (b.at === "backfoot" ? k === 1 : k === 0 || !b.at))) return true;
+    if(!fl) return false;
+    if(fl.at === "hands"){ const hy = Math.max(j.A[2][1], j.B[2][1]); return ft[1] >= hy - 6; }
+    const ref = fl.at === "feet" ? Math.max(...feet.map(q => q[1])) : fl.at === "hip" ? Math.max(j.hip[1], ...feet.map(q => q[1])) : maxY;
+    return ft[1] >= ref - 8;
+  });
+}
 function figure(j, p, tone){ // zuerst Kontur (dunkel, breiter), dann Füllung – ergibt eine saubere Silhouette
   const segs = [], sideB = [], sideF = [];
   const seg = (arr, a, b, w1, w2) => { const m = [(a[0]+b[0])/2, (a[1]+b[1])/2]; arr.push([a, m, w1], [m, b, (w1 + w2) / 2], [a, b, Math.min(w1, w2)]); };
   const limb = (arr, q, w) => { seg(arr, q[0], q[1], w[0], w[1]); seg(arr, q[1], q[2], w[2], w[3]); };
   const hand = (arr, q) => { const d = deg(Math.atan2(q[2][1] - q[1][1], q[2][0] - q[1][0])); arr.push([q[2], go(q[2], d, 3.2), 6.4]); };
-  const foot = (arr, q) => { const sa = deg(Math.atan2(q[2][1] - q[1][1], q[2][0] - q[1][0]));
-    if(p.pt){ arr.push([q[2], go(q[2], sa, 6), 6.2]); return; }
-    const fa = sa - 90 * (p.fd ?? 1); arr.push([go(q[2], fa + 180, 1.5), go(q[2], fa, 9), 6.6]); };
-  limb(sideB, j.B, [9.6, 7.8, 7.6, 6]); hand(sideB, j.B); limb(sideB, j.Lb, [13.4, 10.4, 10, 7.4]); foot(sideB, j.Lb);
-  const legsF = []; limb(legsF, j.Lf, [14, 10.6, 10.4, 7.6]); foot(legsF, j.Lf);
+  const gnd = groundFlags(j, p);
+  const foot = (arr, q, k) => { const sa = deg(Math.atan2(q[2][1] - q[1][1], q[2][0] - q[1][0]));
+    let mode = p.foot || (p.ptB && k === 1 ? "pt" : null) || (p.pt && !gnd[k] ? "pt" : gnd[k] ? "ground" : "pt"), fa;
+    if(mode === "pt"){ arr.push([q[2], go(q[2], sa, 6.5), 6]); return; }
+    if(mode === "up") fa = Math.sin(rad(sa - 90)) < Math.sin(rad(sa + 90)) ? sa - 90 : sa + 90;
+    else if(Math.abs(Math.cos(rad(sa))) < .45) fa = Math.cos(rad(sa - 90 * (p.fd ?? 1))) >= 0 ? 0 : 180;   // Unterschenkel senkrecht: Fuß flach
+    else fa = Math.sin(rad(sa - 90)) > Math.sin(rad(sa + 90)) ? sa - 90 : sa + 90;                          // sonst Zehen Richtung Boden
+    arr.push([go(q[2], fa + 180, 1.5), go(q[2], fa, 9.5), 6.6]); };
+  limb(sideB, j.B, [9.6, 7.8, 7.6, 6]); hand(sideB, j.B); limb(sideB, j.Lb, [13.4, 10.4, 10, 7.4]); foot(sideB, j.Lb, 1);
+  const legsF = []; limb(legsF, j.Lf, [14, 10.6, 10.4, 7.6]); foot(legsF, j.Lf, 0);
   const neck = []; neck.push([j.sh, go(j.sh, (p.h ?? p.t) + j.r, L.neck + 3), 7.6]);
   limb(sideF, j.A, [10, 8.2, 7.8, 6.2]); hand(sideF, j.A);
   const cls = tone ? ["fgGo", "fgG"] : null;
@@ -795,13 +817,20 @@ function equipment(eq, j, box, over){
 }
 
 function shift(j, dx, dy){ const m = q => [q[0] + dx, q[1] + dy]; return {...j, hip:m(j.hip), sh:m(j.sh), head:m(j.head), A:j.A.map(m), B:j.B.map(m), Lf:j.Lf.map(m), Lb:j.Lb.map(m)}; }
+function rotAbout(j, c, d){ const r = rad(d), co = Math.cos(r), si = Math.sin(r), m = q => [c[0] + (q[0]-c[0])*co - (q[1]-c[1])*si, c[1] + (q[0]-c[0])*si + (q[1]-c[1])*co];
+  return {...j, hip:m(j.hip), sh:m(j.sh), head:m(j.head), A:j.A.map(m), B:j.B.map(m), Lf:j.Lf.map(m), Lb:j.Lb.map(m)}; }
+/* Zwei Fixpunkte (z. B. Hände an den Ringen + Füße auf der Box): an anchor festhalten und um ihn drehen, bis anchor2 Richtung ref zeigt */
+function pin2(j, ref, an, an2){ const c = anchorPt(j, an), want = anchorPt(ref, an2), have = anchorPt(j, an2);
+  return rotAbout(j, c, deg(Math.atan2(want[1]-c[1], want[0]-c[0]) - Math.atan2(have[1]-c[1], have[0]-c[0]))); }
 function anchorPt(j, a){ return a === "feet" ? j.Lf[2] : a === "hip" ? j.hip : a === "knee" ? j.Lf[1] : j.A[2]; }
 let uidN = 0;
 function render(p, opt = {}){
   const j = solve(p), box = pts(j).map(x => [...x]), H = L.head + 1;
   let ghost = null;
-  if(p.from){ const gp = typeof p.from === "string" ? P[p.from] : p.from; let g = solve(gp); const a = anchorPt(j, p.anchor), b = anchorPt(g, p.anchor); g = shift(g, a[0] - b[0], a[1] - b[1]); ghost = {g, gp}; box.push(...pts(g), [g.head[0] - H, g.head[1] - H], [g.head[0] + H, g.head[1] + H]); }
+  if(p.from){ const gp = typeof p.from === "string" ? P[p.from] : p.from; let g = solve(gp); const a = anchorPt(j, p.anchor), b = anchorPt(g, p.anchor); g = shift(g, a[0] - b[0], a[1] - b[1]); if(p.anchor2) g = pin2(g, j, p.anchor, p.anchor2); ghost = {g, gp}; box.push(...pts(g), [g.head[0] - H, g.head[1] - H], [g.head[0] + H, g.head[1] + H]); }
   box.push([j.head[0] - H, j.head[1] - H], [j.head[0] + H, j.head[1] + H]);
+  if(ghost && (p.eq || []).some(e => e.at === "ghostfeet")){ const gy = Math.max(ghost.g.Lf[2][1], ghost.g.Lb[2][1]), jy = Math.max(j.Lf[2][1], j.Lb[2][1]);
+    p = {...p, eq:p.eq.map(e => e.at === "ghostfeet" ? {...e, at:"feet", dy:(e.dy || 0) + gy - jy} : e)}; }
   const over = [], eqs = equipment(p.eq, j, box, over), mid = "fa" + (++uidN);
   const arrow = p.arrow ? (() => { const [x1, y1, x2, y2] = p.arrow; box.push([x1, y1], [x2, y2]);
       return `<path d="M${x1} ${y1} L${x2} ${y2}" class="fg-acc" stroke-width="2.6" stroke-dasharray="4 4" fill="none" marker-end="url(#${mid})"/>`; })() : "";
@@ -810,7 +839,8 @@ function render(p, opt = {}){
     const id = "an" + (++uidN), dyn = (p.eq || []).filter(e => e.k === "wheel" || e.k === "rings");
     const ov2 = [], eqs2 = equipment((p.eq || []).filter(e => !dyn.includes(e)), j, box, ov2);
     const rg = dyn.find(e => e.k === "rings");
-    ANIM[id] = {p, a:ghost.g, b:j, wheel:dyn.some(e => e.k === "wheel"), rings:rg ? {one:rg.one, top:Math.min(j.A[2][1], j.B[2][1]) - (rg.len || 46)} : null};
+    const keys = p.keys ? [...p.keys.map(k => { let g = solve(P[k]); const a = anchorPt(j, p.anchor), b = anchorPt(g, p.anchor); g = shift(g, a[0]-b[0], a[1]-b[1]); box.push(...pts(g), [g.head[0]-H, g.head[1]-H], [g.head[0]+H, g.head[1]+H]); return g; }), j] : null;
+    ANIM[id] = {p, keys, a:ghost.g, b:j, wheel:dyn.some(e => e.k === "wheel"), rings:rg ? {one:rg.one, top:Math.min(j.A[2][1], j.B[2][1]) - (rg.len || 46)} : null};
     if(rg) box.push([j.A[2][0], ANIM[id].rings.top]);
     return svgWrap(box, opt, mid, eqs2, `<g data-fig="${id}">${frame(id, 1)}</g>`, ov2, id);
   }
@@ -822,7 +852,7 @@ function render(p, opt = {}){
   return svgWrap(box, opt, mid, eqs, gh + arrow + figure(j, p, ""), over);
 }
 function svgWrap(box, opt, mid, eqs, inner, over, animId){
-  const xs = box.map(b => b[0]), ys = box.map(b => b[1]), pad = 7;
+  const xs = box.map(b => b[0]), ys = box.map(b => b[1]), pad = 13;
   let x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - x0 + pad, h = Math.max(...ys) - y0 + pad;
   const ar = opt.ratio || 1.25;
   if(w / h < ar){ const nw = h * ar; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / ar; y0 -= (nh - h) / 2; h = nh; }
@@ -834,19 +864,25 @@ const ANIM = {};
 const ang = (a, b) => deg(Math.atan2(b[1] - a[1], b[0] - a[0]));
 function angles(j){ return {t:ang(j.hip, j.sh), h:ang(j.sh, j.head), A:[ang(j.A[0], j.A[1]), ang(j.A[1], j.A[2])], B:[ang(j.B[0], j.B[1]), ang(j.B[1], j.B[2])],
   Lf:[ang(j.Lf[0], j.Lf[1]), ang(j.Lf[1], j.Lf[2])], Lb:[ang(j.Lb[0], j.Lb[1]), ang(j.Lb[1], j.Lb[2])],
-  dA:Math.hypot(j.A[2][0]-j.A[0][0], j.A[2][1]-j.A[0][1]), dB:Math.hypot(j.B[2][0]-j.B[0][0], j.B[2][1]-j.B[0][1])}; }
+  dA:Math.hypot(j.A[2][0]-j.A[0][0], j.A[2][1]-j.A[0][1]), dB:Math.hypot(j.B[2][0]-j.B[0][0], j.B[2][1]-j.B[0][1]),
+  n:Object.fromEntries(["A", "B", "Lf", "Lb"].map(k => [k, [Math.hypot(j[k][1][0]-j[k][0][0], j[k][1][1]-j[k][0][1]), Math.hypot(j[k][2][0]-j[k][1][0], j[k][2][1]-j[k][1][1])]]))}; }
 const lerpA = (a, b, u) => a + ((((b - a) % 360) + 540) % 360 - 180) * u;
-function fk(an, r){ const hip = [0, 0], sh = go(hip, an.t, L.torso), head = go(sh, an.h, L.neck + L.head);
-  const limb = (root, a, l1, l2) => { const m = go(root, a[0], l1); return [root, m, go(m, a[1], l2)]; };
-  return {hip, sh, head, r, A:limb(sh, an.A, L.upper, L.fore), B:limb(sh, an.B, L.upper, L.fore), Lf:limb(hip, an.Lf, L.thigh, L.shin), Lb:limb(hip, an.Lb, L.thigh, L.shin)}; }
+function fk(an, r){ const hip = [0, 0], sh = go(hip, an.t, L.torso), head = go(sh, an.h, L.neck + L.head), n = an.n || {};
+  const limb = (root, a, l1, l2, k) => { const m = go(root, a[0], n[k] ? n[k][0] : l1); return [root, m, go(m, a[1], n[k] ? n[k][1] : l2)]; };
+  return {hip, sh, head, r, A:limb(sh, an.A, L.upper, L.fore, "A"), B:limb(sh, an.B, L.upper, L.fore, "B"), Lf:limb(hip, an.Lf, L.thigh, L.shin, "Lf"), Lb:limb(hip, an.Lb, L.thigh, L.shin, "Lb")}; }
 function frame(id, u){
-  const R = ANIM[id]; if(!R) return "";
+  let R = ANIM[id]; if(!R) return "";
+  if(R.keys){ const n = R.keys.length - 1, x = Math.min(n - 1e-9, Math.max(0, u * n)), i = Math.floor(x);
+    if(!R.seg) R.seg = []; if(!R.seg[i]) R.seg[i] = {...R, keys:null, a:R.keys[i], b:R.keys[i + 1], an:null, p:{...R.p, anchor2:null}};
+    const sub = R.seg[i]; ANIM["_k"] = sub; const out = frame("_k", x - i); return out; }
   if(!R.an){ R.an = [angles(R.a), angles(R.b)]; }
   const [A, B] = R.an, I = {t:lerpA(A.t, B.t, u), h:lerpA(A.h, B.h, u)};
-  for(const k of ["A", "B", "Lf", "Lb"]) I[k] = [lerpA(A[k][0], B[k][0], u), lerpA(A[k][1], B[k][1], u)];
+  I.n = {};
+  for(const k of ["A", "B", "Lf", "Lb"]){ I[k] = [lerpA(A[k][0], B[k][0], u), lerpA(A[k][1], B[k][1], u)]; I.n[k] = [A.n[k][0] + (B.n[k][0] - A.n[k][0]) * u, A.n[k][1] + (B.n[k][1] - A.n[k][1]) * u]; }
   let j = fk(I, R.b.r);
   const an = R.p.anchor, pa = anchorPt(R.a, an), pb = anchorPt(R.b, an), want = [pa[0] + (pb[0]-pa[0])*u, pa[1] + (pb[1]-pa[1])*u], have = anchorPt(j, an);
   j = shift(j, want[0] - have[0], want[1] - have[1]);
+  if(R.p.anchor2) j = pin2(j, R.b, an, R.p.anchor2);
   let pre = "", post = "";
   if(R.rings){ for(const h of (R.rings.one ? [j.A[2]] : [j.A[2], j.B[2]])){ pre += `<path d="M${f(h[0])} ${f(R.rings.top)} V${f(h[1] - 7)}" class="fg-strap" stroke-width="2.6"/>`; post += `<circle cx="${f(h[0])}" cy="${f(h[1])}" r="6.4" class="fg-ring" stroke-width="2.8" fill="none"/>`; } }
   if(R.wheel){ const h = j.A[2]; post += `<circle cx="${f(h[0])}" cy="${f(h[1] + 5)}" r="9.5" class="fg-wheel"/><circle cx="${f(h[0])}" cy="${f(h[1] + 5)}" r="3" class="fg-eqf"/>`; }
@@ -869,6 +905,8 @@ function startAnim(){ if(!animRaf && typeof requestAnimationFrame !== "undefined
 /* ---------- Posen ---------- */
 const P = {};
 const def = (k, v) => P[k] = v;
+const E = (ex, ey, wx, wy) => ({e:[ex, ey], w:[wx, wy]});
+const V = (x, y, bend) => ({v:[x, y], ...(bend != null ? {bend} : {})});
 const T = (x, y, bend) => ({to:[x, y], ...(bend != null ? {bend} : {})});
 // Aufwärmen
 def("stand",      {t:-90, a:T(4,0), b:T(-3,0), l:T(3,58), m:T(-3,58), eq:[{k:"floor"}]});
@@ -882,9 +920,9 @@ def("hs-wall",    {t:90, h:92, a:T(-2,90), b:T(2,90), l:T(1,-59), m:T(-1,-59), p
 def("hs-free",    {t:90, h:92, a:T(-2,90), b:T(2,90), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"}]});
 def("hs-oa",      {t:90, h:92, a:T(0,90), b:T(42,40), l:T(30,-51), m:T(-30,-51), pt:1, eq:[{k:"floor", at:"hands"}]});
 // Elbow Lever
-def("el",         {t:180, h:182, a:T(-25,33,-1), b:T(-21,33,-1), l:T(59,-3), m:T(59,1), pt:1, eq:[{k:"floor", at:"hands"}]});
-def("el-rings",   {t:180, h:182, a:T(-25,33,-1), b:T(-21,33,-1), l:T(59,-3), m:T(59,1), pt:1, eq:[{k:"rings", len:40}]});
-def("el-oa",      {t:180, h:182, a:T(-25,33,-1), b:T(-92,-4), l:T(58,-10), m:T(58,9), pt:1, eq:[{k:"floor", at:"hands"}]});
+def("el",         {t:180, h:182, a:E(27,6,38.5,25.9), b:E(25,6,36.5,25.9), l:T(59,-3), m:T(59,1), pt:1, eq:[{k:"floor", at:"hands"}]});
+def("el-rings",   {t:180, h:182, a:E(27,6,38.5,25.9), b:E(25,6,36.5,25.9), l:T(59,-3), m:T(59,1), pt:1, eq:[{k:"rings", len:40}]});
+def("el-oa",      {t:180, h:182, a:E(27,6,38.5,25.9), b:T(-92,-4), l:T(58,-10), m:T(58,9), pt:1, eq:[{k:"floor", at:"hands"}]});
 // L-Sit / V-Sit
 def("ls-tuck",    {t:-90, a:T(4,1), b:T(1,1), l:T(26,8,-1), m:T(22,9,-1), eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
 def("ls-one",     {t:-90, a:T(4,1), b:T(1,1), l:T(59,0), m:T(24,9,-1), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
@@ -895,99 +933,107 @@ def("vs45",       {t:-100, a:T(-9,2), b:T(-12,2), l:T(42,-41), m:T(40,-43), pt:1
 def("vs75",       {t:-110, a:T(-15,2), b:T(-18,2), l:T(16,-57), m:T(13,-57), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
 def("vs100",      {t:-118, a:T(-20,3), b:T(-23,3), l:T(-10,-58), m:T(-13,-57), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
 // HSPU-Leiter (untere Position)
-def("pike-hespu", {t:128, h:150, a:T(-24,55,-1), b:T(-20,55,-1), l:T(22,56), m:T(18,57), eq:[{k:"floor"}], from:"pike-top", anchor:"feet", level:["hands","feet"]});
-def("box-hespu",  {t:100, h:115, a:T(-3,72,-1), b:T(1,72,-1), l:T(36,10,-1), m:T(33,12,-1), eq:[{k:"floor", at:"hands"},{k:"box", at:"feet", w:36, h:62, dx:4}], from:"box-top", anchor:"feet"});
-def("wall-hespu", {t:90, h:90, a:T(-24,73,-1), b:T(-20,73,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"},{k:"wall", x:10}], from:"hs-top", anchor:"hands"});
-def("wall-hspu", {t:90, h:90, a:T(-24,62,-1), b:T(-20,62,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:15},{k:"wall", x:10}], from:"hs-top", anchor:"hands"});
-def("free-hespu", {t:90, h:90, a:T(-24,73,-1), b:T(-20,73,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"}], from:"hs-top", anchor:"hands"});
-def("free-hspu", {t:90, h:90, a:T(-24,62,-1), b:T(-20,62,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:15}], from:"hs-top", anchor:"hands"});
+def("pike-hespu", {t:90, h:90, a:E(12,3,12,26), b:E(10,3,10,26), l:[73,73], m:[75,75], eq:[{k:"floor", at:"hands"}], from:"pike-top", anchor:"hands", anchor2:"feet"});
+def("box-hespu",  {t:90, h:90, a:E(12,3,12,26), b:E(10,3,10,26), l:[0,0], m:[2,2], pt:1, eq:[{k:"floor", at:"hands"},{k:"box", at:"feet", w:30, h:71, dy:4, dx:6}], from:"box-top", anchor:"hands", anchor2:"feet"});
+def("wall-hespu", {t:90, h:90, a:E(12,3,12,26), b:E(10,3,10,26), l:[-84,-84], m:[-82,-82], pt:1, eq:[{k:"floor", at:"hands"},{k:"wall", x:14}], from:"hs-top", anchor:"hands"});
+def("wall-hspu",  {t:90, h:90, a:E(12,-7,12,16), b:E(10,-7,10,16), l:[-84,-84], m:[-82,-82], pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:15},{k:"wall", x:14}], from:"hs-top", anchor:"hands"});
+def("free-hespu", {t:90, h:90, a:E(12,3,12,26), b:E(10,3,10,26), l:[-90,-90], m:[-88,-88], pt:1, eq:[{k:"floor", at:"hands"}], from:"hs-top", anchor:"hands"});
+def("free-hspu",  {t:90, h:90, a:E(12,-7,12,16), b:E(10,-7,10,16), l:[-90,-90], m:[-88,-88], pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:15}], from:"hs-top", anchor:"hands"});
 // Dips
-def("dip-jump",   {t:-80, a:T(14,-20,-1), b:T(10,-20,-1), l:T(10,40,1), m:T(4,42,1), eq:[{k:"pbars", h:64},{k:"floor", at:"feet", dy:-2}], from:"dip-top-j", anchor:"hands"});
-def("dip",        {t:-75, a:T(17,-22,-1), b:T(13,-22,-1), l:T(-20,42,1), m:T(-26,38,1), eq:[{k:"pbars", h:84}], from:"dip-top", anchor:"hands"});
-def("dip-ldip",   {t:-80, a:T(14,-20,-1), b:T(10,-20,-1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"pbars", h:84}], from:"dip-top-l", anchor:"hands"});
-def("dip-lean",   {t:-45, h:-40, a:T(38,-12,-1), b:T(34,-12,-1), l:T(-34,44,1), m:T(-40,38,1), eq:[{k:"pbars", h:84}], from:"dip-top", anchor:"hands"});
+def("dip-jump",   {t:-72, h:-70, a:V(-14,8,1), b:V(-16,8,1), l:[62,118], m:[66,122], eq:[{k:"pbars", h:64},{k:"floor", at:"feet", dy:-2}], from:"dip-top-j", anchor:"hands"});
+def("dip",        {t:-72, h:-70, a:V(-14,8,1), b:V(-16,8,1), l:[100,100], m:[103,103], pt:1, eq:[{k:"pbars", h:84}], from:"dip-top", anchor:"hands"});
+def("dip-ldip",   {t:-76, h:-74, a:V(-12,8,1), b:V(-14,8,1), l:[2,2], m:[5,5], pt:1, eq:[{k:"pbars", h:84}], from:"dip-top-l", anchor:"hands"});
+def("dip-lean",   {t:-45, h:-45, a:V(-20,10,1), b:V(-22,10,1), l:[135,135], m:[138,138], pt:1, eq:[{k:"pbars", h:84}], from:"dip-top", anchor:"hands"});
 // Pushups
-def("pushup",     {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"floor"}], level:["hands","feet"]});
-def("pushup-dn",  {t:-8, h:-6, a:T(38,11,-1), b:T(34,11,-1), l:T(-58,10), m:T(-57,12), eq:[{k:"floor"}], from:"pu-top", anchor:"feet", level:["hands","feet"]});
-def("pushup-ring",{t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"rings", len:40},{k:"floor", at:"feet"}]});
-def("pushup-arch",{t:-8, h:-6, a:T(38,11,-1), b:T(88,10), l:T(-58,10), m:T(-57,12), eq:[{k:"floor"}], from:"pu-top", anchor:"feet", level:["hands","feet"]});
-def("pppu",       {t:-10, h:-8, a:T(14,14,-1), b:T(10,14,-1), l:T(-58,10), m:T(-57,12), eq:[{k:"rings", len:40},{k:"floor", at:"feet"}], from:"pppu-top", anchor:"feet"});
+def("pushup",     {t:-25.8, h:-25, a:[90,90], b:[92,92], l:[154.2,154.2], m:[155,155], eq:[{k:"floor"}]});
+def("pushup-dn",  {t:-4.5, h:-4, a:[199.4,51.3], b:[201,53], l:[175.5,175.5], m:[176,176], eq:[{k:"floor"}], from:"pu-top", anchor:"hands", anchor2:"feet"});
+def("pushup-ring", {t:-4.5, h:-4, a:[199.4,51.3], b:[201,53], l:[175.5,175.5], m:[176,176], eq:[{k:"rings", len:46},{k:"floor", at:"hands", dy:7}], from:"pu-top", anchor:"hands", anchor2:"feet"});
+def("pushup-arch", {t:-4.5, h:-4, a:[199.4,51.3], b:[10,10], l:[175.5,175.5], m:[176,176], eq:[{k:"rings", len:46},{k:"floor", at:"hands", dy:7}], from:"pu-top", anchor:"hands", anchor2:"feet"});
+def("pppu",       {t:12.6, h:12, a:[201,100], b:[203,102], l:[192.6,192.6], m:[193,193], eq:[{k:"rings", len:40},{k:"box", at:"feet", w:24, h:44, dy:8},{k:"floor", at:"hands", dy:7}], from:"pppu-top", anchor:"hands", anchor2:"feet"});
 // Planche
-def("frog",       {t:-30, h:-20, a:T(36,30,-1), b:T(32,30,-1), l:T(8,10,1), m:T(4,12,1), eq:[{k:"floor", at:"hands"}]});
-def("frog-sa",    {t:-20, h:-15, a:T(36,30), b:T(32,30), l:T(4,4,1), m:T(0,6,1), eq:[{k:"floor", at:"hands"}]});
+def("frog",       {t:0, h:4, a:E(-18,20,-8,40.7), b:E(-16,20,-6,40.7), l:E(31.7,15,8,21), m:E(30,16,6,22), eq:[{k:"floor", at:"hands"}]});
+def("frog-sa",    {t:15, h:15, a:[107,107], b:[105,105], l:E(34,24,8,22), m:E(32,25,6,23), eq:[{k:"floor", at:"hands"}]});
 def("pl-tuck",    {t:-5, h:-5, a:T(32,40), b:T(30,40), l:[40,178], m:[44,182], eq:[{k:"floor", at:"hands"}]});
 def("pl-adv",     {t:-2, h:-2, a:T(30,42), b:T(28,42), l:T(-26,26,1), m:T(-30,24,1), eq:[{k:"floor", at:"hands"}]});
 def("pl-str",     {t:0, h:0, a:T(28,44), b:T(26,44), l:T(-59,-2), m:T(-58,4), pt:1, eq:[{k:"floor", at:"hands"}]});
 // Pullups / Muscle-up
-def("pull-jump",  {t:-90, a:T(5,-92), b:T(1,-92), l:T(10,50,1), m:T(5,52,1), eq:[{k:"bar"},{k:"floor", at:"feet"}], from:"jump-low", anchor:"hands"});
-def("pull-top",   {t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(4,58), m:T(-2,58), pt:1, eq:[{k:"bar"}], from:"pull-hang", anchor:"hands"});
-def("pull-ecc",   {t:-90, a:T(5,-92), b:T(1,-92), l:T(4,58), m:T(-2,58), pt:1, eq:[{k:"bar"}], from:"pull-top-g", anchor:"hands"});
-def("pull-top-g", {t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(4,58), m:T(-2,58), pt:1});
-def("pull-l",     {t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"bar"}], from:"pull-hang-l", anchor:"hands"});
-def("pullover",   {t:182, h:185, a:T(-4,-8,-1), b:T(-8,-8,-1), l:T(57,-14), m:T(58,-8), pt:1, eq:[{k:"bar"}]});
-def("mu-trans",   {t:-62, h:-50, a:T(24,-12,-1), b:T(20,-12,-1), l:T(-4,56,1), m:T(-10,55,1), eq:[{k:"rings", len:40}], from:"mu-hang", anchor:"hands"});
-def("mu-bar",     {t:-62, h:-50, a:T(24,-12,-1), b:T(20,-12,-1), l:T(-4,56,1), m:T(-10,55,1), eq:[{k:"bar"}], from:"mu-hang", anchor:"hands"});
+def("pull-jump",  {t:-99, h:-95, a:V(10,-5,1), b:V(8,-5,1), l:[72,104], m:[75,107], pt:1, eq:[{k:"bar"},{k:"floor", at:"ghostfeet"}], from:"jump-low", anchor:"hands"});
+def("pull-top",   {t:-99, h:-95, a:V(10,-5,1), b:V(8,-5,1), l:[80,80], m:[83,83], pt:1, eq:[{k:"bar"}], from:"pull-hang", anchor:"hands"});
+def("pull-ecc",   {t:-90, h:-90, a:[-90,-90], b:[-92,-92], l:[89,89], m:[92,92], pt:1, eq:[{k:"bar"}], from:"pull-top-g", anchor:"hands"});
+def("pull-top-g", {t:-99, h:-95, a:V(10,-5,1), b:V(8,-5,1), l:[80,80], m:[83,83], pt:1});
+def("pull-l",     {t:-96, h:-93, a:V(12,-5,1), b:V(10,-5,1), l:[2,2], m:[5,5], pt:1, eq:[{k:"bar"}], from:"pull-hang-l", anchor:"hands"});
+def("pullover",   {t:-80, h:-80, a:V(0,43.3), b:V(-2,43.3), l:[100,100], m:[103,103], pt:1, eq:[{k:"bar"}], from:"pull-hang", keys:["pull-hang","po-1","po-2","po-3"], anchor:"hands"});
+def("mu-trans",   {t:-88, h:-88, a:[92,92], b:[90,90], l:[94,94], m:[97,97], pt:1, eq:[{k:"rings", len:30}], from:"mu-hang", keys:["mu-hang","mu-pull","mu-tr","mu-dip"], anchor:"hands"});
+def("mu-bar",     {t:-88, h:-88, a:[92,92], b:[90,90], l:[94,94], m:[97,97], pt:1, eq:[{k:"bar"}], from:"mu-hang", keys:["mu-hang","mu-pull","mu-tr","mu-dip"], anchor:"hands"});
 // Rows (Füße rechts am Boden, Kopf oben links)
-def("row",        {t:-150, h:-150, a:T(-30,-32,1), b:T(-34,-32,1), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46},{k:"floor", at:"feet"}], from:"row-low", anchor:"feet"});
-def("row-arch",   {t:-150, h:-150, a:T(-30,-32,1), b:T(-62,-60), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46},{k:"floor", at:"feet"}], from:"row-low", anchor:"feet"});
-def("row-oa",     {t:-150, h:-150, a:T(-30,-32,1), b:T(-12,-14), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46, one:true},{k:"floor", at:"feet"}], from:"row-low", anchor:"feet"});
+def("row",        {t:-150, h:-150, a:T(-30,-32,1), b:T(-34,-32,1), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46},{k:"floor", at:"feet"}], from:"row-low", anchor:"hands", anchor2:"feet"});
+def("row-arch",   {t:-150, h:-150, a:T(-30,-32,1), b:T(-62,-60), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46},{k:"floor", at:"feet"}], from:"row-low", anchor:"hands", anchor2:"feet"});
+def("row-oa",     {t:-150, h:-150, a:T(-30,-32,1), b:T(-12,-14), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46, one:true},{k:"floor", at:"feet"}], from:"row-low", anchor:"hands", anchor2:"feet"});
 // Lever (Körper waagrecht, Ringe über den Schultern)
-def("bl-tuck",    {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[150,-20], m:[145,-25], eq:[{k:"rings", len:34}]});
-def("bl-adv",     {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[90,0], m:[85,-3], eq:[{k:"rings", len:34}]});
-def("bl",         {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(59,0), m:T(58,3), pt:1, eq:[{k:"rings", len:34}]});
-def("fl-tuck",    {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[-150,20], m:[-145,25], eq:[{k:"rings", len:34}]});
-def("fl-adv",     {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[-90,0], m:[-85,3], eq:[{k:"rings", len:34}]});
-def("fl",         {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:T(59,0), m:T(58,-3), pt:1, eq:[{k:"rings", len:34}]});
-def("bl-str",     {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[-6,-6], m:[6,6], pt:1, eq:[{k:"rings", len:34}]});
-def("bl-half",    {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[0,90], m:[2,92], eq:[{k:"rings", len:34}]});
-def("fl-str",     {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[-6,-6], m:[6,6], pt:1, eq:[{k:"rings", len:34}]});
-def("fl-half",    {t:180, h:180, a:T(-40,-45), b:T(-37,-45), l:[0,-90], m:[2,-88], eq:[{k:"rings", len:34}]});
+def("bl-tuck",    {t:180, h:180, a:[-38,-38], b:[-40,-40], l:[150,-20], m:[145,-25], eq:[{k:"rings", len:34}]});
+def("bl-adv",     {t:180, h:180, a:[-38,-38], b:[-40,-40], l:[90,0], m:[85,-3], eq:[{k:"rings", len:34}]});
+def("bl",         {t:180, h:180, a:[-38,-38], b:[-40,-40], l:T(59,0), m:T(58,3), pt:1, eq:[{k:"rings", len:34}]});
+def("fl-tuck",    {t:180, h:180, a:[-58,-58], b:[-60,-60], l:[-150,20], m:[-145,25], eq:[{k:"rings", len:34}]});
+def("fl-adv",     {t:180, h:180, a:[-58,-58], b:[-60,-60], l:[-90,0], m:[-85,3], eq:[{k:"rings", len:34}]});
+def("fl",         {t:180, h:180, a:[-58,-58], b:[-60,-60], l:T(59,0), m:T(58,-3), pt:1, eq:[{k:"rings", len:34}]});
+def("bl-str",     {t:180, h:180, a:[-38,-38], b:[-40,-40], l:[-6,-6], m:[6,6], pt:1, eq:[{k:"rings", len:34}]});
+def("bl-half",    {t:180, h:180, a:[-38,-38], b:[-40,-40], l:[0,90], m:[2,92], eq:[{k:"rings", len:34}]});
+def("fl-str",     {t:180, h:180, a:[-58,-58], b:[-60,-60], l:[-6,-6], m:[6,6], pt:1, eq:[{k:"rings", len:34}]});
+def("fl-half",    {t:180, h:180, a:[-58,-58], b:[-60,-60], l:[0,-90], m:[2,-88], eq:[{k:"rings", len:34}]});
 def("hs-str",     {t:90, h:92, a:T(-2,90), b:T(2,90), l:T(26,-53), m:T(-26,-53), pt:1, eq:[{k:"floor", at:"hands"}]});
 // Rows nach Buch: Körper waagerecht, Bauch oben, Füße auf Schulterhöhe erhöht
-def("row-h",      {t:180, h:180, a:T(-40,-24,1), b:T(-36,-24,1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"rings", len:40},{k:"box", at:"feet", w:22, h:22, dy:5},{k:"floor", at:"feet", dy:21}], from:"row-h0", anchor:"feet"});
-def("row-h0",     {t:180, h:180, a:T(-44,-46), b:T(-42,-46), l:T(59,0), m:T(58,2), pt:1});
-def("row-h-arch", {t:180, h:180, a:T(-40,-24,1), b:T(-80,-30), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"rings", len:40},{k:"box", at:"feet", w:22, h:22, dy:5},{k:"floor", at:"feet", dy:21}], from:"row-h0", anchor:"feet"});
-def("row-h-oa",   {t:180, h:180, a:T(-40,-24,1), b:T(-10,6), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"rings", len:40, one:true},{k:"box", at:"feet", w:22, h:22, dy:5},{k:"floor", at:"feet", dy:21}], from:"row-h0", anchor:"feet"});
-def("row-h-oas",  {t:180, h:180, a:T(-40,-24,1), b:T(-10,6), l:T(58,-8), m:T(58,8), pt:1, eq:[{k:"rings", len:40, one:true},{k:"box", at:"feet", w:22, h:28, dy:-2},{k:"floor", at:"feet", dy:21}], from:"row-h0", anchor:"feet"});
-def("mu-neg",     {t:-90, a:T(5,-92), b:T(1,-92), l:T(4,58), m:T(-2,58), pt:1, eq:[{k:"rings", len:30}], from:"mu-sup", anchor:"hands"});
+def("row-h",      {rot:22, t:180, h:180, a:V(12,-6,1), b:V(10,-6,1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"rings", len:40},{k:"box", at:"feet", w:24, h:48, dy:4},{k:"floor", at:"feet", dy:52}], from:"row-h0", anchor:"hands", anchor2:"feet"});
+def("row-h-wide", {rot:22, t:180, h:180, a:E(9,7,12,-15), b:E(7,7,10,-15), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"rings", len:40},{k:"box", at:"feet", w:24, h:48, dy:4},{k:"floor", at:"feet", dy:52}], from:"row-h0", anchor:"hands", anchor2:"feet"});
+def("row-h0",     {t:180, h:180, a:[-88,-88], b:[-91,-91], l:[0,0], m:[2,2], pt:1});
+def("row-h-arch", {rot:22, t:180, h:180, a:V(12,-6,1), b:E(2,-5,3,-9), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"rings", len:40},{k:"box", at:"feet", w:24, h:48, dy:4},{k:"floor", at:"feet", dy:52}], from:"row-h0", anchor:"hands", anchor2:"feet"});
+def("row-h-oa",   {rot:22, t:180, h:180, a:V(12,-6,1), b:T(-10,6), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"rings", len:40, one:true},{k:"box", at:"feet", w:24, h:48, dy:4},{k:"floor", at:"feet", dy:52}], from:"row-h0", anchor:"hands", anchor2:"feet"});
+def("row-h-oas",  {rot:22, t:180, h:180, a:V(12,-6,1), b:T(-10,6), l:T(58,-8), m:T(58,8), pt:1, eq:[{k:"rings", len:40, one:true},{k:"box", at:"feet", w:24, h:48, dy:4},{k:"floor", at:"feet", dy:52}], from:"row-h0", anchor:"hands", anchor2:"feet"});
+def("mu-neg",     {t:-90, h:-90, a:[-90,-90], b:[-92,-92], l:[90,90], m:[92,92], pt:1, eq:[{k:"rings", len:30}], from:"mu-sup", keys:["mu-sup","mu-dip","mu-tr","mu-pull"], anchor:"hands"});
 // Beine
 def("squat",      {t:-62, h:-55, a:T(62,-40), b:T(60,-37), l:T(14,30,-1), m:T(10,31,-1), eq:[{k:"floor"}], from:"stand-arms", anchor:"feet"});
-def("split",      {t:-90, a:T(4,2), b:T(-2,2), l:T(34,46,-1), m:T(-38,30,1), eq:[{k:"floor", at:"feet"}], from:"split-up", anchor:"feet", level:["feet","feetB"]});
-def("bulgar",     {t:-88, a:T(4,2), b:T(-2,2), l:T(32,48,-1), m:T(-44,26,1), eq:[{k:"floor", at:"feet"},{k:"box", at:"backfoot", w:28, h:20, dx:-6}], from:"bulg-up", anchor:"feet"});
+def("split",      {t:-90, a:T(4,2), b:T(-2,2), l:[0,90], m:[100,178], eq:[{k:"floor", at:"feet"}], from:"split-up", anchor:"feet", level:["feet","feetB"]});
+def("bulgar",     {t:-88, a:T(4,2), b:T(-2,2), l:[0,88], m:[105,200], ptB:1, eq:[{k:"floor", at:"feet"},{k:"box", at:"backfoot", w:28, h:20, dx:-6}], from:"bulg-up", anchor:"feet"});
 def("pistol-a",   {t:-60, h:-50, a:T(50,-44), b:T(48,-42), l:T(12,30,-1), m:T(59,-4), pt:1, eq:[{k:"post", y2:40},{k:"floor", at:"feet"}], from:"pistol-up", anchor:"feet"});
 def("pistol",     {t:-60, h:-50, a:T(62,-40), b:T(60,-37), l:T(12,30,-1), m:T(59,-4), eq:[{k:"floor", at:"feet"}], from:"pistol-up", anchor:"feet"});
 // Core / Abschluss
 def("plank",      {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"floor"}], level:["hands","feet"]});
 def("plank-1",    {t:-25, h:-22, a:T(42,25), b:T(86,-30), l:T(-53,25), m:T(-58,-4), eq:[{k:"floor"}], level:["hands","feet"]});
-def("wheel-knee", {t:-18, h:-15, a:T(86,22), b:T(84,22), l:T(-14,29,-1), m:T(-18,29,-1), eq:[{k:"wheel"},{k:"floor", at:"hands", dy:13}], from:"wheel-start", anchor:"knee", level:["knees","hands"], levelOff:-9});
-def("wheel",      {t:-4, h:-2, a:T(90,12), b:T(88,12), l:T(-59,6), m:T(-58,8), eq:[{k:"wheel"},{k:"floor", at:"hands", dy:13}], level:["feet","hands"], levelOff:-9});
+def("wheel-knee", {t:-10, h:-10, a:[10,10], b:[12,12], l:[168,180], m:[170,182], eq:[{k:"wheel"},{k:"floor", at:"hands", dy:13}], from:"wheel-start", anchor:"knee", level:["knees","hands"], levelOff:-9});
+def("wheel",      {t:-4, h:-2, a:[12,12], b:[14,14], l:[176,176], m:[178,178], eq:[{k:"wheel"},{k:"floor", at:"hands", dy:13}], from:"wheel-pike", anchor:"feet", level:["feet","hands"], levelOff:-9});
 def("comp",       {t:-80, h:-55, a:T(30,-2), b:T(28,-2), l:T(58,-10), m:T(57,-7), pt:1, eq:[{k:"floor", at:"hip", dy:4}]});
 def("rhyper",     {t:180, h:185, a:T(-40,30), b:T(-36,30), l:T(55,-22), m:T(56,-16), pt:1, eq:[{k:"box", at:"hip", w:64, h:34, dx:-26, dy:7}], from:"rh-down", anchor:"hands"});
 def("stretch",    {t:-38, h:-28, a:T(57,-6), b:T(55,-4), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"floor", at:"hip", dy:4}], level:["hip","feet"]});
 
 
 // ---- Startpositionen (blass dargestellt) für Bewegungsübungen ----
-def("pike-top",   {t:118, h:135, a:[112,112], b:[110,110], l:T(22,56), m:T(18,57), level:["hands","feet"]});
-def("box-top",    {t:96, h:105, a:[100,100], b:[98,98], l:T(36,10,-1), m:T(33,12,-1)});
-def("hs-top",     {t:90, h:92, a:[100,100], b:[98,98], l:T(1,-59), m:T(-1,-59), pt:1});
-def("dip-top",    {t:-82, a:T(6,0), b:T(3,0), l:T(-20,42,1), m:T(-26,38,1)});
-def("dip-top-l",  {t:-88, a:T(4,0), b:T(1,0), l:T(59,0), m:T(58,2), pt:1});
-def("dip-top-j",  {t:-82, a:T(6,0), b:T(3,0), l:T(10,52,1), m:T(4,54,1)});
-def("pull-hang",  {t:-90, a:T(5,-92), b:T(1,-92), l:T(4,58), m:T(-2,58), pt:1});
-def("pull-hang-l",{t:-90, a:T(5,-92), b:T(1,-92), l:T(59,0), m:T(58,2), pt:1});
-def("jump-low",   {t:-75, h:-70, a:T(8,-92), b:T(4,-92), l:T(26,40,-1), m:T(22,42,-1)});
+def("pike-top",   {t:128.6, h:95, a:[49.5,49.5], b:[51,51], l:[80,80], m:[82,82]});
+def("box-top",    {t:85.4, h:85.4, a:[85.4,85.4], b:[87,87], l:[20,20], m:[22,22], pt:1});
+def("hs-top",     {t:90, h:90, a:[90,90], b:[92,92], l:[-90,-90], m:[-88,-88], pt:1});
+def("dip-top-45", {t:-45, h:-40, a:[92,92], b:[90,90], l:[135,135], m:[138,138], pt:1});
+def("dip-top",    {t:-86, a:[93,93], b:[91,91], l:[96,96], m:[99,99], pt:1});
+def("dip-top-l",  {t:-88, a:[93,93], b:[91,91], l:[0,0], m:[3,3], pt:1});
+def("dip-top-j",  {t:-86, a:[93,93], b:[91,91], l:[92,100], m:[95,103]});
+def("pull-hang",  {t:-90, h:-90, a:[-90,-90], b:[-92,-92], l:[89,89], m:[92,92], pt:1});
+def("pull-hang-l", {t:-86, h:-86, a:[-80,-80], b:[-82,-82], l:[0,0], m:[3,3], pt:1});
+def("jump-low",   {t:-88, h:-88, a:[-88,-88], b:[-90,-90], l:[58,122], m:[61,125]});
 def("row-low",    {t:-160, h:-160, a:T(-62,-28), b:T(-64,-26), l:T(53,26), m:T(52,28)});
-def("mu-hang",    {t:-90, a:T(5,-92), b:T(1,-92), l:T(4,58), m:T(-2,58), pt:1});
-def("mu-sup",     {t:-90, a:T(4,0), b:T(1,0), l:T(4,58), m:T(-2,58), pt:1});
+def("mu-hang",    {t:-90, h:-90, a:[-90,-90], b:[-92,-92], l:[90,90], m:[92,92], pt:1});
+def("mu-sup",     {t:-88, h:-88, a:[92,92], b:[90,90], l:[94,94], m:[97,97], pt:1});
 def("stand-arms", {t:-90, a:T(46,-30), b:T(44,-26), l:T(3,58), m:T(-3,58)});
-def("split-up",   {t:-90, a:T(4,2), b:T(-2,2), l:T(30,56,-1), m:T(-30,52,1), level:["feet","feetB"]});
-def("bulg-up",    {t:-88, a:T(4,2), b:T(-2,2), l:T(26,57,-1), m:T(-38,38,1)});
+def("split-up",   {t:-90, a:T(4,2), b:T(-2,2), l:[60,60], m:[127,127], level:["feet","feetB"]});
+def("bulg-up",    {t:-88, a:T(4,2), b:T(-2,2), l:[62,62], m:[117,148], ptB:1});
 def("pistol-up",  {t:-88, a:T(46,-30), b:T(44,-26), l:T(3,58), m:T(40,30)});
 def("wheel-start",{t:-60, h:-50, a:T(34,32), b:T(32,32), l:T(-14,29,-1), m:T(-18,29,-1), level:["knees","hands"], levelOff:-9});
-def("wheel-pike", {t:142, h:150, a:T(-70,55), b:T(-68,55), l:T(30,52), m:T(27,53), level:["feet","hands"], levelOff:-9});
+def("wheel-pike", {t:40, h:45, a:[108,108], b:[110,110], l:[130,130], m:[132,132], level:["feet","hands"], levelOff:-9});
 def("rh-down",    {t:180, h:185, a:T(-40,30), b:T(-36,30), l:T(30,48), m:T(32,46), pt:1});
-def("pu-top",     {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), level:["hands","feet"]});
-def("pppu-top",   {t:-24, h:-20, a:T(20,26), b:T(18,26), l:T(-53,25), m:T(-52,27)});
+def("po-1",       {t:-100, h:-96, a:V(10,-5,1), b:V(8,-5,1), l:[55,55], m:[58,58], pt:1});
+def("po-2",       {t:115, h:115, a:V(21.4,-44.7), b:V(19.4,-44.7), l:[-100,-100], m:[-97,-97], pt:1});
+def("po-3",       {t:20, h:20, a:V(-41,-10,-1), b:V(-41,-10,-1), l:[-150,-150], m:[-147,-147], pt:1});
+def("mu-pull",    {t:-100, h:-96, a:V(8,10,1), b:V(6,10,1), l:[80,80], m:[83,83], pt:1});
+def("mu-tr",      {t:-58, h:-58, a:V(-4,7,1), b:V(-6,7,1), l:[112,112], m:[115,115], pt:1});
+def("mu-dip",     {t:-74, h:-72, a:V(-12,8,1), b:V(-14,8,1), l:[100,100], m:[103,103], pt:1});
+def("pu-top",     {t:-25.8, h:-25, a:[90,90], b:[92,92], l:[154.2,154.2], m:[155,155]});
+def("pppu-top",   {t:0, h:0, a:[130,130], b:[132,132], l:[180,180], m:[181,181]});
 def("pullover-st",{t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(30,48), m:T(26,50)});
 
 /* Stufe → Pose */
@@ -1002,7 +1048,7 @@ const MAP = {
   pl:["frog","frog-sa","pl-tuck","pl-adv","pl-str"],
   mu:["mu-neg","mu-trans","mu-trans","mu-trans","mu-bar"],
   pull:["pull-jump","pull-ecc","pull-top","pull-l","pullover"],
-  row:["row-h","row-h","row-h-arch","row-h-oas","row-h-oa"],
+  row:["row-h","row-h-wide","row-h-arch","row-h-oas","row-h-oa"],
   bl:["bl-tuck","bl-adv","bl-str","bl-half","bl"], fl:["fl-tuck","fl-adv","fl-str","fl-half","fl"],
   legs:["squat","split","bulgar","pistol-a","pistol"],
   comp:["comp"], core:["plank","plank","plank-1","wheel-knee","wheel","wheel","wheel"], rh:["rhyper"], str:["stretch"],
