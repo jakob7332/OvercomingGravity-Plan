@@ -99,13 +99,21 @@ Unten gibt es fünf Reiter:
   - Sync verbinden.
   - **Für Claude exportieren**: Markdown zum Kopieren oder Herunterladen.
   - JSON-Backup speichern und laden. Laden führt die Daten zusammen.
-  - Einstellungen, z. B. die Pausenzeiten.
+  - **Timer, Pausen & Töne** (auch über „⚙ Timer, Pausen & Töne“ unter „Heute“):
+    - Pausen für Paar, einzelne Kraftübung, Skill und Abschluss in 15-s-Schritten.
+    - Automatisch weiter nach der Pause: an oder aus.
+    - Vorlauf vor der Stoppuhr: aus, 3, 5 oder 10 s.
+    - Automatisch stoppen an der Obergrenze.
+    - Töne an oder aus, Lautstärke, Klang (Glocke, Piep oder Holz), Countdown 3-2-1 und Vibration. Mit den Testknöpfen hörst du Start-, End- und Ziel-Ton.
+    - Start-Ton (steigend) = es geht los. End-Ton (fallend) = Zeit vorbei. Ziel-Ton = Unter- bzw. Obergrenze erreicht.
+    - Am iPhone: Stummschalter aus, sonst bleibt es still. Vibration unterstützt Safari am iPhone nicht.
 
 **Trainingsmodus**
 - Jeder Satz zeigt das Übungsbild, „Satz x von y“ und das Ziel groß in der Mitte. Darunter siehst du, was als Nächstes kommt.
-- **Wiederholungen** stellst du mit − und + ein.
-- **Halteübungen:** Start, dann Stopp. Bei Unter- und Obergrenze piept es. Den Wert kannst du danach korrigieren.
-- **Pausenring** mit „+15 s“ und „Überspringen“. Bei 3-2-1 piept es, danach geht es automatisch weiter.
+- **Wiederholungen** stellst du mit − und + ein oder tippst die Zahl direkt ins Feld.
+- **Halteübungen:** Start drücken, dann bleiben 5 s Zeit, um in Position zu gehen. Die letzten 3 s piepen, danach läuft die Zeit. Bei Unter- und Obergrenze piept es noch einmal. Mit „Sofort starten“ überspringst du den Vorlauf. Den Wert kannst du danach mit − und + ändern oder direkt eintippen.
+- **Pausenring** mit „−15 s“, „+15 s“ und „Überspringen“. Bei 3-2-1 piept es, danach kommt der Start-Ton und es geht automatisch weiter. Ohne „Automatisch weiter“ zählt die Pause als Überzeit weiter, bis du „Weiter“ drückst.
+- **⚙ im Training** öffnet Timer, Pausen und Töne, ohne das Training zu verlassen.
 - Der Bildschirm bleibt an.
 - **‹ Pause** unterbricht das Training. Unter „Heute“ setzt du es fort.
 - **Auswertung** am Ende:
@@ -114,64 +122,3 @@ Unten gibt es fünf Reiter:
   - Hinweise auf Stagnation.
 
 Die Übungsbilder sind eigene Zeichnungen, die direkt in der App erzeugt werden; es gibt keine zusätzlichen Bilddateien. Bei Bewegungsübungen zeigt eine blasse Figur die Startposition und ein grüner Pfeil die Bewegung. Die Ausführungstexte fassen Anhang B des Buchs in eigenen Worten zusammen. Abbildungen und längere Textpassagen aus dem Buch sind nicht enthalten, weil die App öffentlich auf GitHub Pages liegt.
-
----
-
-## Welche Werte aus dem Buch stammen und welche Annahmen sind
-
-Seitenzahlen sind gedruckte Seiten der 1. Auflage.
-
-### Aus dem Buch
-
-| Bereich | Wert | Seite |
-|---|---|---|
-| Stufenleitern | Handstand, L-Sit/V-Sit, Elbow Lever, HSPU, Dips, Pushups, Planche, Pullups, Rows, Muscle-up, Back Lever, Front Lever, Plank/Ab Wheel inkl. Level | S. 41–44; Anhang B (z. B. S. 278–287, 334–339, 487–490, 493–494) |
-| Handstand | Wall HS L1–4, Free HS L5 (das Chart auf S. 41 nennt Free HS schon bei L4; die App folgt Anhang B) | S. 278, 282 |
-| Ablauf einer Einheit | Aufwärmen → Skill → Kraft → Abschluss (Beweglichkeit, Prehab) | S. 45–46, 60–62 |
-| Aufwärmen | Handgelenke 30–45 s (15× je Richtung), Dislocates 30–45 s, Stütz 60–90 s gesamt, German Hang 3–4× höchstens ~15 s, 15–20 Burpees; insgesamt 5–15 min | S. 244–246 |
-| Skillarbeit | nach Gefühl, aufhören wenn die Qualität sinkt; Konstanz statt Ausreißer | S. 247, 276 |
-| Handstand Wand → frei | ab 15–20 s Balance zusätzlich freie Kick-ups, ab konstant >30 s nur noch frei | S. 279 |
-| Übungsauswahl | 2 Drück- + 2 Zugübungen + Beine, 1–2 Ziele je Bereich | S. 49, 57, 73 |
-| Frequenz | 3× pro Woche Ganzkörper (Mo/Mi/Fr); Anhang A: 2–4× | S. 55, 89, 248 |
-| Wiederholungen | Bereich 3–8, 1–2 vor dem technischen Versagen; Beispiel Max 6 → 3×5; 3×5–10 mit 3–5 Sätzen | S. 70, 72–73, 248 |
-| Isometrie-Tabelle | 8–12 s → 5–6 × 6–8 s · 13–18 s → 4–5 × 9–12 s · 19–25 s → 4–5 × 12–16 s · 26–33 s → 3–4 × 16–20 s | S. 74 |
-| Exzentrik-Tabelle | 5–6 s → 4–5 × 3–4 s · 7–10 s → 4–5 × 5–6 s · 11–14 s → 3–4 × 7–9 s · 15–20 s → 3–4 × 9–12 s; für Anfänger nur bei Pullups und Dips | S. 75, 90 |
-| Umrechnung | 1 Wdh. ≈ 2 s Halten ≈ 1 s exzentrisch | S. 76 |
-| Pausen | 3–5 min, nie unter 3 min; als Paar aus Drück- und Zugübung halbiert (Standard in der App 2:30 statt 5:00, einzeln 4:00) | S. 78–79 |
-| Supersätze | Paare Drücken ⇄ Ziehen abwechselnd, höchstens 2 Übungen pro Paar | S. 78–79 |
-| Progression | +1 Wdh. pro Einheit; ab 3×8–10 nächste Stufe, wenn dort 3–4 saubere Wdh. gehen | S. 89 |
-| Kompetenz | 3 Wdh. · 6 s statisch · 5–6 s Balance · 3×3 s exzentrisch | S. 35, 40 |
-| Isometrie aufsteigen | ab etwa 25–30 s Haltezeit | S. 90 |
-| Ab Wheel von den Knien | 3×10, dann nächste Stufe | S. 494 |
-| Plank-Stufen | 25 s (L2), 60 s (L3), 1-Arm-1-Bein (L4) | S. 493 |
-| Muscle-up-Voraussetzung | je 4–5 Pullups bis Brust zu den Ringen und tiefe Ring Dips | S. 475 |
-| Kompression | 30 s Oberschenkelrückseite dehnen, dann 10 s halten, 5 Runden; am Ende der Einheit | S. 83–84 |
-| Reverse Hyperextension | als Rückenübung ohne Gewichte | S. 84 |
-| Max-Test | am freien Tag oder zu Beginn der Woche; Ablauf: aufwärmen → 5–8 Wdh. leichtere Stufe → kurz die Teststufe → 3–4 min Pause → Test | S. 89, 104 |
-| Plateau | eine Woche ohne Fortschritt → Zyklus beenden | S. 90 |
-| Zykluslänge | 4–8 Wochen, danach Deload | S. 68, 90 |
-| Hierarchie der Progression | nächste Stufe → +1 Wdh. pro Einheit → alle 2 Einheiten → Leicht/Schwer → alle 3 Einheiten → DUP | S. 273 |
-| Deload | 1–2 Einheiten, je eine Drück-, Zug- und Beinübung mit 1–2 Sätzen; Skill und Prehab bleiben; Max-Test am Ende der Woche | S. 103–104 |
-| Dehn-Ziele | Brust zu den Knien im Pike, Brust zum Boden im Straddle | S. 58, 90 |
-
-### Eigene Annahmen (in der App mit „Annahme“ markiert)
-
-| Bereich | Annahme | Grund |
-|---|---|---|
-| Arbeitswiederholungen | Max − 1, begrenzt auf 3–10, 3 Sätze | abgeleitet aus dem Beispiel S. 73; das Buch gibt einen Bereich, keine Formel |
-| Sätze bei Tabellen-Bereichen | jeweils die untere Satzzahl des Buch-Bereichs | das Buch nennt Bereiche wie „4–5“ |
-| Max unter Tabelle | Isometrie < 8 s: 6 × 60–70 % des Max · Exzentrik < 5 s: 4 × knapp unter dem Max (+ Hinweis „vorige Stufe“) | die Tabellen beginnen erst bei 8 s bzw. 5 s |
-| Balance-Skills (Handstand, Elbow Lever) | 5 Versuche, Untergrenze 60 % des Max (mind. 5 s), Obergrenze 30 s, Pause 60 s; bester Versuch wird neuer Max | das Buch sagt nur „nach Gefühl“ |
-| Aufstieg bei Balance-Skills über Wall HS hinaus | alle Versuche ≥ 30 s | im Buch nur für Wand → frei (S. 279) |
-| Aufstieg aus der Exzentrik | Max-Exzentrik ≥ 15 s → nächste Stufe testen | Kompetenz S. 35 ist angegeben, eine Schwelle für den Wechsel nicht |
-| Isometrie/Exzentrik: Max erneut testen | wenn alle Sätze die Obergrenze erreichen, startet das nächste Training mit einem Testsatz | das Buch sagt „wöchentlich testen“ (S. 89) ohne Auslöser |
-| Plank | 3 Sätze à 60–70 % des Max | das Buch nennt nur die Stufenzeiten |
-| Beine | gesamte Leiter: Kniebeuge → Split Squat → Bulgarian Split Squat → Pistol assistiert → Pistol, mit denselben Regeln wie Drücken/Ziehen | das Buch behandelt Beine nicht (S. 50) |
-| Reverse Hyperextension | 2 × 15 | nur die Übung ist im Buch genannt; hohe Wdh. für die Gelenke (S. 70) |
-| Dehnen am Ende | 2 min Pike + Straddle | Ziel aus dem Buch, Dauer nicht |
-| Pausen Skill/Abschluss | 60 s | im Buch nicht angegeben |
-| Wiedereinstieg Woche 1 | halbe Sätze, 2 Wdh. weniger, Haltezeiten 70 % | das Buch hat kein Wiedereinstieg-Protokoll; Anlehnung an „halbes Volumen“ beim Deload (S. 103) |
-| Wiedereinstieg Woche 2 | volle Sätze, 1 Wdh. weniger, Haltezeiten 85 % | wie oben |
-| Hinweis „Wiedereinstieg“ | ab 7 Tagen Pause | eigene Schwelle |
-| Stagnation pro Übung | 3 Einheiten in Folge ohne neuen Bestwert | Buch: „eine Woche“ (S. 90) = 3 Einheiten bei 3× pro Woche |
-| Steigern nur im Modus Normal | im Wiedereinstieg und Deload wird das Ziel nicht erhöht | eigene Festlegung |

@@ -130,9 +130,15 @@ label.f{display:grid;gap:6px;font-size:14px;color:var(--muted)}
 .sum-ex{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;text-align:left;width:100%}
 
 /* ===== v2 Layout ===== */
-:root{--fig:#d9692b; --fig2:#9c4516; --fig3:#d9692b; --eq:#8d9196; --box:#ddd8ce}
-@media (prefers-color-scheme:dark){:root{--fig:#f08a4b; --fig2:#a85a2c; --fig3:#f08a4b; --eq:#6f767c; --box:#2a2f33}}
-.fg-eq{stroke:var(--eq);fill:none} .fg-eqf{fill:var(--eq)} .fg-box{fill:var(--box);stroke:var(--eq);stroke-width:1.5} .fg-acc{stroke:var(--good)} .fg-accf{fill:var(--good)}
+:root{--fig:#e2733a; --figo:#8c3d14; --fig2:#b9581f; --fig2o:#6e2c0b; --fig3:#e2733a; --eq:#9a9fa4; --eq2:#5f666c; --box:#e2ddd3; --floor:#d3cec4}
+@media (prefers-color-scheme:dark){:root{--fig:#f08a4b; --figo:#5a260a; --fig2:#b5612f; --fig2o:#3e1905; --fig3:#f08a4b; --eq:#6f767c; --eq2:#9aa1a7; --box:#2a2f33; --floor:#3a3f44}}
+.fg-eq{stroke:var(--eq);fill:none} .fg-eqf{fill:var(--eq2)} .fg-bar{stroke:var(--eq2);fill:none} .fg-strap{stroke:var(--eq);fill:none} .fg-ring{stroke:var(--eq2)}
+.fg-floor{fill:var(--floor)} .fg-shadow{fill:#000;opacity:.08} .fg-wall{fill:var(--box);stroke:var(--eq);stroke-width:1} .fg-box{fill:var(--box);stroke:var(--eq);stroke-width:1.3} .fg-boxhi{stroke:#fff;opacity:.5} .fg-wheel{fill:var(--surface);stroke:var(--eq2);stroke-width:3}
+.fg-acc{stroke:var(--good)} .fg-accf{fill:var(--good)}
+.fgS path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fgS path.fgF{stroke:var(--fig)} .fgS path.fgFo{stroke:var(--figo)} .fgS .fgFf{fill:var(--fig)} .fgS path.fgFoo{fill:var(--figo);stroke:var(--figo);stroke-width:2.6} .fgS .fgFof{fill:var(--figo)}
+.fgS path.fgB{stroke:var(--fig2)} .fgS path.fgBo{stroke:var(--fig2o)} .fgS .fgBf{fill:var(--fig2)} .fgS path.fgBoo{fill:var(--fig2o)} .fgS .fgBof{fill:var(--fig2o)}
+.fgS path.fgG{stroke:var(--fig)} .fgS .fgGf{fill:var(--fig)} .fgS path.fgGo{fill:var(--fig)}
 body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
 header.top{border-bottom:0}
 .bar{display:flex;align-items:center;gap:10px;padding:10px 16px}
@@ -200,7 +206,9 @@ label.f.max input{text-align:center;font-weight:700}
 .huge{font-size:clamp(76px,24vw,130px)}
 .huge.muted{color:var(--line)}
 .stepper button{width:72px;height:72px}
-.stepper .v{font-size:clamp(64px,20vw,100px)}
+.stepper .v{font-size:clamp(64px,20vw,100px);width:150px;min-width:0;text-align:center;border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:0;font-family:var(--num);font-weight:700;line-height:1.1;-moz-appearance:textfield}
+.stepper .v::-webkit-outer-spin-button,.stepper .v::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper .v:focus{border-color:var(--accent);outline:none}
 .next{display:flex;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px;width:100%;max-width:420px}
 .next .thumb{width:56px;height:45px;flex:none}
 details.cue{font-size:14px;color:var(--muted);max-width:480px} details.cue summary{font-size:14px;min-height:28px}
@@ -237,6 +245,23 @@ details.cue ul.cues{text-align:left;margin-top:6px}
 .ptab td.done button{background:var(--good-soft)}
 .lg{display:inline-block;padding:1px 6px;border-radius:6px;font-size:11px}
 .lg.me{background:var(--accent);color:var(--accent-ink)} .lg.done{background:var(--good-soft);color:var(--ink)}
+
+.setgrp{display:grid;gap:2px;border:1px solid var(--line);border-radius:14px;padding:4px 12px 10px;background:var(--surface)}
+.setlbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 0 2px}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.setlbl+.setrow{border-top:0}
+.setrow.col{display:grid;justify-content:stretch;gap:8px}
+.setrow>div:first-child{display:grid;gap:1px;min-width:0}
+.setrow b{font-size:15px} .setrow span{font-size:12px;color:var(--muted)}
+.setrow input[type=range]{width:100%;accent-color:var(--accent)}
+.mini{display:flex;align-items:center;gap:6px;flex:none}
+.mini button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--sunk);font-size:20px;font-weight:600}
+.mini output{min-width:52px;text-align:center;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.seg3{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--sunk);border-radius:12px;padding:4px}
+.seg3 button{border:0;background:none;border-radius:9px;padding:9px 4px;font-weight:650;color:var(--muted);min-height:40px}
+.seg3 button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.linkbtn{background:none;border:0;color:var(--accent);font-weight:650;padding:6px 0;justify-self:center}
+.card .setgrp{border:0;padding:0 0 6px;background:none}
 </style>
 </head>
 <body>
@@ -465,7 +490,8 @@ function prescribe(ex, st, mode="normal"){
 }
 
 /* ---------- Ablauf einer Einheit ---------- */
-const DEFAULT_SETTINGS = {mode:"normal", weeklyTarget:3, restPair:150, restSingle:240, restSkill:60, restFinish:60, cycleStart:null, updatedAt:0};
+const DEFAULT_SETTINGS = {mode:"normal", weeklyTarget:3, restPair:150, restSingle:240, restSkill:60, restFinish:60, cycleStart:null, updatedAt:0,
+  prep:5, autoNext:true, autoStop:false, sound:true, vol:.8, tone:"bell", ticks:true, vib:true};
 
 function activeList(data){
   const act = data.active || DEFAULT_ACTIVE;
@@ -668,92 +694,128 @@ return {CATALOG, byId, CAT_LABEL, DEFAULT_ACTIVE, DEFAULT_SETTINGS, ISO, ECC, MO
 /* Eigene Übungs-Illustrationen: Strichfiguren-Rig (Seitenansicht), Geräte werden an Händen/Füßen verankert.
    Winkel in Grad: 0 = nach rechts, 90 = nach unten, -90 = nach oben. */
 const FIG = (() => {
-const L = {torso:46, neck:8, head:10, upper:24, fore:22, thigh:30, shin:29};
-const rad = d => d * Math.PI / 180;
+/* Proportionen (neu, realistischer) und alte Längen, in denen die Posen-Ziele notiert sind */
+const L = {torso:46, neck:7, head:9.5, upper:27, fore:23, thigh:35, shin:34};
+const OLD = {arm:46, leg:59};
+const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
 const go = (p, a, len) => [p[0] + Math.cos(rad(a)) * len, p[1] + Math.sin(rad(a)) * len];
+const rot = (p, r) => { const c = Math.cos(rad(r)), s = Math.sin(rad(r)); return [p[0]*c - p[1]*s, p[0]*s + p[1]*c]; };
 
-/* Pose: {t: Rumpfwinkel (Hüfte→Schulter), h: Kopfwinkel (optional), a:[Oberarm, Unterarm] vorne, b:[…] hinten (Arm),
-          l:[Oberschenkel, Unterschenkel] vorne, m:[…] hinten (Bein), eq:[Geräte], arrow:[x1,y1,x2,y2] relativ zur Hüfte} */
-function solve(p){
-  const hip = [0, 0], sh = go(hip, p.t, L.torso), head = go(sh, p.h ?? p.t, L.neck + L.head);
-  const ik = (root, s, L1, L2, defBend) => {
-    if(Array.isArray(s)){ const m = go(root, s[0], L1); return [root, m, go(m, s[1], L2)]; }
-    const [tx, ty] = s.to, dx = tx - root[0], dy = ty - root[1];
-    let d = Math.hypot(dx, dy); d = Math.min(L1 + L2 - .01, Math.max(Math.abs(L1 - L2) + .01, d));
-    const th = Math.atan2(dy, dx) * 180 / Math.PI, al = Math.acos((L1*L1 + d*d - L2*L2) / (2*L1*d)) * 180 / Math.PI;
+/* Pose: t = Rumpfwinkel (Hüfte→Schulter), h = Kopfrichtung, a/b = Arme (vorne/hinten), l/m = Beine.
+   Glied als [Winkel1, Winkel2] oder Ziel T(x,y,bend) (Koordinaten in alten Maßen relativ zur Hüfte).
+   level:["hands","feet"] dreht die ganze Pose, bis beide Kontaktpunkte auf gleicher Höhe liegen. */
+function solveRot(p, r){
+  const hip = [0, 0], sh = go(hip, p.t + r, L.torso), head = go(sh, (p.h ?? p.t) + r, L.neck + L.head);
+  const ik = (root, s, L1, L2, oldTot, defBend) => {
+    if(Array.isArray(s)){ const m = go(root, s[0] + r, L1); return [root, m, go(m, s[1] + r, L2)]; }
+    const to = rot(s.to, r), v = [to[0] - root[0], to[1] - root[1]], d0 = Math.hypot(v[0], v[1]);
+    if(d0 >= oldTot * .985){ const th = deg(Math.atan2(v[1], v[0])); const m = go(root, th, L1); return [root, m, go(m, th, L2)]; }
+    const k = (L1 + L2) / oldTot, dx = v[0] * k, dy = v[1] * k;
+    let d = Math.min(L1 + L2 - .01, Math.max(Math.abs(L1 - L2) + .01, Math.hypot(dx, dy)));
+    const th = deg(Math.atan2(dy, dx)), al = deg(Math.acos((L1*L1 + d*d - L2*L2) / (2*L1*d)));
     const m = go(root, th + (s.bend ?? defBend) * al, L1); return [root, m, go(root, th, d)];
   };
-  const arm = s => ik(sh, s, L.upper, L.fore, 1);
-  const leg = s => ik(hip, s, L.thigh, L.shin, -1);
-  return {hip, sh, head, A:arm(p.a), B:arm(p.b ?? p.a), Lf:leg(p.l), Lb:leg(p.m ?? p.l)};
+  const arm = s => ik(sh, s, L.upper, L.fore, OLD.arm, 1), leg = s => ik(hip, s, L.thigh, L.shin, OLD.leg, -1);
+  return {hip, sh, head, r, A:arm(p.a), B:arm(p.b ?? p.a), Lf:leg(p.l), Lb:leg(p.m ?? p.l)};
+}
+const cpt = (j, c) => c === "hands" ? j.A[2] : c === "feet" ? j.Lf[2] : c === "feetB" ? j.Lb[2] : c === "knees" ? j.Lf[1] : c === "hip" ? j.hip : j.head;
+function solve(p){
+  if(!p.level) return solveRot(p, 0);
+  const [c1, c2] = p.level, fn = r => { const j = solveRot(p, r); return cpt(j, c1)[1] + (p.levelOff || 0) - cpt(j, c2)[1]; };
+  let lo = -35, hi = 35, flo = fn(lo);
+  if(flo * fn(hi) > 0) return solveRot(p, 0);
+  for(let i = 0; i < 40; i++){ const mid = (lo + hi) / 2, fm = fn(mid); if((fm < 0) === (flo < 0)){ lo = mid; flo = fm; } else hi = mid; }
+  return solveRot(p, (lo + hi) / 2);
 }
 const pts = j => [j.hip, j.sh, j.head, ...j.A, ...j.B, ...j.Lf, ...j.Lb];
 const f = n => Math.round(n * 10) / 10;
-const line = (q, w, c) => `<path d="M${q.map(x => f(x[0]) + " " + f(x[1])).join(" L")}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+const P2 = q => `${f(q[0])} ${f(q[1])}`;
+const line = (q, w, c, cls) => `<path d="M${q.map(P2).join(" L")}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"${cls ? ` class="${cls}"` : ""}/>`;
+
+/* Körperteile als geschlossene, verjüngte Formen mit dunkler Kontur */
+function taper(a, b, w1, w2){ // Kapsel von a (Breite w1) nach b (Breite w2)
+  const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), n = [-Math.sin(ang), Math.cos(ang)], r1 = w1 / 2, r2 = w2 / 2;
+  const p1 = [a[0] + n[0]*r1, a[1] + n[1]*r1], p2 = [b[0] + n[0]*r2, b[1] + n[1]*r2], p3 = [b[0] - n[0]*r2, b[1] - n[1]*r2], p4 = [a[0] - n[0]*r1, a[1] - n[1]*r1];
+  return `M${P2(p1)} L${P2(p2)} A${f(r2)} ${f(r2)} 0 0 1 ${P2(p3)} L${P2(p4)} A${f(r1)} ${f(r1)} 0 0 1 ${P2(p1)}Z`;
+}
+function torsoPath(hip, sh){ // Rumpf: breite Brust, schmalere Taille, Becken
+  const ang = Math.atan2(sh[1] - hip[1], sh[0] - hip[0]), n = [-Math.sin(ang), Math.cos(ang)], u = [Math.cos(ang), Math.sin(ang)];
+  const at = (t, w) => [hip[0] + u[0]*L.torso*t + n[0]*w, hip[1] + u[1]*L.torso*t + n[1]*w];
+  const A = [at(-.06, 8.6), at(.45, 7.6), at(.82, 10.4), at(1.04, 8.4)], B = [at(1.04, -8.4), at(.82, -10.2), at(.45, -7.8), at(-.06, -8.8)];
+  return `M${P2(A[0])} Q${P2(A[1])} ${P2(A[2])} Q${P2(at(1.12, 4))} ${P2(at(1.1, 0))} Q${P2(at(1.12, -4))} ${P2(B[1])} Q${P2(B[2])} ${P2(B[3])} Q${P2(at(-.16, 0))} ${P2(A[0])}Z`;
+}
+function figure(j, p, tone){ // zuerst Kontur (dunkel, breiter), dann Füllung – ergibt eine saubere Silhouette
+  const segs = [], sideB = [], sideF = [];
+  const seg = (arr, a, b, w1, w2) => { const m = [(a[0]+b[0])/2, (a[1]+b[1])/2]; arr.push([a, m, w1], [m, b, (w1 + w2) / 2], [a, b, Math.min(w1, w2)]); };
+  const limb = (arr, q, w) => { seg(arr, q[0], q[1], w[0], w[1]); seg(arr, q[1], q[2], w[2], w[3]); };
+  const hand = (arr, q) => { const d = deg(Math.atan2(q[2][1] - q[1][1], q[2][0] - q[1][0])); arr.push([q[2], go(q[2], d, 3.2), 6.4]); };
+  const foot = (arr, q) => { const sa = deg(Math.atan2(q[2][1] - q[1][1], q[2][0] - q[1][0]));
+    if(p.pt){ arr.push([q[2], go(q[2], sa, 6), 6.2]); return; }
+    const fa = sa - 90 * (p.fd ?? 1); arr.push([go(q[2], fa + 180, 1.5), go(q[2], fa, 9), 6.6]); };
+  limb(sideB, j.B, [9.6, 7.8, 7.6, 6]); hand(sideB, j.B); limb(sideB, j.Lb, [13.4, 10.4, 10, 7.4]); foot(sideB, j.Lb);
+  const legsF = []; limb(legsF, j.Lf, [14, 10.6, 10.4, 7.6]); foot(legsF, j.Lf);
+  const neck = []; neck.push([j.sh, go(j.sh, (p.h ?? p.t) + j.r, L.neck + 3), 7.6]);
+  limb(sideF, j.A, [10, 8.2, 7.8, 6.2]); hand(sideF, j.A);
+  const cls = tone ? ["fgGo", "fgG"] : null;
+  const strokes = (arr, extra, color) => arr.map(([a, b, w]) => `<path d="M${P2(a)} L${P2(b)}" stroke-width="${f(w + extra)}" class="${color}"/>`).join("");
+  const layer = (arr, fillC, lineC, torso, head) =>
+    `<g class="fgS">${strokes(arr, 2.6, lineC)}${torso ? `<path d="${torsoPath(j.hip, j.sh)}" class="${lineC}o"/>` : ""}${head ? `<circle cx="${f(j.head[0])}" cy="${f(j.head[1])}" r="${f(L.head + 1.3)}" class="${lineC}f"/>` : ""}` +
+    `${strokes(arr, 0, fillC)}${torso ? `<path d="${torsoPath(j.hip, j.sh)}" class="${fillC}f"/>` : ""}${head ? `<circle cx="${f(j.head[0])}" cy="${f(j.head[1])}" r="${L.head}" class="${fillC}f"/>` : ""}</g>`;
+  if(tone) return `<g opacity=".26">${layer([...sideB, ...legsF, ...neck, ...sideF], "fgG", "fgG", true, true)}</g>`;
+  return layer(sideB, "fgB", "fgBo") + layer([...legsF, ...neck], "fgF", "fgFo", true, true) + layer(sideF, "fgF", "fgFo");
+}
 
 function equipment(eq, j, box, over){
   const out = [], hands = [j.A[2], j.B[2]], feet = [j.Lf[2], j.Lb[2]];
-  const low = Math.max(...pts(j).map(p => p[1]));
+  const all = pts(j), low = Math.max(...all.map(p => p[1])) + 4;
   const add = (x1, y1, x2, y2) => { box.push([x1, y1], [x2, y2]); };
   for(const e of eq || []){
     const k = e.k;
-    if(k === "floor"){ const y = (e.at === "hip" ? j.hip[1] : e.at === "hands" ? Math.max(...hands.map(p => p[1])) : e.at === "feet" ? Math.max(...feet.map(p => p[1])) : low) + 6 + (e.dy || 0);
-      const xs = pts(j).map(p => p[0]); const x1 = Math.min(...xs) - 26, x2 = Math.max(...xs) + 26; out.push(`<path d="M${f(x1)} ${f(y)} H${f(x2)}" class="fg-eq" stroke-width="3" stroke-linecap="round"/>`); add(x1, y, x2, y + 2); }
-    if(k === "wall"){ const x = e.x; const ys = pts(j).map(p => p[1]); const y1 = Math.min(...ys) - 14, y2 = (e.y2 ?? Math.max(...ys) + 6);
-      out.push(`<path d="M${f(x)} ${f(y1)} V${f(y2)}" class="fg-eq" stroke-width="4" stroke-linecap="round"/>`); add(x, y1, x + 3, y2); }
-    if(k === "bar"){ const h = e.at === "hip" ? j.hip : hands[0]; const y = h[1] + (e.dy || 0), x = h[0];
-      out.push(`<path d="M${f(x - 34)} ${f(y)} H${f(x + 34)}" class="fg-eq" stroke-width="4" stroke-linecap="round"/>`); add(x - 34, y - 4, x + 34, y + 4); }
+    if(k === "floor"){ const y = (e.at === "hip" ? j.hip[1] + 4 : e.at === "hands" ? Math.max(...hands.map(p => p[1])) + 3 : e.at === "feet" ? Math.max(...feet.map(p => p[1])) + 4 : low) + (e.dy || 0);
+      const xs = all.map(p => p[0]), x1 = Math.min(...xs) - 22, x2 = Math.max(...xs) + 22;
+      out.push(`<rect x="${f(x1)}" y="${f(y)}" width="${f(x2 - x1)}" height="5" rx="2.5" class="fg-floor"/>`);
+      out.push(`<ellipse cx="${f((Math.min(...xs) + Math.max(...xs)) / 2)}" cy="${f(y + .5)}" rx="${f((Math.max(...xs) - Math.min(...xs)) / 2 + 6)}" ry="2.6" class="fg-shadow"/>`); add(x1, y, x2, y + 5); }
+    if(k === "wall"){ const x = e.x + 4, ys = all.map(p => p[1]), y1 = Math.min(...ys) - 16, y2 = (e.y2 ?? Math.max(...ys) + 8);
+      out.push(`<rect x="${f(x)}" y="${f(y1)}" width="12" height="${f(y2 - y1)}" class="fg-wall"/>`); add(x, y1, x + 12, y2); }
+    if(k === "bar"){ const h = hands[0], y = h[1] + (e.dy || 0), x = h[0];
+      out.push(`<path d="M${f(x - 36)} ${f(y)} H${f(x + 36)}" class="fg-bar" stroke-width="4.5" stroke-linecap="round"/><path d="M${f(x - 36)} ${f(y - 30)} V${f(y)} M${f(x + 36)} ${f(y - 30)} V${f(y)}" class="fg-eq" stroke-width="2.4" opacity=".5"/>`); add(x - 38, y - 30, x + 38, y + 4); }
     if(k === "rings"){ for(const h of (e.one ? [hands[0]] : hands)){ const top = h[1] - (e.len || 46);
-        out.push(`<path d="M${f(h[0])} ${f(top)} V${f(h[1] - 6)}" class="fg-eq" stroke-width="1.6"/>`); over.push(`<circle cx="${f(h[0])}" cy="${f(h[1])}" r="6" class="fg-eq" stroke-width="2.6" fill="none"/>`); add(h[0] - 8, top, h[0] + 8, h[1] + 6); } }
-    if(k === "pbars" || k === "pp"){ // Barren (hoch) bzw. Parallettes (niedrig) unter den Händen
-      const h = hands[0], y = h[1] + 3, legH = k === "pbars" ? (e.h ?? 70) : 16;
-      out.push(`<path d="M${f(h[0] - 22)} ${f(y)} H${f(h[0] + 22)} M${f(h[0] - 14)} ${f(y)} V${f(y + legH)} M${f(h[0] + 14)} ${f(y)} V${f(y + legH)}" class="fg-eq" stroke-width="3.2" stroke-linecap="round"/>`);
-      add(h[0] - 22, y, h[0] + 22, y + legH); }
-    if(k === "box"){ let base = e.at === "hands" ? hands[0] : e.at === "backfoot" ? feet[1] : e.at === "hip" ? j.hip : feet[0]; const w = e.w || 30, hgt = e.h || 22, y = base[1] + (e.dy ?? 4); base = [base[0] + (e.dx || 0), base[1]];
-      out.push(`<rect x="${f(base[0] - w/2)}" y="${f(y)}" width="${w}" height="${hgt}" rx="3" class="fg-box"/>`); add(base[0] - w/2, y, base[0] + w/2, y + hgt); }
-    if(k === "post"){ const h = hands[0]; const y1 = h[1] - 40, y2 = e.y2 ?? h[1] + 60; out.push(`<path d="M${f(h[0] + 4)} ${f(y1)} V${f(y2)}" class="fg-eq" stroke-width="4" stroke-linecap="round"/>`); add(h[0], y1, h[0] + 6, y2); }
-    if(k === "band"){ const [a, b] = hands; out.push(`<path d="M${f(a[0])} ${f(a[1])} Q ${f((a[0]+b[0])/2)} ${f(Math.min(a[1], b[1]) - 14)} ${f(b[0])} ${f(b[1])}" class="fg-acc" stroke-width="2.4" fill="none"/>`); }
-    if(k === "wheel"){ const h = hands[0]; out.push(`<circle cx="${f(h[0])}" cy="${f(h[1] + 4)}" r="9" class="fg-eq" stroke-width="3" fill="none"/><circle cx="${f(h[0])}" cy="${f(h[1] + 4)}" r="2" class="fg-eqf"/>`); add(h[0] - 10, h[1] - 6, h[0] + 10, h[1] + 14); }
+        out.push(`<path d="M${f(h[0])} ${f(top)} V${f(h[1] - 7)}" class="fg-strap" stroke-width="2.6"/>`); over.push(`<circle cx="${f(h[0])}" cy="${f(h[1])}" r="6.4" class="fg-ring" stroke-width="2.8" fill="none"/>`); add(h[0] - 8, top, h[0] + 8, h[1] + 7); } }
+    if(k === "pbars" || k === "pp"){
+      const h = hands[0], y = h[1] + 4, legH = k === "pbars" ? (e.h ?? 70) : 15, w = k === "pp" ? 20 : 26;
+      out.push(`<path d="M${f(h[0] - w)} ${f(y)} H${f(h[0] + w)}" class="fg-bar" stroke-width="4.5" stroke-linecap="round"/><path d="M${f(h[0] - w + 6)} ${f(y)} L${f(h[0] - w + 3)} ${f(y + legH)} M${f(h[0] + w - 6)} ${f(y)} L${f(h[0] + w - 3)} ${f(y + legH)}" class="fg-eq" stroke-width="3.2" stroke-linecap="round"/>`);
+      add(h[0] - w - 2, y - 3, h[0] + w + 2, y + legH); }
+    if(k === "box"){ let base = e.at === "hands" ? hands[0] : e.at === "backfoot" ? feet[1] : e.at === "hip" ? j.hip : feet[0]; const w = e.w || 30, hgt = e.h || 22, y = base[1] + (e.dy ?? 5); base = [base[0] + (e.dx || 0), base[1]];
+      out.push(`<rect x="${f(base[0] - w/2)}" y="${f(y)}" width="${w}" height="${hgt}" rx="3.5" class="fg-box"/><path d="M${f(base[0] - w/2 + 3)} ${f(y + 3)} H${f(base[0] + w/2 - 3)}" class="fg-boxhi" stroke-width="2" stroke-linecap="round"/>`); add(base[0] - w/2, y, base[0] + w/2, y + hgt); }
+    if(k === "post"){ const h = hands[0], y1 = h[1] - 44, y2 = e.y2 ?? h[1] + 60; out.push(`<rect x="${f(h[0] + 1)}" y="${f(y1)}" width="7" height="${f(y2 - y1)}" rx="2" class="fg-wall"/>`); add(h[0], y1, h[0] + 8, y2); }
+    if(k === "band"){ const [a, b] = hands; over.push(`<path d="M${P2(a)} Q ${f((a[0]+b[0])/2)} ${f(Math.min(a[1], b[1]) - 16)} ${P2(b)}" class="fg-acc" stroke-width="3" fill="none" stroke-linecap="round"/>`); }
+    if(k === "wheel"){ const h = hands[0]; over.push(`<circle cx="${f(h[0])}" cy="${f(h[1] + 5)}" r="9.5" class="fg-wheel"/><circle cx="${f(h[0])}" cy="${f(h[1] + 5)}" r="3" class="fg-eqf"/>`); add(h[0] - 11, h[1] - 6, h[0] + 11, h[1] + 16); }
   }
   return out.join("");
 }
 
-function shift(j, dx, dy){ const m = q => [q[0] + dx, q[1] + dy]; return {hip:m(j.hip), sh:m(j.sh), head:m(j.head), A:j.A.map(m), B:j.B.map(m), Lf:j.Lf.map(m), Lb:j.Lb.map(m)}; }
+function shift(j, dx, dy){ const m = q => [q[0] + dx, q[1] + dy]; return {...j, hip:m(j.hip), sh:m(j.sh), head:m(j.head), A:j.A.map(m), B:j.B.map(m), Lf:j.Lf.map(m), Lb:j.Lb.map(m)}; }
 function anchorPt(j, a){ return a === "feet" ? j.Lf[2] : a === "hip" ? j.hip : a === "knee" ? j.Lf[1] : j.A[2]; }
+let uidN = 0;
 function render(p, opt = {}){
-  const j = solve(p), box = pts(j).map(x => [...x]);
+  const j = solve(p), box = pts(j).map(x => [...x]), H = L.head + 1;
   let ghost = null;
-  if(p.from){ const gp = typeof p.from === "string" ? P[p.from] : p.from; let g = solve({...gp, t:gp.t}); const a = anchorPt(j, p.anchor), b = anchorPt(g, p.anchor); g = shift(g, a[0] - b[0], a[1] - b[1]); ghost = {g, gp}; box.push(...pts(g), [g.head[0] - L.head, g.head[1] - L.head], [g.head[0] + L.head, g.head[1] + L.head]); }
-  box.push([j.head[0] - L.head, j.head[1] - L.head], [j.head[0] + L.head, j.head[1] + L.head]);
-  const over = [], eqs = equipment(p.eq, j, box, over);
+  if(p.from){ const gp = typeof p.from === "string" ? P[p.from] : p.from; let g = solve(gp); const a = anchorPt(j, p.anchor), b = anchorPt(g, p.anchor); g = shift(g, a[0] - b[0], a[1] - b[1]); ghost = {g, gp}; box.push(...pts(g), [g.head[0] - H, g.head[1] - H], [g.head[0] + H, g.head[1] + H]); }
+  box.push([j.head[0] - H, j.head[1] - H], [j.head[0] + H, j.head[1] + H]);
+  const over = [], eqs = equipment(p.eq, j, box, over), mid = "fa" + (++uidN);
   const arrow = p.arrow ? (() => { const [x1, y1, x2, y2] = p.arrow; box.push([x1, y1], [x2, y2]);
-      return `<path d="M${x1} ${y1} L${x2} ${y2}" class="fg-acc" stroke-width="2.4" stroke-dasharray="4 4" fill="none" marker-end="url(#fgArr)"/>`; })() : "";
-  const drawFig = (j, p, front, back) => {
-  const limb = (q, w1, w2, c) => line([q[0], q[1]], w1, c) + line([q[1], q[2]], w2, c);
-  const foot = (q, c, w) => { const sa = Math.atan2(q[2][1] - q[1][1], q[2][0] - q[1][0]) * 180 / Math.PI; const fa = p.pt ? sa : sa - 90 * (p.fd ?? 1); return line([q[2], go(q[2], fa, p.pt ? 5 : 9)], w, c); };
-  const hand = (q, c) => `<circle cx="${f(q[2][0])}" cy="${f(q[2][1])}" r="4.2" fill="${c}"/>`;
-  const mid = [(j.hip[0] + j.sh[0]) / 2, (j.hip[1] + j.sh[1]) / 2];
-  const body = [
-    limb(j.B, 9, 7.5, back), hand(j.B, back), limb(j.Lb, 12, 9.5, back), foot(j.Lb, back, 7),
-    line([j.hip, mid], 16, front), line([mid, j.sh], 19, front),
-    limb(j.Lf, 12.5, 10, front), foot(j.Lf, front, 7.5),
-    line([j.sh, go(j.sh, p.h ?? p.t, 6)], 8, front),
-    `<circle cx="${f(j.head[0])}" cy="${f(j.head[1])}" r="${L.head}" fill="${front}"/>`,
-    limb(j.A, 9.5, 8, front), hand(j.A, front),
-  ].join("");
-  return body; };
-  const body = drawFig(j, p, "var(--fig)", "var(--fig2)");
+      return `<path d="M${x1} ${y1} L${x2} ${y2}" class="fg-acc" stroke-width="2.6" stroke-dasharray="4 4" fill="none" marker-end="url(#${mid})"/>`; })() : "";
   let gh = "";
-  if(ghost){ gh = `<g opacity=".32">${drawFig(ghost.g, ghost.gp, "var(--fig3)", "var(--fig3)")}</g>`;
+  if(ghost){ gh = figure(ghost.g, ghost.gp, "ghost");
     const h1 = ghost.g.head, h2 = j.head, d = Math.hypot(h2[0] - h1[0], h2[1] - h1[1]);
     if(d > 18 && !p.noArrow){ const k = (L.head + 5) / d, a = [h1[0] + (h2[0]-h1[0])*k, h1[1] + (h2[1]-h1[1])*k], b = [h2[0] - (h2[0]-h1[0])*k, h2[1] - (h2[1]-h1[1])*k];
       const mx = (a[0]+b[0])/2 + (b[1]-a[1])*.25, my = (a[1]+b[1])/2 - (b[0]-a[0])*.25;
-      gh += `<path d="M${f(a[0])} ${f(a[1])} Q${f(mx)} ${f(my)} ${f(b[0])} ${f(b[1])}" class="fg-acc" stroke-width="2.4" fill="none" marker-end="url(#fgArr)"/>`; } }
-  const xs = box.map(b => b[0]), ys = box.map(b => b[1]), pad = 8;
+      gh += `<path d="M${P2(a)} Q${f(mx)} ${f(my)} ${P2(b)}" class="fg-acc" stroke-width="2.6" fill="none" stroke-linecap="round" marker-end="url(#${mid})"/>`; } }
+  const xs = box.map(b => b[0]), ys = box.map(b => b[1]), pad = 7;
   let x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - x0 + pad, h = Math.max(...ys) - y0 + pad;
-  const ar = opt.ratio || 1.25; // Breite/Höhe, damit alle Bilder gleich groß wirken
+  const ar = opt.ratio || 1.25;
   if(w / h < ar){ const nw = h * ar; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / ar; y0 -= (nh - h) / 2; h = nh; }
-  return `<svg class="fig" viewBox="${f(x0)} ${f(y0)} ${f(w)} ${f(h)}" role="img" aria-label="${opt.label || ""}"><defs><marker id="fgArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fg-accf"/></marker></defs>${eqs}${gh}${arrow}${body}${over.join("")}</svg>`;
+  return `<svg class="fig" viewBox="${f(x0)} ${f(y0)} ${f(w)} ${f(h)}" role="img" aria-label="${opt.label || ""}"><defs><marker id="${mid}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fg-accf"/></marker></defs>${eqs}${gh}${arrow}${figure(j, p, "")}${over.join("")}</svg>`;
 }
 
 /* ---------- Posen ---------- */
@@ -766,7 +828,7 @@ def("wrist",      {t:-90, a:T(42,-44), b:T(40,-40), l:T(3,58), m:T(-3,58), eq:[{
 def("disloc",     {t:-90, a:T(18,-86), b:T(-20,-84), l:T(3,58), m:T(-3,58), eq:[{k:"floor"},{k:"band"}]});
 def("support",    {t:-90, a:T(3,0), b:T(1,0), l:T(10,56,1), m:T(4,57,1), eq:[{k:"pbars", h:80}]});
 def("ghang",      {t:-55, h:-35, a:T(-10,-72), b:T(-6,-72), l:T(16,56,1), m:T(10,57,1), eq:[{k:"rings", len:40}]});
-def("burpee",     {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"floor"}], arrow:[-20,-30,-20,-62]});
+def("burpee",     {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"floor"}], arrow:[-20,-30,-20,-62], level:["hands","feet"]});
 // Handstand
 def("hs-wall",    {t:90, h:92, a:T(-2,90), b:T(2,90), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"},{k:"wall", x:10}]});
 def("hs-free",    {t:90, h:92, a:T(-2,90), b:T(2,90), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"}]});
@@ -785,27 +847,27 @@ def("vs45",       {t:-100, a:T(-9,2), b:T(-12,2), l:T(42,-41), m:T(40,-43), pt:1
 def("vs75",       {t:-110, a:T(-15,2), b:T(-18,2), l:T(16,-57), m:T(13,-57), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
 def("vs100",      {t:-118, a:T(-20,3), b:T(-23,3), l:T(-10,-58), m:T(-13,-57), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
 // HSPU-Leiter (untere Position)
-def("pike-hespu", {t:128, h:150, a:T(-24,55,-1), b:T(-20,55,-1), l:T(22,56), m:T(18,57), eq:[{k:"floor"}], from:"pike-top", anchor:"feet"});
+def("pike-hespu", {t:128, h:150, a:T(-24,55,-1), b:T(-20,55,-1), l:T(22,56), m:T(18,57), eq:[{k:"floor"}], from:"pike-top", anchor:"feet", level:["hands","feet"]});
 def("box-hespu",  {t:100, h:115, a:T(-3,72,-1), b:T(1,72,-1), l:T(36,10,-1), m:T(33,12,-1), eq:[{k:"floor", at:"hands"},{k:"box", at:"feet", w:36, h:62, dx:4}], from:"box-top", anchor:"feet"});
-def("wall-hespu", {t:90, h:90, a:T(-21,75,-1), b:T(-17,75,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"},{k:"wall", x:10}], from:"hs-top", anchor:"feet"});
-def("wall-hspu",  {t:90, h:90, a:T(-15,64,-1), b:T(-11,64,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16},{k:"wall", x:10}], from:"hs-top", anchor:"feet"});
-def("free-hespu", {t:90, h:90, a:T(-21,75,-1), b:T(-17,75,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"}], from:"hs-top", anchor:"feet"});
-def("free-hspu",  {t:90, h:90, a:T(-15,64,-1), b:T(-11,64,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}], from:"hs-top", anchor:"feet"});
+def("wall-hespu", {t:90, h:90, a:T(-24,73,-1), b:T(-20,73,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"},{k:"wall", x:10}], from:"hs-top", anchor:"feet"});
+def("wall-hspu", {t:90, h:90, a:T(-24,62,-1), b:T(-20,62,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:15},{k:"wall", x:10}], from:"hs-top", anchor:"feet"});
+def("free-hespu", {t:90, h:90, a:T(-24,73,-1), b:T(-20,73,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"}], from:"hs-top", anchor:"feet"});
+def("free-hspu", {t:90, h:90, a:T(-24,62,-1), b:T(-20,62,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:15}], from:"hs-top", anchor:"feet"});
 // Dips
 def("dip-jump",   {t:-80, a:T(14,-20,-1), b:T(10,-20,-1), l:T(10,40,1), m:T(4,42,1), eq:[{k:"pbars", h:64},{k:"floor", at:"feet", dy:-2}], from:"dip-top-j", anchor:"hands"});
 def("dip",        {t:-75, a:T(17,-22,-1), b:T(13,-22,-1), l:T(-20,42,1), m:T(-26,38,1), eq:[{k:"pbars", h:84}], from:"dip-top", anchor:"hands"});
 def("dip-ldip",   {t:-80, a:T(14,-20,-1), b:T(10,-20,-1), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"pbars", h:84}], from:"dip-top-l", anchor:"hands"});
 def("dip-lean",   {t:-45, h:-40, a:T(38,-12,-1), b:T(34,-12,-1), l:T(-34,44,1), m:T(-40,38,1), eq:[{k:"pbars", h:84}], from:"dip-top", anchor:"hands"});
 // Pushups
-def("pushup",     {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"floor"}]});
-def("pushup-dn",  {t:-8, h:-6, a:T(38,11,-1), b:T(34,11,-1), l:T(-58,10), m:T(-57,12), eq:[{k:"floor"}], from:"pu-top", anchor:"feet"});
+def("pushup",     {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"floor"}], level:["hands","feet"]});
+def("pushup-dn",  {t:-8, h:-6, a:T(38,11,-1), b:T(34,11,-1), l:T(-58,10), m:T(-57,12), eq:[{k:"floor"}], from:"pu-top", anchor:"feet", level:["hands","feet"]});
 def("pushup-ring",{t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"rings", len:40},{k:"floor", at:"feet"}]});
-def("pushup-arch",{t:-8, h:-6, a:T(38,11,-1), b:T(88,10), l:T(-58,10), m:T(-57,12), eq:[{k:"floor"}], from:"pu-top", anchor:"feet"});
+def("pushup-arch",{t:-8, h:-6, a:T(38,11,-1), b:T(88,10), l:T(-58,10), m:T(-57,12), eq:[{k:"floor"}], from:"pu-top", anchor:"feet", level:["hands","feet"]});
 def("pppu",       {t:-10, h:-8, a:T(14,14,-1), b:T(10,14,-1), l:T(-58,10), m:T(-57,12), eq:[{k:"rings", len:40},{k:"floor", at:"feet"}], from:"pppu-top", anchor:"feet"});
 // Planche
 def("frog",       {t:-30, h:-20, a:T(36,30,-1), b:T(32,30,-1), l:T(8,10,1), m:T(4,12,1), eq:[{k:"floor", at:"hands"}]});
 def("frog-sa",    {t:-20, h:-15, a:T(36,30), b:T(32,30), l:T(4,4,1), m:T(0,6,1), eq:[{k:"floor", at:"hands"}]});
-def("pl-tuck",    {t:-5, h:-5, a:T(32,40), b:T(30,40), l:T(-6,2,1), m:T(-10,4,1), eq:[{k:"floor", at:"hands"}]});
+def("pl-tuck",    {t:-5, h:-5, a:T(32,40), b:T(30,40), l:[40,178], m:[44,182], eq:[{k:"floor", at:"hands"}]});
 def("pl-adv",     {t:-2, h:-2, a:T(30,42), b:T(28,42), l:T(-26,26,1), m:T(-30,24,1), eq:[{k:"floor", at:"hands"}]});
 def("pl-str",     {t:0, h:0, a:T(28,44), b:T(26,44), l:T(-59,-2), m:T(-58,4), pt:1, eq:[{k:"floor", at:"hands"}]});
 // Pullups / Muscle-up
@@ -842,22 +904,22 @@ def("row-h-oas",  {t:180, h:180, a:T(-40,-24,1), b:T(-10,6), l:T(58,-8), m:T(58,
 def("mu-neg",     {t:-90, a:T(5,-92), b:T(1,-92), l:T(4,58), m:T(-2,58), pt:1, eq:[{k:"rings", len:30}], from:"mu-sup", anchor:"hands"});
 // Beine
 def("squat",      {t:-62, h:-55, a:T(62,-40), b:T(60,-37), l:T(14,30,-1), m:T(10,31,-1), eq:[{k:"floor"}], from:"stand-arms", anchor:"feet"});
-def("split",      {t:-90, a:T(4,2), b:T(-2,2), l:T(34,46,-1), m:T(-38,30,1), eq:[{k:"floor", at:"feet"}], from:"split-up", anchor:"feet"});
+def("split",      {t:-90, a:T(4,2), b:T(-2,2), l:T(34,46,-1), m:T(-38,30,1), eq:[{k:"floor", at:"feet"}], from:"split-up", anchor:"feet", level:["feet","feetB"]});
 def("bulgar",     {t:-88, a:T(4,2), b:T(-2,2), l:T(32,48,-1), m:T(-44,26,1), eq:[{k:"floor", at:"feet"},{k:"box", at:"backfoot", w:28, h:20, dx:-6}], from:"bulg-up", anchor:"feet"});
 def("pistol-a",   {t:-60, h:-50, a:T(50,-44), b:T(48,-42), l:T(12,30,-1), m:T(59,-4), pt:1, eq:[{k:"post", y2:40},{k:"floor", at:"feet"}], from:"pistol-up", anchor:"feet"});
 def("pistol",     {t:-60, h:-50, a:T(62,-40), b:T(60,-37), l:T(12,30,-1), m:T(59,-4), eq:[{k:"floor", at:"feet"}], from:"pistol-up", anchor:"feet"});
 // Core / Abschluss
-def("plank",      {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"floor"}]});
-def("plank-1",    {t:-25, h:-22, a:T(42,25), b:T(86,-30), l:T(-53,25), m:T(-58,-4), eq:[{k:"floor"}]});
-def("wheel-knee", {t:-18, h:-15, a:T(86,22), b:T(84,22), l:T(-14,29,-1), m:T(-18,29,-1), eq:[{k:"wheel"},{k:"floor", at:"hands", dy:13}], from:"wheel-start", anchor:"knee"});
-def("wheel",      {t:-4, h:-2, a:T(90,12), b:T(88,12), l:T(-59,6), m:T(-58,8), eq:[{k:"wheel"},{k:"floor", at:"hands", dy:13}]});
+def("plank",      {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), eq:[{k:"floor"}], level:["hands","feet"]});
+def("plank-1",    {t:-25, h:-22, a:T(42,25), b:T(86,-30), l:T(-53,25), m:T(-58,-4), eq:[{k:"floor"}], level:["hands","feet"]});
+def("wheel-knee", {t:-18, h:-15, a:T(86,22), b:T(84,22), l:T(-14,29,-1), m:T(-18,29,-1), eq:[{k:"wheel"},{k:"floor", at:"hands", dy:13}], from:"wheel-start", anchor:"knee", level:["knees","hands"], levelOff:-9});
+def("wheel",      {t:-4, h:-2, a:T(90,12), b:T(88,12), l:T(-59,6), m:T(-58,8), eq:[{k:"wheel"},{k:"floor", at:"hands", dy:13}], level:["feet","hands"], levelOff:-9});
 def("comp",       {t:-80, h:-55, a:T(30,-2), b:T(28,-2), l:T(58,-10), m:T(57,-7), pt:1, eq:[{k:"floor", at:"hip", dy:4}]});
 def("rhyper",     {t:180, h:185, a:T(-40,30), b:T(-36,30), l:T(55,-22), m:T(56,-16), pt:1, eq:[{k:"box", at:"hip", w:64, h:34, dx:-26, dy:7}], from:"rh-down", anchor:"hands"});
-def("stretch",    {t:-38, h:-28, a:T(57,-6), b:T(55,-4), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"floor", at:"hip", dy:4}]});
+def("stretch",    {t:-38, h:-28, a:T(57,-6), b:T(55,-4), l:T(59,0), m:T(58,2), pt:1, eq:[{k:"floor", at:"hip", dy:4}], level:["hip","feet"]});
 
 
 // ---- Startpositionen (blass dargestellt) für Bewegungsübungen ----
-def("pike-top",   {t:118, h:135, a:T(-24,55), b:T(-20,55), l:T(22,56), m:T(18,57)});
+def("pike-top",   {t:118, h:135, a:T(-24,55), b:T(-20,55), l:T(22,56), m:T(18,57), level:["hands","feet"]});
 def("box-top",    {t:96, h:105, a:T(-3,72), b:T(1,72), l:T(36,10,-1), m:T(33,12,-1)});
 def("hs-top",     {t:90, h:92, a:T(-21,75), b:T(-17,75), l:T(1,-59), m:T(-1,-59), pt:1});
 def("dip-top",    {t:-82, a:T(6,0), b:T(3,0), l:T(-20,42,1), m:T(-26,38,1)});
@@ -870,13 +932,13 @@ def("row-low",    {t:-160, h:-160, a:T(-62,-28), b:T(-64,-26), l:T(53,26), m:T(5
 def("mu-hang",    {t:-90, a:T(5,-92), b:T(1,-92), l:T(4,58), m:T(-2,58), pt:1});
 def("mu-sup",     {t:-90, a:T(4,0), b:T(1,0), l:T(4,58), m:T(-2,58), pt:1});
 def("stand-arms", {t:-90, a:T(46,-30), b:T(44,-26), l:T(3,58), m:T(-3,58)});
-def("split-up",   {t:-90, a:T(4,2), b:T(-2,2), l:T(30,56,-1), m:T(-30,52,1)});
+def("split-up",   {t:-90, a:T(4,2), b:T(-2,2), l:T(30,56,-1), m:T(-30,52,1), level:["feet","feetB"]});
 def("bulg-up",    {t:-88, a:T(4,2), b:T(-2,2), l:T(26,57,-1), m:T(-38,38,1)});
 def("pistol-up",  {t:-88, a:T(46,-30), b:T(44,-26), l:T(3,58), m:T(40,30)});
-def("wheel-start",{t:-60, h:-50, a:T(34,32), b:T(32,32), l:T(-14,29,-1), m:T(-18,29,-1)});
-def("wheel-pike", {t:142, h:150, a:T(-70,55), b:T(-68,55), l:T(30,52), m:T(27,53)});
+def("wheel-start",{t:-60, h:-50, a:T(34,32), b:T(32,32), l:T(-14,29,-1), m:T(-18,29,-1), level:["knees","hands"], levelOff:-9});
+def("wheel-pike", {t:142, h:150, a:T(-70,55), b:T(-68,55), l:T(30,52), m:T(27,53), level:["feet","hands"], levelOff:-9});
 def("rh-down",    {t:180, h:185, a:T(-40,30), b:T(-36,30), l:T(30,48), m:T(32,46), pt:1});
-def("pu-top",     {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27)});
+def("pu-top",     {t:-25, h:-22, a:T(42,25), b:T(40,25), l:T(-53,25), m:T(-52,27), level:["hands","feet"]});
 def("pppu-top",   {t:-24, h:-20, a:T(20,26), b:T(18,26), l:T(-53,25), m:T(-52,27)});
 def("pullover-st",{t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(30,48), m:T(26,50)});
 
@@ -2342,6 +2404,7 @@ function renderToday(){
   h += `<div class="card"><label class="sit"><span class="muted small">Situation</span><select data-a="mode">${Object.entries(sit).map(([k, v]) => `<option value="${k}" ${s.mode === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
       <div class="sum"><div><b>≈ ${estMinutes(steps)} min</b><span>Dauer</span></div><div><b>${nEx}</b><span>Übungen</span></div><div><b>${tests}</b><span>Max-Tests</span></div></div>
       <button class="btn primary big" data-a="start">▶ Training starten</button>
+      <button class="linkbtn" data-a="gotimer">⚙ Timer, Pausen & Töne</button>
       ${tests ? `<div class="hint">Bei ${tests} Übung${tests > 1 ? "en" : ""} fehlt der Max – dafür gibt es heute nur einen Testsatz. Max eintragen kannst du unter „Stand“.</div>` : ""}</div>`;
   if(advice.length) h += `<div class="note ${advice[0].lvl === "warn" ? "warn" : ""}">${esc(advice[0].text)}</div>`;
   const block = (title, sub, inner) => inner ? `<section class="blk"><div class="blk-h"><h2>${title}</h2>${sub ? `<span>${sub}</span>` : ""}</div>${inner}</section>` : "";
@@ -2396,6 +2459,48 @@ function renderSheet(){
     <details><summary>Woher kommen die Zahlen?</summary><div class="small muted">${esc(rx.book || "")} ${rx.book ? "·" : ""} Übung: ${esc(ex.p)}${rx.A ? " · Diese Vorgabe enthält eigene Annahmen (siehe README)." : ""}</div></details>
     <div class="row"><button class="btn" data-a="goex" data-ex="${ex.id}">Ausführung aller Stufen</button>${ex.stages ? `<button class="btn" data-a="gostand" data-ex="${ex.id}">Stufe oder Max ändern</button>` : ""}</div></div>`;
 }
+
+/* ---------------- Timer, Pausen & Töne ---------------- */
+function timerSettings(inTrain){
+  const S = data.settings;
+  const restRow = (k, label, hint, min) => `<div class="setrow"><div><b>${label}</b><span>${hint}</span></div><div class="mini"><button data-ts="rest" data-k="${k}" data-d="-15" data-min="${min}" aria-label="${label} kürzer">−</button><output>${mmss(S[k])}</output><button data-ts="rest" data-k="${k}" data-d="15" data-min="${min}" aria-label="${label} länger">+</button></div></div>`;
+  const tog = (k, label, hint, def = true) => `<label class="setrow"><div><b>${label}</b>${hint ? `<span>${hint}</span>` : ""}</div><span class="switch"><input type="checkbox" data-ts="tog" data-k="${k}" ${(S[k] ?? def) ? "checked" : ""}><i></i></span></label>`;
+  const seg = (k, opts) => `<div class="seg3">${opts.map(([v, l]) => `<button data-ts="set" data-k="${k}" data-v="${v}" aria-pressed="${String(S[k]) === String(v)}">${l}</button>`).join("")}</div>`;
+  return `<div class="setgrp"><div class="setlbl">Pausen</div>
+      ${restRow("restPair", "Paar (Drücken ⇄ Ziehen)", "Buch: 3–5 min, im Paar halbiert", 30)}
+      ${restRow("restSingle", "Einzelne Kraftübung", "Buch: 3–5 min, nie unter 3", 60)}
+      ${restRow("restSkill", "Skill", "Annahme", 15)}
+      ${restRow("restFinish", "Core & Abschluss", "Annahme", 15)}
+      ${tog("autoNext", "Nach der Pause automatisch weiter", "Aus: die Pause läuft weiter, bis du „Weiter“ drückst")}
+      ${inTrain ? '<div class="hint">Änderungen gelten ab der nächsten Pause.</div>' : ""}</div>
+    <div class="setgrp"><div class="setlbl">Halten & Stoppuhr</div>
+      <div class="setrow col"><div><b>Vorlauf vor dem Start</b><span>Zeit, um in Position zu gehen</span></div>${seg("prep", [[0, "Aus"], [3, "3 s"], [5, "5 s"], [10, "10 s"]])}</div>
+      ${tog("autoStop", "An der Obergrenze automatisch stoppen", "Sonst piept es nur, und du stoppst selbst", false)}</div>
+    <div class="setgrp"><div class="setlbl">Töne</div>
+      ${tog("sound", "Töne", "")}
+      <div class="setrow col"><div><b>Lautstärke</b></div><input type="range" min="0.1" max="1" step="0.1" value="${S.vol ?? .8}" data-ts="vol" aria-label="Lautstärke"></div>
+      <div class="setrow col"><div><b>Klang</b></div>${seg("tone", [["bell", "Glocke"], ["beep", "Piep"], ["wood", "Holz"]])}</div>
+      ${tog("ticks", "Countdown 3-2-1", "Kurze Töne vor Start und Pausenende")}
+      ${tog("vib", "Vibration", "Am iPhone nicht möglich (Safari unterstützt das nicht)")}
+      <div class="row"><button class="btn sm" data-ts="test" data-v="start">▶ Start-Ton</button><button class="btn sm" data-ts="test" data-v="end">■ End-Ton</button><button class="btn sm" data-ts="test" data-v="hi">Ziel-Ton</button></div>
+      <div class="hint">Am iPhone: Stummschalter aus und Lautstärke hoch, sonst bleibt es still.</div></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ts]"); if(!b || b.tagName === "INPUT") return;
+  e.stopPropagation(); audio();
+  const S = data.settings, k = b.dataset.k;
+  if(b.dataset.ts === "rest"){ S[k] = Math.max(+b.dataset.min, Math.min(600, (S[k] || 0) + +b.dataset.d)); }
+  if(b.dataset.ts === "set"){ S[k] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; if(k === "tone") SND.start(); }
+  if(b.dataset.ts === "test"){ SND[b.dataset.v](); return; }
+  touchSettings(); save(); if(!$("#train").hidden) renderTrain(); else { render(); }
+}, true);
+document.addEventListener("change", e => {
+  const t = e.target; if(!t.dataset || !t.dataset.ts) return;
+  e.stopPropagation(); audio();
+  if(t.dataset.ts === "tog"){ data.settings[t.dataset.k] = t.checked; }
+  if(t.dataset.ts === "vol"){ data.settings.vol = +t.value; SND.lo(); }
+  touchSettings(); save(); if(!$("#train").hidden) renderTrain(); else render();
+}, true);
 
 /* ---------------- Übungen: Ausführung + Tabelle ---------------- */
 const lvlRange = l => { const m = String(l).match(/L(\d+)(?:–(\d+))?/); return m ? [+m[1], +(m[2] || m[1])] : null; };
@@ -2487,15 +2592,9 @@ function renderData(){
       ${ui.exportMd ? `<textarea readonly id="mdOut">${esc(ui.exportMd)}</textarea>` : ""}</div>
     <div class="card"><h2>Backup</h2><div class="row"><button class="btn" data-a="dljson">JSON speichern</button><label class="btn">JSON laden<input type="file" accept="application/json,.json" id="loadJson" hidden></label></div>
       <div class="small muted">Laden führt das Backup mit den vorhandenen Daten zusammen.</div></div>
-    <details class="card"><summary><b>Einstellungen</b></summary>
-      <div class="grid2">
-        <label class="f"><span>Soll pro Woche</span><input type="number" min="1" max="7" data-set="weeklyTarget" value="${s.weeklyTarget}"></label>
-        <label class="f"><span>Pause Paar (s)</span><input type="number" min="30" step="15" data-set="restPair" value="${s.restPair}"></label>
-        <label class="f"><span>Pause einzeln (s)</span><input type="number" min="60" step="15" data-set="restSingle" value="${s.restSingle}"></label>
-        <label class="f"><span>Pause Skill (s)</span><input type="number" min="15" step="15" data-set="restSkill" value="${s.restSkill}"></label>
-        <label class="f"><span>Pause Abschluss (s)</span><input type="number" min="15" step="15" data-set="restFinish" value="${s.restFinish}"></label>
-      </div>
-      <div class="small muted">Buch: 3–5 min zwischen Kraftsätzen, als Paar halbiert (S. 78–79).</div>
+    <div class="card" id="timercard"><h2>Timer, Pausen & Töne</h2>${timerSettings(false)}</div>
+    <details class="card"><summary><b>Weitere Einstellungen</b></summary>
+      <label class="f"><span>Soll pro Woche</span><input type="number" min="1" max="7" data-set="weeklyTarget" value="${s.weeklyTarget}"></label>
       <button class="btn" data-a="cycle">Neuen Zyklus starten</button>
       <div class="small muted">${s.cycleStart ? "Zyklus seit " + dFmt(s.cycleStart) + ". " : ""}Nach 4–8 Wochen eine Deload-Woche (S. 68, 90).</div></details>`;
 }
@@ -2517,6 +2616,7 @@ document.addEventListener("click", e => {
     case "tcell": ui.exView = "list"; ui.exSel = id; render(); setTimeout(() => $("#stg-" + b.dataset.i)?.scrollIntoView({block:"start"}), 30); break;
     case "goex": ui.sheet = null; tab = "ex"; ls.set(KEY_TAB, tab); ui.exView = "list"; ui.exSel = id; render(); setTimeout(() => $("#stg-" + (OG.stOf(data, id).stage || 0))?.scrollIntoView({block:"start"}), 30); break;
     case "setstage": { const st = OG.stOf(data, id), i = +b.dataset.i; st.stage = i; delete st.max[i]; delete st.target[i]; delete st.retest[i]; touchEx(id); save(); render(); toast("Stufe gesetzt – Max beim nächsten Training testen"); break; }
+    case "gotimer": tab = "data"; ls.set(KEY_TAB, tab); render(); setTimeout(() => $("#timercard")?.scrollIntoView({block:"start"}), 30); break;
     case "start": startWorkout(); break;
     case "resume": resumeWorkout(); break;
     case "finishcur": { const cur = ls.get(KEY_CUR, null); if(cur){ W = cur; $("#train").hidden = false; document.body.style.overflow = "hidden"; finishWorkout(); } break; }
@@ -2581,12 +2681,30 @@ function doUndo(){
 /* ---------------- Trainingsmodus ---------------- */
 let W = null, tick = null, wake = null, actx = null;
 function audio(){ try{ if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if(actx.state === "suspended") actx.resume(); }catch(e){} }
-function beep(freq = 880, dur = .12, when = 0){
-  if(!actx) return;
-  try{ const t = actx.currentTime + when, o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = freq; o.type = "sine";
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.35, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + .02); }catch(e){}
+function beep(freq = 880, dur = .12, when = 0){ tone(freq, dur, when); }
+/* Töne: drei Klangfarben, Lautstärke und Ereignisse (Countdown, Start, Ende, Zielbereich) */
+function tone(freq, dur, when = 0, gainMul = 1){
+  const S = data.settings; if(!S.sound || !actx) return;
+  try{
+    const t = actx.currentTime + when, g = actx.createGain(), v = Math.max(.02, Math.min(1, S.vol ?? .8)) * .55 * gainMul;
+    g.connect(actx.destination);
+    const osc = (type, f, amp, decay) => { const o = actx.createOscillator(), gg = actx.createGain(); o.type = type; o.frequency.value = f;
+      gg.gain.setValueAtTime(.0001, t); gg.gain.exponentialRampToValueAtTime(amp, t + .008); gg.gain.exponentialRampToValueAtTime(.0001, t + decay);
+      o.connect(gg).connect(g); o.start(t); o.stop(t + decay + .05); };
+    g.gain.value = v;
+    if(S.tone === "wood"){ osc("triangle", freq * .5, 1, .09); osc("sine", freq * 1.5, .35, .05); }
+    else if(S.tone === "beep"){ osc("square", freq, .35, dur); }
+    else { osc("sine", freq, 1, dur + .5); osc("sine", freq * 2.76, .22, dur + .15); osc("sine", freq * 5.4, .08, dur * .6 + .05); }
+  }catch(e){}
 }
+const SND = {
+  tick(){ if(data.settings.ticks) tone(660, .09, 0, .7); },
+  start(){ tone(784, .14); tone(1175, .22, .14); buzz([120]); },          // „Los!“ – steigend
+  end(){ tone(1175, .16); tone(932, .16, .17); tone(698, .4, .34); buzz([180, 80, 180]); }, // „Fertig“ – fallend
+  lo(){ tone(988, .18); buzz([90]); },                                     // Untergrenze erreicht
+  hi(){ tone(1319, .12); tone(1319, .16, .18); buzz([90, 60, 90]); },      // Obergrenze erreicht
+};
+function buzz(p){ if(data.settings.vib) vib(p); }
 const vib = p => { try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} };
 async function wakeOn(){ try{ if("wakeLock" in navigator && !wake){ wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => wake = null); } }catch(e){} }
 function wakeOff(){ try{ wake && wake.release(); }catch(e){} wake = null; }
@@ -2605,7 +2723,7 @@ function closeTrain(){ $("#train").hidden = true; document.body.style.overflow =
 function step(){ return W.steps[W.i]; }
 function initStepValue(){
   const s = step(); if(!s) return;
-  W.holdStart = 0; W.beeped = {}; W.timerEnd = 0;
+  W.holdStart = 0; W.prepEnd = 0; W.beeped = {}; W.timerEnd = 0;
   W.cur = s.kind === "reps" ? (s.test ? 0 : (s.reps ?? 0)) : s.kind === "timer" ? null : 0;
 }
 function recordValue(v){
@@ -2628,22 +2746,29 @@ function onTick(){
   const s = step(); if(!s) return;
   if(W.phase === "rest"){
     const left = Math.ceil((W.restEnd - Date.now()) / 1000);
-    if(left <= 3 && left >= 1 && !W.restBeeped[left]){ W.restBeeped[left] = 1; beep(660, .1); }
-    if(left <= 0){ beep(1320, .35); vib([180, 80, 180]); nextStep(); return; }
-    const el = $("#restClock"); if(el) el.textContent = mmss(left);
+    if(left <= 3 && left >= 1 && !W.restBeeped[left]){ W.restBeeped[left] = 1; SND.tick(); }
+    if(left <= 0 && !W.restBeeped.end){ W.restBeeped.end = 1; SND.start(); if(data.settings.autoNext !== false){ nextStep(); return; } renderTrain(); }
+    const el = $("#restClock"); if(el) el.textContent = left > 0 ? mmss(left) : "+" + mmss(-left);
     const c = $("#ringArc"); if(c){ const fr = Math.max(0, (W.restEnd - Date.now()) / (W.restTotal*1000)); c.style.strokeDashoffset = String(565.5 * (1 - fr)); }
+  } else if(W.prepEnd){
+    const left = Math.ceil((W.prepEnd - Date.now()) / 1000), el = $("#prepClock");
+    if(el) el.textContent = String(Math.max(0, left));
+    if(left >= 1 && left <= 3 && !W.beeped["p" + left]){ W.beeped["p" + left] = 1; SND.tick(); }
+    if(left <= 0){ W.holdStart = W.prepEnd; W.prepEnd = 0; W.beeped = {}; SND.start(); persistW(); renderTrain(); }
   } else if(W.holdStart){
     const t = (Date.now() - W.holdStart) / 1000, el = $("#holdClock");
     if(el){ el.textContent = String(Math.floor(t)); el.className = "huge " + (s.hi && t >= s.hi ? "hi" : s.lo && t >= s.lo ? "lo" : ""); }
-    if(s.lo && t >= s.lo && !W.beeped.lo){ W.beeped.lo = 1; beep(988, .15); vib(120); }
-    if(s.hi && s.hi !== s.lo && t >= s.hi && !W.beeped.hi){ W.beeped.hi = 1; beep(1320, .12); beep(1320, .12, .2); vib([100, 60, 100]); }
+    const sameLoHi = !s.hi || s.hi === s.lo;
+    if(s.lo && t >= s.lo && !W.beeped.lo){ W.beeped.lo = 1; if(sameLoHi && data.settings.autoStop){ stopHold(true); return; } sameLoHi ? SND.end() : SND.lo(); }
+    if(s.hi && !sameLoHi && t >= s.hi && !W.beeped.hi){ W.beeped.hi = 1; if(data.settings.autoStop && !s.test){ stopHold(true); return; } SND.hi(); }
   } else if(s.kind === "timer" && W.timerEnd){
     const left = Math.ceil((W.timerEnd - Date.now()) / 1000), el = $("#timerClock");
     if(el) el.textContent = mmss(left);
-    if(left <= 3 && left >= 1 && !W.beeped[left]){ W.beeped[left] = 1; beep(660, .1); }
-    if(left <= 0 && !W.beeped.end){ W.beeped.end = 1; beep(1320, .35); vib([180, 80, 180]); renderTrain(); }
+    if(left <= 3 && left >= 1 && !W.beeped[left]){ W.beeped[left] = 1; SND.tick(); }
+    if(left <= 0 && !W.beeped.end){ W.beeped.end = 1; SND.end(); if(data.settings.autoNext !== false){ nextStep(); return; } renderTrain(); }
   }
 }
+function stopHold(auto){ W.cur = Math.max(1, Math.floor((Date.now() - W.holdStart)/1000)); W.holdStart = 0; if(auto) SND.end(); persistW(); renderTrain(); }
 function bigTarget(s){
   if(s.test) return s.kind === "reps" ? "Max Wdh." : "Max halten";
   if(s.kind === "reps") return `${s.reps} Wdh.`;
@@ -2666,13 +2791,15 @@ function renderTrain(){
   const T = $("#train"); if(!W){ T.hidden = true; return; }
   const s = step(), pct = Math.round(W.i / W.steps.length * 100), ex = OG.byId[s.exId];
   let body = "", act = "";
-  const top = `<div class="tr-top"><button class="btn sm ghost" data-t="close">‹ Pause</button><div class="prog"><i style="width:${pct}%"></i></div><span class="small muted">${exCounter()}</span><button class="btn sm" data-t="finish">Ende</button></div>`;
+  const top = `<div class="tr-top"><button class="btn sm ghost" data-t="close">‹ Pause</button><div class="prog"><i style="width:${pct}%"></i></div><span class="small muted">${exCounter()}</span><button class="btn sm ghost" data-t="tset" aria-label="Timer, Pausen und Töne">⚙</button><button class="btn sm" data-t="finish">Ende</button></div>`;
+  if(W.showSet){ T.innerHTML = top + `<div class="tr-body" style="align-content:start;text-align:left;justify-items:stretch"><h2 style="font-size:22px">Timer, Pausen & Töne</h2>${timerSettings(true)}</div><div class="tr-act"><button class="btn primary big" data-t="tset">Zurück zum Training</button></div>`; return; }
   if(W.phase === "rest"){
     const left = Math.ceil((W.restEnd - Date.now())/1000);
     body = `<div class="muted">${esc(s.restLabel || "Pause")}</div>
       <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="var(--sunk)" stroke-width="14"/><circle id="ringArc" cx="100" cy="100" r="90" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0"/></svg>
-      <div class="c"><b id="restClock">${mmss(left)}</b><span class="muted small">Pause</span></div></div>${nextCard()}`;
-    act = `<div class="row"><button class="btn" data-t="plus15">+15 s</button><button class="btn primary" data-t="skip">Überspringen</button></div>`;
+      <div class="c"><b id="restClock">${left > 0 ? mmss(left) : "+" + mmss(-left)}</b><span class="muted small">${left > 0 ? "Pause" : "Pause vorbei"}</span></div></div>${nextCard()}`;
+    const over = left <= 0;
+    act = over ? `<button class="btn primary big" data-t="skip">▶ Weiter</button>` : `<div class="row"><button class="btn" data-t="minus15">−15 s</button><button class="btn" data-t="plus15">+15 s</button><button class="btn primary" data-t="skip">Überspringen</button></div>`;
   } else {
     const chip = s.test ? `<span class="chip test">Testsatz · wird dein neuer Max</span>` : s.of > 1 ? `<span class="chip">Satz ${s.n} von ${s.of}</span>` : "";
     const head = `${fig(s.exId, s.stageIdx, "tfig")}<div class="ename">${esc(s.name.split(":")[0])}</div>${s.stageName ? `<div class="stage">${esc(s.stageName)}</div>` : ""}${chip}`;
@@ -2680,7 +2807,7 @@ function renderTrain(){
     const cue = inf?.cues?.length ? `<details class="cue"><summary>Worauf achten?</summary><ul class="cues ok">${inf.cues.map(c => `<li>${esc(c)}</li>`).join("")}</ul></details>` : ex.cue ? `<details class="cue"><summary>Technik-Hinweis</summary>${esc(ex.cue)}</details>` : "";
     if(s.kind === "reps"){
       body = head + `<div class="goal">${s.test ? "So viele saubere Wdh. wie möglich" : "Ziel"} <b>${esc(s.test ? "" : bigTarget(s))}</b></div>
-        <div class="stepper"><button data-t="minus" aria-label="weniger">−</button><div class="v" id="repv">${W.cur}</div><button data-t="plus" aria-label="mehr">+</button></div><div class="small muted">geschaffte Wiederholungen</div>` + cue;
+        <div class="stepper"><button data-t="minus" aria-label="weniger">−</button><input class="v" id="repv" type="number" inputmode="numeric" min="0" step="1" value="${W.cur}" aria-label="Wert"><button data-t="plus" aria-label="mehr">+</button></div><div class="small muted">geschaffte Wiederholungen</div>` + cue;
       act = `<button class="btn primary big" data-t="done">✓ Satz fertig</button>`;
     } else if(s.kind === "timer"){
       const run = !!W.timerEnd, left = run ? Math.ceil((W.timerEnd - Date.now())/1000) : s.sec;
@@ -2689,12 +2816,14 @@ function renderTrain(){
     } else if(s.kind === "count"){
       body = head + `<div class="goal"><b>${esc(s.text)}</b></div>` + cue; act = `<button class="btn primary big" data-t="next">✓ Erledigt</button>`;
     } else {
-      const running = !!W.holdStart, measured = !running && W.cur > 0;
+      const prep = !!W.prepEnd, running = !!W.holdStart, measured = !running && !prep && W.cur > 0;
       body = head + `<div class="goal">${s.test ? "So lange wie sauber möglich" : "Halten"} <b>${esc(s.test ? "" : bigTarget(s))}</b></div>` +
-        (running ? `<div class="huge" id="holdClock">0</div><div class="small muted">Piep bei ${s.lo ? s.lo + " s" : ""}${s.hi && s.hi !== s.lo ? " und " + s.hi + " s" : ""}</div>` :
-         measured ? `<div class="stepper"><button data-t="minus" aria-label="weniger">−</button><div class="v" id="repv">${W.cur}</div><button data-t="plus" aria-label="mehr">+</button></div><div class="small muted">Sekunden gehalten – bei Bedarf korrigieren</div>` :
-         `<div class="small muted">Start drücken, halten, Stopp drücken</div>`) + cue;
-      act = running ? `<button class="btn primary big" data-t="hstop">■ Stopp</button>` :
+        (prep ? `<div class="small muted">In Position gehen – die Zeit startet in</div><div class="huge lo" id="prepClock">${Math.max(0, Math.ceil((W.prepEnd - Date.now())/1000))}</div>` :
+         running ? `<div class="huge" id="holdClock">0</div><div class="small muted">Piep bei ${s.lo ? s.lo + " s" : ""}${s.hi && s.hi !== s.lo ? " und " + s.hi + " s" : ""}</div>` :
+         measured ? `<div class="stepper"><button data-t="minus" aria-label="weniger">−</button><input class="v" id="repv" type="number" inputmode="numeric" min="0" step="1" value="${W.cur}" aria-label="Wert"><button data-t="plus" aria-label="mehr">+</button></div><div class="small muted">Sekunden gehalten – bei Bedarf korrigieren</div>` :
+         `<div class="small muted">${(data.settings.prep ?? 5) > 0 ? `Start drücken – nach ${data.settings.prep ?? 5} s Vorlauf läuft die Zeit` : "Start drücken – die Zeit läuft sofort"}</div>`) + cue;
+      act = prep ? `<div class="row"><button class="btn" data-t="hcancel">Abbrechen</button><button class="btn primary" data-t="hnow">Sofort starten</button></div>` :
+            running ? `<button class="btn primary big" data-t="hstop">■ Stopp</button>` :
             measured ? `<div class="row"><button class="btn" data-t="hstart">↺ Nochmal</button><button class="btn primary" data-t="done">✓ Speichern</button></div>` :
             `<button class="btn primary big" data-t="hstart">▶ Start</button><button class="btn ghost sm" data-t="manualv">Zeit ohne Stoppuhr eintragen</button>`;
     }
@@ -2712,10 +2841,14 @@ $("#train").addEventListener("click", e => {
     case "manualv": W.cur = s.lo || 1; persistW(); renderTrain(); break;
     case "done": recordValue(W.cur); break;
     case "next": nextStep(); break;
-    case "tstart": W.timerEnd = Date.now() + s.sec*1000; W.beeped = {}; persistW(); renderTrain(); break;
-    case "hstart": W.holdStart = Date.now(); W.beeped = {}; persistW(); renderTrain(); break;
-    case "hstop": W.cur = Math.max(1, Math.floor((Date.now() - W.holdStart)/1000)); W.holdStart = 0; persistW(); renderTrain(); break;
+    case "tstart": W.timerEnd = Date.now() + s.sec*1000; W.beeped = {}; SND.start(); persistW(); renderTrain(); break;
+    case "hstart": { const pr = data.settings.prep ?? 5; W.beeped = {}; if(pr > 0){ W.prepEnd = Date.now() + pr * 1000; W.holdStart = 0; } else { W.prepEnd = 0; W.holdStart = Date.now(); SND.start(); } persistW(); renderTrain(); break; }
+    case "hnow": W.prepEnd = 0; W.holdStart = Date.now(); W.beeped = {}; SND.start(); persistW(); renderTrain(); break;
+    case "hcancel": W.prepEnd = 0; W.holdStart = 0; persistW(); renderTrain(); break;
+    case "hstop": stopHold(false); break;
     case "plus15": W.restEnd += 15000; W.restTotal += 15; persistW(); onTick(); break;
+    case "minus15": W.restEnd = Math.max(Date.now() + 1000, W.restEnd - 15000); W.restTotal = Math.max(15, W.restTotal - 15); W.restBeeped = {}; persistW(); onTick(); break;
+    case "tset": W.showSet = !W.showSet; renderTrain(); break;
     case "skip": nextStep(); break;
     case "close": persistW(); closeTrain(); toast("Training pausiert – unter „Heute“ fortsetzen"); break;
     case "finish": finishWorkout(); break;
@@ -2723,6 +2856,12 @@ $("#train").addEventListener("click", e => {
     case "endsum": W = null; closeTrain(); break;
   }
 });
+
+$("#train").addEventListener("input", e => {
+  if(e.target.id === "repv" && W){ const v = Math.max(0, Math.floor(+e.target.value || 0)); W.cur = v; persistW();
+    const sb = document.querySelector('#train [data-t="done"]'); if(sb && step().kind !== "reps") sb.disabled = v <= 0; }
+});
+$("#train").addEventListener("focusin", e => { if(e.target.id === "repv") e.target.select(); });
 
 function finishWorkout(){
   const end = new Date(), items = Object.values(W.vals);
