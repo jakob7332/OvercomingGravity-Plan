@@ -806,17 +806,65 @@ function render(p, opt = {}){
   const arrow = p.arrow ? (() => { const [x1, y1, x2, y2] = p.arrow; box.push([x1, y1], [x2, y2]);
       return `<path d="M${x1} ${y1} L${x2} ${y2}" class="fg-acc" stroke-width="2.6" stroke-dasharray="4 4" fill="none" marker-end="url(#${mid})"/>`; })() : "";
   let gh = "";
+  if(ghost && opt.anim){
+    const id = "an" + (++uidN), dyn = (p.eq || []).filter(e => e.k === "wheel" || e.k === "rings");
+    const ov2 = [], eqs2 = equipment((p.eq || []).filter(e => !dyn.includes(e)), j, box, ov2);
+    const rg = dyn.find(e => e.k === "rings");
+    ANIM[id] = {p, a:ghost.g, b:j, wheel:dyn.some(e => e.k === "wheel"), rings:rg ? {one:rg.one, top:Math.min(j.A[2][1], j.B[2][1]) - (rg.len || 46)} : null};
+    if(rg) box.push([j.A[2][0], ANIM[id].rings.top]);
+    return svgWrap(box, opt, mid, eqs2, `<g data-fig="${id}">${frame(id, 1)}</g>`, ov2, id);
+  }
   if(ghost){ gh = figure(ghost.g, ghost.gp, "ghost");
     const h1 = ghost.g.head, h2 = j.head, d = Math.hypot(h2[0] - h1[0], h2[1] - h1[1]);
     if(d > 18 && !p.noArrow){ const k = (L.head + 5) / d, a = [h1[0] + (h2[0]-h1[0])*k, h1[1] + (h2[1]-h1[1])*k], b = [h2[0] - (h2[0]-h1[0])*k, h2[1] - (h2[1]-h1[1])*k];
       const mx = (a[0]+b[0])/2 + (b[1]-a[1])*.25, my = (a[1]+b[1])/2 - (b[0]-a[0])*.25;
       gh += `<path d="M${P2(a)} Q${f(mx)} ${f(my)} ${P2(b)}" class="fg-acc" stroke-width="2.6" fill="none" stroke-linecap="round" marker-end="url(#${mid})"/>`; } }
+  return svgWrap(box, opt, mid, eqs, gh + arrow + figure(j, p, ""), over);
+}
+function svgWrap(box, opt, mid, eqs, inner, over, animId){
   const xs = box.map(b => b[0]), ys = box.map(b => b[1]), pad = 7;
   let x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - x0 + pad, h = Math.max(...ys) - y0 + pad;
   const ar = opt.ratio || 1.25;
   if(w / h < ar){ const nw = h * ar; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / ar; y0 -= (nh - h) / 2; h = nh; }
-  return `<svg class="fig" viewBox="${f(x0)} ${f(y0)} ${f(w)} ${f(h)}" role="img" aria-label="${opt.label || ""}"><defs><marker id="${mid}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fg-accf"/></marker></defs>${eqs}${gh}${arrow}${figure(j, p, "")}${over.join("")}</svg>`;
+  return `<svg class="fig" viewBox="${f(x0)} ${f(y0)} ${f(w)} ${f(h)}" role="img" aria-label="${opt.label || ""}"${animId ? ` data-anim="${animId}"` : ""}><defs><marker id="${mid}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fg-accf"/></marker></defs>${eqs}${inner}${over.join("")}</svg>`;
 }
+
+/* ---------- Animation: Gelenkwinkel zwischen Start- und Endposition interpolieren ---------- */
+const ANIM = {};
+const ang = (a, b) => deg(Math.atan2(b[1] - a[1], b[0] - a[0]));
+function angles(j){ return {t:ang(j.hip, j.sh), h:ang(j.sh, j.head), A:[ang(j.A[0], j.A[1]), ang(j.A[1], j.A[2])], B:[ang(j.B[0], j.B[1]), ang(j.B[1], j.B[2])],
+  Lf:[ang(j.Lf[0], j.Lf[1]), ang(j.Lf[1], j.Lf[2])], Lb:[ang(j.Lb[0], j.Lb[1]), ang(j.Lb[1], j.Lb[2])],
+  dA:Math.hypot(j.A[2][0]-j.A[0][0], j.A[2][1]-j.A[0][1]), dB:Math.hypot(j.B[2][0]-j.B[0][0], j.B[2][1]-j.B[0][1])}; }
+const lerpA = (a, b, u) => a + ((((b - a) % 360) + 540) % 360 - 180) * u;
+function fk(an, r){ const hip = [0, 0], sh = go(hip, an.t, L.torso), head = go(sh, an.h, L.neck + L.head);
+  const limb = (root, a, l1, l2) => { const m = go(root, a[0], l1); return [root, m, go(m, a[1], l2)]; };
+  return {hip, sh, head, r, A:limb(sh, an.A, L.upper, L.fore), B:limb(sh, an.B, L.upper, L.fore), Lf:limb(hip, an.Lf, L.thigh, L.shin), Lb:limb(hip, an.Lb, L.thigh, L.shin)}; }
+function frame(id, u){
+  const R = ANIM[id]; if(!R) return "";
+  if(!R.an){ R.an = [angles(R.a), angles(R.b)]; }
+  const [A, B] = R.an, I = {t:lerpA(A.t, B.t, u), h:lerpA(A.h, B.h, u)};
+  for(const k of ["A", "B", "Lf", "Lb"]) I[k] = [lerpA(A[k][0], B[k][0], u), lerpA(A[k][1], B[k][1], u)];
+  let j = fk(I, R.b.r);
+  const an = R.p.anchor, pa = anchorPt(R.a, an), pb = anchorPt(R.b, an), want = [pa[0] + (pb[0]-pa[0])*u, pa[1] + (pb[1]-pa[1])*u], have = anchorPt(j, an);
+  j = shift(j, want[0] - have[0], want[1] - have[1]);
+  let pre = "", post = "";
+  if(R.rings){ for(const h of (R.rings.one ? [j.A[2]] : [j.A[2], j.B[2]])){ pre += `<path d="M${f(h[0])} ${f(R.rings.top)} V${f(h[1] - 7)}" class="fg-strap" stroke-width="2.6"/>`; post += `<circle cx="${f(h[0])}" cy="${f(h[1])}" r="6.4" class="fg-ring" stroke-width="2.8" fill="none"/>`; } }
+  if(R.wheel){ const h = j.A[2]; post += `<circle cx="${f(h[0])}" cy="${f(h[1] + 5)}" r="9.5" class="fg-wheel"/><circle cx="${f(h[0])}" cy="${f(h[1] + 5)}" r="3" class="fg-eqf"/>`; }
+  return pre + figure(j, R.p, "") + post;
+}
+/* Ablauf: hin (1,1 s) – kurz halten – zurück (1,1 s) – kurz Pause */
+function phase(ms){ const T = 3200, t = ms % T, e = x => x < .5 ? 2*x*x : 1 - Math.pow(-2*x + 2, 2) / 2;
+  if(t < 1100) return e(t / 1100); if(t < 1700) return 1; if(t < 2800) return 1 - e((t - 1700) / 1100); return 0; }
+let animRaf = 0, lastF = 0;
+function tickAnim(now){
+  animRaf = requestAnimationFrame(tickAnim);
+  if(now - lastF < 45) return; lastF = now;
+  const els = document.querySelectorAll("svg[data-anim]"); if(!els.length) return;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const u = reduce ? 1 : phase(now);
+  els.forEach(svg => { const g = svg.querySelector("g[data-fig]"); if(g) g.innerHTML = frame(svg.dataset.anim, u); });
+}
+function startAnim(){ if(!animRaf && typeof requestAnimationFrame !== "undefined") animRaf = requestAnimationFrame(tickAnim); }
 
 /* ---------- Posen ---------- */
 const P = {};
@@ -849,10 +897,10 @@ def("vs100",      {t:-118, a:T(-20,3), b:T(-23,3), l:T(-10,-58), m:T(-13,-57), p
 // HSPU-Leiter (untere Position)
 def("pike-hespu", {t:128, h:150, a:T(-24,55,-1), b:T(-20,55,-1), l:T(22,56), m:T(18,57), eq:[{k:"floor"}], from:"pike-top", anchor:"feet", level:["hands","feet"]});
 def("box-hespu",  {t:100, h:115, a:T(-3,72,-1), b:T(1,72,-1), l:T(36,10,-1), m:T(33,12,-1), eq:[{k:"floor", at:"hands"},{k:"box", at:"feet", w:36, h:62, dx:4}], from:"box-top", anchor:"feet"});
-def("wall-hespu", {t:90, h:90, a:T(-24,73,-1), b:T(-20,73,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"},{k:"wall", x:10}], from:"hs-top", anchor:"feet"});
-def("wall-hspu", {t:90, h:90, a:T(-24,62,-1), b:T(-20,62,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:15},{k:"wall", x:10}], from:"hs-top", anchor:"feet"});
-def("free-hespu", {t:90, h:90, a:T(-24,73,-1), b:T(-20,73,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"}], from:"hs-top", anchor:"feet"});
-def("free-hspu", {t:90, h:90, a:T(-24,62,-1), b:T(-20,62,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:15}], from:"hs-top", anchor:"feet"});
+def("wall-hespu", {t:90, h:90, a:T(-24,73,-1), b:T(-20,73,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"},{k:"wall", x:10}], from:"hs-top", anchor:"hands"});
+def("wall-hspu", {t:90, h:90, a:T(-24,62,-1), b:T(-20,62,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:15},{k:"wall", x:10}], from:"hs-top", anchor:"hands"});
+def("free-hespu", {t:90, h:90, a:T(-24,73,-1), b:T(-20,73,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"floor", at:"hands"}], from:"hs-top", anchor:"hands"});
+def("free-hspu", {t:90, h:90, a:T(-24,62,-1), b:T(-20,62,-1), l:T(1,-59), m:T(-1,-59), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:15}], from:"hs-top", anchor:"hands"});
 // Dips
 def("dip-jump",   {t:-80, a:T(14,-20,-1), b:T(10,-20,-1), l:T(10,40,1), m:T(4,42,1), eq:[{k:"pbars", h:64},{k:"floor", at:"feet", dy:-2}], from:"dip-top-j", anchor:"hands"});
 def("dip",        {t:-75, a:T(17,-22,-1), b:T(13,-22,-1), l:T(-20,42,1), m:T(-26,38,1), eq:[{k:"pbars", h:84}], from:"dip-top", anchor:"hands"});
@@ -919,9 +967,9 @@ def("stretch",    {t:-38, h:-28, a:T(57,-6), b:T(55,-4), l:T(59,0), m:T(58,2), p
 
 
 // ---- Startpositionen (blass dargestellt) für Bewegungsübungen ----
-def("pike-top",   {t:118, h:135, a:T(-24,55), b:T(-20,55), l:T(22,56), m:T(18,57), level:["hands","feet"]});
-def("box-top",    {t:96, h:105, a:T(-3,72), b:T(1,72), l:T(36,10,-1), m:T(33,12,-1)});
-def("hs-top",     {t:90, h:92, a:T(-21,75), b:T(-17,75), l:T(1,-59), m:T(-1,-59), pt:1});
+def("pike-top",   {t:118, h:135, a:[112,112], b:[110,110], l:T(22,56), m:T(18,57), level:["hands","feet"]});
+def("box-top",    {t:96, h:105, a:[100,100], b:[98,98], l:T(36,10,-1), m:T(33,12,-1)});
+def("hs-top",     {t:90, h:92, a:[100,100], b:[98,98], l:T(1,-59), m:T(-1,-59), pt:1});
 def("dip-top",    {t:-82, a:T(6,0), b:T(3,0), l:T(-20,42,1), m:T(-26,38,1)});
 def("dip-top-l",  {t:-88, a:T(4,0), b:T(1,0), l:T(59,0), m:T(58,2), pt:1});
 def("dip-top-j",  {t:-82, a:T(6,0), b:T(3,0), l:T(10,52,1), m:T(4,54,1)});
@@ -959,8 +1007,9 @@ const MAP = {
   legs:["squat","split","bulgar","pistol-a","pistol"],
   comp:["comp"], core:["plank","plank","plank-1","wheel-knee","wheel","wheel","wheel"], rh:["rhyper"], str:["stretch"],
 };
-function forEx(exId, stageIdx = 0, opt){ const m = MAP[exId]; if(!m) return ""; const k = m[Math.min(stageIdx, m.length - 1)]; return render(P[k], opt); }
-return {render, forEx, P, MAP};
+function forEx(exId, stageIdx = 0, opt){ const m = MAP[exId]; if(!m) return ""; const k = m[Math.min(stageIdx, m.length - 1)]; if(opt && opt.anim) startAnim(); return render(P[k], opt); }
+function isAnimated(exId, stageIdx = 0){ const m = MAP[exId]; return !!(m && P[m[Math.min(stageIdx, m.length - 1)]].from); }
+return {render, forEx, P, MAP, frame, isAnimated};
 })();
 
 /*FIG-END*/
@@ -2356,7 +2405,7 @@ function save(opts = {}){ ls.set(KEY, data); if(!opts.noSync) scheduleSync(); }
 function touchSettings(){ data.settings.updatedAt = Date.now(); }
 function touchEx(id){ OG.stOf(data, id).updatedAt = Date.now(); }
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
-const fig = (id, idx, cls = "thumb") => `<span class="${cls}">${FIG.forEx(id, idx || 0)}</span>`;
+const fig = (id, idx, cls = "thumb") => `<span class="${cls}">${FIG.forEx(id, idx || 0, cls === "thumb" ? undefined : {anim:true})}</span>`;
 const isAct = id => (data.active || OG.DEFAULT_ACTIVE).includes(id);
 
 /* kurze Vorgabe für Zeilen: "3×5", "4×9–12 s", "Test" */
