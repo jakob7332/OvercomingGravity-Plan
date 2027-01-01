@@ -39,6 +39,9 @@ header.top{position:sticky;top:0;z-index:10;background:var(--bg);padding-top:env
 .bar{display:flex;align-items:center;gap:10px;padding:10px 0}
 .bar h1{font-size:22px;letter-spacing:-.01em;flex:1}
 .sync{font-size:12px;color:var(--muted);white-space:nowrap}
+.who{margin-left:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 10px;font:inherit;font-size:13px;font-weight:600;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.ulist{margin:12px 0}.urow{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px}.urow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.urow.on{border-color:var(--accent)}
+.sheet-in input[type=text]{width:100%}.note.goals{margin:0 0 12px}.card.welcome .btn{margin-top:10px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-bottom:10px}
 .tab{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;font-weight:600;color:var(--muted);min-height:44px}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -265,7 +268,7 @@ details.cue ul.cues{text-align:left;margin-top:6px}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><span class="logo">OG</span><span class="brand">OG-Plan</span><span class="sync" id="syncState"></span></div></header>
+<header class="top"><div class="wrap bar"><span class="logo">OG</span><span class="brand">OG-Plan</span><span class="sync" id="syncState"></span><button class="who" data-a="users" aria-label="Nutzer wechseln"><span aria-hidden="true">👤</span> <span id="who">Ich</span></button></div></header>
 <main class="wrap" id="main"></main>
 <nav class="nav" role="tablist">
   <button class="tab" role="tab" data-tab="today"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>Heute</button>
@@ -799,8 +802,9 @@ function equipment(eq, j, box, over){
       out.push(`<ellipse cx="${f((Math.min(...xs) + Math.max(...xs)) / 2)}" cy="${f(y + .5)}" rx="${f((Math.max(...xs) - Math.min(...xs)) / 2 + 6)}" ry="2.6" class="fg-shadow"/>`); add(x1, y, x2, y + 5); }
     if(k === "wall"){ const x = e.x + 4, ys = all.map(p => p[1]), y1 = Math.min(...ys) - 16, y2 = (e.y2 ?? Math.max(...ys) + 8);
       out.push(`<rect x="${f(x)}" y="${f(y1)}" width="12" height="${f(y2 - y1)}" class="fg-wall"/>`); add(x, y1, x + 12, y2); }
-    if(k === "bar"){ const h = hands[0], y = h[1] + (e.dy || 0), x = h[0];
-      out.push(`<path d="M${f(x - 36)} ${f(y)} H${f(x + 36)}" class="fg-bar" stroke-width="4.5" stroke-linecap="round"/><path d="M${f(x - 36)} ${f(y - 30)} V${f(y)} M${f(x + 36)} ${f(y - 30)} V${f(y)}" class="fg-eq" stroke-width="2.4" opacity=".5"/>`); add(x - 38, y - 30, x + 38, y + 4); }
+    if(k === "bar"){ const h = hands[0], y = h[1] + (e.dy || 0), x = h[0];   // Seitenansicht: Stange im Querschnitt (Kreis), Halterung dahinter
+      out.push(`<path d="M${f(x)} ${f(y - 34)} V${f(y)}" class="fg-eq" stroke-width="3" opacity=".45"/><path d="M${f(x - 14)} ${f(y - 34)} H${f(x + 14)}" class="fg-eq" stroke-width="3" opacity=".45" stroke-linecap="round"/>`);
+      over.push(`<circle cx="${f(x)}" cy="${f(y)}" r="4.6" class="fg-ring" stroke-width="3.2" fill="none"/>`); add(x - 16, y - 36, x + 16, y + 6); }
     if(k === "rings"){ for(const h of (e.one ? [hands[0]] : hands)){ const top = h[1] - (e.len || 46);
         out.push(`<path d="M${f(h[0])} ${f(top)} V${f(h[1] - 7)}" class="fg-strap" stroke-width="2.6"/>`); over.push(`<circle cx="${f(h[0])}" cy="${f(h[1])}" r="6.4" class="fg-ring" stroke-width="2.8" fill="none"/>`); add(h[0] - 8, top, h[0] + 8, h[1] + 7); } }
     if(k === "pbars" || k === "pp"){
@@ -933,7 +937,7 @@ def("vs45",       {t:-100, a:T(-9,2), b:T(-12,2), l:T(42,-41), m:T(40,-43), pt:1
 def("vs75",       {t:-110, a:T(-15,2), b:T(-18,2), l:T(16,-57), m:T(13,-57), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
 def("vs100",      {t:-118, a:T(-20,3), b:T(-23,3), l:T(-10,-58), m:T(-13,-57), pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:16}]});
 // HSPU-Leiter (untere Position)
-def("pike-hespu", {t:90, h:90, a:E(12,3,12,26), b:E(10,3,10,26), l:[73,73], m:[75,75], eq:[{k:"floor", at:"hands"}], from:"pike-top", anchor:"hands", anchor2:"feet"});
+def("pike-hespu", {t:130, h:130, a:E(10,0,-2.6,22.1), b:E(8,0,-4.6,22.1), l:[50.2,50.2], m:[52,52], eq:[{k:"floor", at:"hands"}], from:"pike-top", anchor:"hands", anchor2:"feet"});
 def("box-hespu",  {t:90, h:90, a:E(12,3,12,26), b:E(10,3,10,26), l:[0,0], m:[2,2], pt:1, eq:[{k:"floor", at:"hands"},{k:"box", at:"feet", w:30, h:71, dy:4, dx:6}], from:"box-top", anchor:"hands", anchor2:"feet"});
 def("wall-hespu", {t:90, h:90, a:E(12,3,12,26), b:E(10,3,10,26), l:[-84,-84], m:[-82,-82], pt:1, eq:[{k:"floor", at:"hands"},{k:"wall", x:14}], from:"hs-top", anchor:"hands"});
 def("wall-hspu",  {t:90, h:90, a:E(12,-7,12,16), b:E(10,-7,10,16), l:[-84,-84], m:[-82,-82], pt:1, eq:[{k:"pp"},{k:"floor", at:"hands", dy:15},{k:"wall", x:14}], from:"hs-top", anchor:"hands"});
@@ -964,7 +968,7 @@ def("pull-top-g", {t:-99, h:-95, a:V(10,-5,1), b:V(8,-5,1), l:[80,80], m:[83,83]
 def("pull-l",     {t:-96, h:-93, a:V(12,-5,1), b:V(10,-5,1), l:[2,2], m:[5,5], pt:1, eq:[{k:"bar"}], from:"pull-hang-l", anchor:"hands"});
 def("pullover",   {t:-80, h:-80, a:V(0,43.3), b:V(-2,43.3), l:[100,100], m:[103,103], pt:1, eq:[{k:"bar"}], from:"pull-hang", keys:["pull-hang","po-1","po-2","po-3"], anchor:"hands"});
 def("mu-trans",   {t:-88, h:-88, a:[92,92], b:[90,90], l:[94,94], m:[97,97], pt:1, eq:[{k:"rings", len:30}], from:"mu-hang", keys:["mu-hang","mu-pull","mu-tr","mu-dip"], anchor:"hands"});
-def("mu-bar",     {t:-88, h:-88, a:[92,92], b:[90,90], l:[94,94], m:[97,97], pt:1, eq:[{k:"bar"}], from:"mu-hang", keys:["mu-hang","mu-pull","mu-tr","mu-dip"], anchor:"hands"});
+def("mu-bar",     {t:-78, h:-80, a:[88,88], b:[86,86], l:[100,100], m:[103,103], pt:1, eq:[{k:"bar"}], from:"mub-hang", keys:["mub-hang","mub-pull","mub-tr","mub-dip"], anchor:"hands"});
 // Rows (Füße rechts am Boden, Kopf oben links)
 def("row",        {t:-150, h:-150, a:T(-30,-32,1), b:T(-34,-32,1), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46},{k:"floor", at:"feet"}], from:"row-low", anchor:"hands", anchor2:"feet"});
 def("row-arch",   {t:-150, h:-150, a:T(-30,-32,1), b:T(-62,-60), l:T(51,29), m:T(50,31), eq:[{k:"rings", len:46},{k:"floor", at:"feet"}], from:"row-low", anchor:"hands", anchor2:"feet"});
@@ -1006,7 +1010,7 @@ def("stretch",    {t:-38, h:-28, a:T(57,-6), b:T(55,-4), l:T(59,0), m:T(58,2), p
 
 
 // ---- Startpositionen (blass dargestellt) für Bewegungsübungen ----
-def("pike-top",   {t:128.6, h:95, a:[49.5,49.5], b:[51,51], l:[80,80], m:[82,82]});
+def("pike-top",   {t:155.4, h:110, a:[100.3,100.3], b:[102,102], l:[68,68], m:[70,70]});
 def("box-top",    {t:85.4, h:85.4, a:[85.4,85.4], b:[87,87], l:[20,20], m:[22,22], pt:1});
 def("hs-top",     {t:90, h:90, a:[90,90], b:[92,92], l:[-90,-90], m:[-88,-88], pt:1});
 def("dip-top-45", {t:-45, h:-40, a:[92,92], b:[90,90], l:[135,135], m:[138,138], pt:1});
@@ -1032,6 +1036,10 @@ def("po-3",       {t:20, h:20, a:V(-41,-10,-1), b:V(-41,-10,-1), l:[-150,-150], 
 def("mu-pull",    {t:-100, h:-96, a:V(8,10,1), b:V(6,10,1), l:[80,80], m:[83,83], pt:1});
 def("mu-tr",      {t:-58, h:-58, a:V(-4,7,1), b:V(-6,7,1), l:[112,112], m:[115,115], pt:1});
 def("mu-dip",     {t:-74, h:-72, a:V(-12,8,1), b:V(-14,8,1), l:[100,100], m:[103,103], pt:1});
+def("mub-hang",   {t:-90, h:-90, a:[-80,-80], b:[-82,-82], l:[92,92], m:[95,95], pt:1});
+def("mub-pull",   {t:-100, h:-96, a:V(15,-4,1), b:V(13,-4,1), l:[82,82], m:[85,85], pt:1});
+def("mub-tr",     {t:-50, h:-45, a:V(9,13,1), b:V(7,13,1), l:[115,115], m:[118,118], pt:1});
+def("mub-dip",    {t:-45, h:-42, a:V(3,15,1), b:V(1,15,1), l:[118,118], m:[121,121], pt:1});
 def("pu-top",     {t:-25.8, h:-25, a:[90,90], b:[92,92], l:[154.2,154.2], m:[155,155]});
 def("pppu-top",   {t:0, h:0, a:[130,130], b:[132,132], l:[180,180], m:[181,181]});
 def("pullover-st",{t:-90, a:T(7,-60,-1), b:T(3,-60,-1), l:T(30,48), m:T(26,50)});
@@ -2434,13 +2442,41 @@ const INFO = {
 </script>
 <script>
 /* ============================================================ UI ============================================================ */
-const KEY = "ogplan-data", KEY_CUR = "ogplan-current", KEY_SYNC = "ogplan-sync", KEY_TAB = "ogplan-tab2", GIST_FILE = "calisthenics-data.json";
+const KEY_SYNC = "ogplan-sync", KEY_TAB = "ogplan-tab2", KEY_PROF = "ogplan-profiles", GIST_MAIN = "calisthenics-data.json";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 const mmss = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; };
 const dFmt = d => new Intl.DateTimeFormat("de-AT", {weekday:"short", day:"numeric", month:"short"}).format(new Date(d));
 const ls = {get(k, f){ try{ const v = localStorage.getItem(k); return v == null ? f : JSON.parse(v); }catch(e){ return f; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ toast("Speichern im Browser fehlgeschlagen"); } }, del(k){ try{ localStorage.removeItem(k); }catch(e){} }};
+
+/* ---------------- Nutzer (Profile) ----------------
+   Jeder Nutzer hat eigene Daten im Browser. Der erste Nutzer verwendet die bisherigen Schlüssel (kompatibel),
+   weitere Nutzer eigene Schlüssel und eine eigene Datei im selben Gist. */
+let profs = ls.get(KEY_PROF, null) || {list:[{id:"", name:"Ich"}], cur:""};
+if(!profs.list.some(p => p.id === "")) profs.list.unshift({id:"", name:"Ich"});
+const PID = profs.list.some(p => p.id === profs.cur) ? profs.cur : "";
+const KEY = "ogplan-data" + (PID ? ":" + PID : ""), KEY_CUR = "ogplan-current" + (PID ? ":" + PID : ""), GIST_FILE = PID ? `calisthenics-data-${PID}.json` : GIST_MAIN;
+const profName = id => (profs.list.find(p => p.id === (id ?? PID)) || {}).name || "Ich";
+function switchProfile(id){ profs.cur = id; ls.set(KEY_PROF, profs); location.reload(); }
+function addProfile(name){
+  name = (name || "").trim().slice(0, 24); if(!name){ toast("Bitte einen Namen eingeben"); return; }
+  if(profs.list.some(p => p.name.toLowerCase() === name.toLowerCase())){ toast("Diesen Namen gibt es schon"); return; }
+  const slug = name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 16) || "nutzer";
+  const id = slug + "-" + Math.random().toString(36).slice(2, 6);
+  profs.list.push({id, name}); profs.cur = id; ls.set(KEY_PROF, profs);
+  ls.set("ogplan-data:" + id, OG.emptyData()); ls.set(KEY_TAB, "stand"); ls.set("ogplan-welcome", id); location.reload();
+}
+function renameProfile(name){
+  name = (name || "").trim().slice(0, 24); if(!name) return;
+  const p = profs.list.find(p => p.id === PID); p.name = name; ls.set(KEY_PROF, profs); render(); toast("Name geändert");
+}
+function deleteProfile(id){
+  if(!id) return;
+  profs.list = profs.list.filter(p => p.id !== id); ls.del("ogplan-data:" + id); ls.del("ogplan-current:" + id);
+  if(profs.cur === id){ profs.cur = ""; ls.set(KEY_PROF, profs); location.reload(); return; }
+  ls.set(KEY_PROF, profs); ui.delUser = null; renderSheet(); toast("Nutzer gelöscht");
+}
 
 let data = OG.normalize(ls.get(KEY, null));
 let tab = ls.get(KEY_TAB, "today");
@@ -2477,6 +2513,7 @@ function render(){
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
   $("#main").innerHTML = tab === "today" ? renderToday() : tab === "stand" ? renderStand() : tab === "ex" ? renderExercises() : tab === "week" ? renderWeek() : renderData();
   renderSheet(); renderSyncState();
+  const w = $("#who"); if(w) w.textContent = profName();
 }
 
 function rowFor(ex){
@@ -2514,6 +2551,13 @@ function renderToday(){
 function renderStand(){
   const groups = [["skill", "Skills"], ["push", "Drücken"], ["pull", "Ziehen"], ["legs", "Beine"], ["finish", "Core & Abschluss"], ["warm", "Aufwärmen"]];
   let h = `<div class="hero"><div><h1>Stand & Max</h1><div class="muted small">Stell ein, auf welcher Stufe du bist, und trag deinen Max ein. Daraus berechnet die App dein Training. Ohne Max gibt es beim nächsten Training einen Testsatz.</div></div></div>`;
+  const cnt = c => OG.activeList(data).filter(e => e.cat === c).length, nS = cnt("skill"), nP = cnt("push"), nZ = cnt("pull"), nL = cnt("legs");
+  const ok = nS >= 1 && nS <= 3 && nP === 2 && nZ === 2 && nL >= 1 && nL <= 2;
+  if(ls.get("ogplan-welcome", null) === PID) h += `<div class="card welcome"><h2>Hallo ${esc(profName())}!</h2>
+    <div class="small">1. Ziele wählen: mit den Schaltern unten festlegen, was im Plan ist.<br>2. Bei jeder Übung die Stufe einstellen, die du sauber schaffst.<br>3. Max eintragen – oder leer lassen, dann gibt es beim ersten Training einen Testsatz.</div>
+    <button class="btn primary" data-a="welcomeok">Verstanden</button></div>`;
+  h += `<div class="note ${ok ? "good" : "warn"} goals"><b>Ziele im Plan:</b> Skills ${nS} · Drücken ${nP} · Ziehen ${nZ} · Beine ${nL}<br>
+    <span class="small">Buch (S. 49–50, 65): Einsteiger 2 Drück- und 2 Zugübungen, dazu 1–2 für die Beine; Skills 1–3. Nicht zu viele Ziele gleichzeitig – das bremst den Fortschritt.</span></div>`;
   for(const [cat, title] of groups){
     const list = OG.CATALOG.filter(e => e.cat === cat); if(!list.length) continue;
     h += `<section class="blk"><div class="blk-h"><h2>${title}</h2></div><div class="list">`;
@@ -2533,9 +2577,23 @@ function renderStand(){
 }
 const sw = (id, on) => `<label class="switch" title="Im Plan"><input type="checkbox" data-a="toggle" data-ex="${id}" ${on ? "checked" : ""} aria-label="Im Plan"><i></i></label>`;
 
+function renderUsers(el){
+  el.hidden = false;
+  el.innerHTML = `<div class="sheet-bg" data-a="close"></div><div class="sheet-in" role="dialog" aria-label="Nutzer">
+    <button class="x" data-a="close" aria-label="Schließen">✕</button>
+    <h2>Nutzer</h2><div class="small muted">Jeder Nutzer hat eigenen Plan, eigene Stufen, Max-Werte und Einheiten.</div>
+    <div class="list ulist">${profs.list.map(p => `<div class="urow ${p.id === PID ? "on" : ""}"><b>${esc(p.name)}</b>
+      ${p.id === PID ? `<span class="tag">aktiv</span>` : `<button class="btn" data-a="useuser" data-id="${esc(p.id)}">Wechseln</button>`}
+      ${p.id && p.id !== PID ? `<button class="btn ghost" data-a="deluser" data-id="${esc(p.id)}">${ui.delUser === p.id ? "Wirklich löschen?" : "Löschen"}</button>` : ""}</div>`).join("")}</div>
+    <label class="f"><span>Neuer Nutzer</span><input type="text" id="newname" maxlength="24" placeholder="z. B. Bruder" autocomplete="off"></label>
+    <button class="btn primary" data-a="adduser">Anlegen</button>
+    <details><summary>Aktuellen Nutzer umbenennen</summary><label class="f"><span>Name</span><input type="text" id="renname" maxlength="24" value="${esc(profName())}"></label><button class="btn" data-a="renuser">Speichern</button></details>
+    <div class="small muted">Gist-Sync: Jeder Nutzer bekommt eine eigene Datei im verbundenen Gist. Nutzt jemand ein eigenes Handy, öffnet er einfach dieselbe Seite – die Daten dort sind automatisch getrennt.</div></div>`;
+}
 function renderSheet(){
   const el = $("#sheet");
   if(!ui.sheet){ el.hidden = true; return; }
+  if(ui.sheet === "@users") return renderUsers(el);
   const ex = OG.byId[ui.sheet], st = OG.stOf(data, ex.id), rx = OG.prescribe(ex, st, data.settings.mode), idx = st.stage || 0;
   const s = data.settings, inPair = OG.planBlocks(data).pairs.some(p => p.length > 1 && p.includes(ex));
   const rest = ex.cat === "skill" ? s.restSkill : ex.cat === "finish" ? (rx.restSec ?? s.restFinish) : inPair ? s.restPair : ex.cat === "warm" ? 0 : s.restSingle;
@@ -2703,7 +2761,13 @@ document.addEventListener("click", e => {
   if(a !== "delses") ui.delArm = null;
   switch(a){
     case "sheet": ui.sheet = id; renderSheet(); break;
-    case "close": ui.sheet = null; renderSheet(); break;
+    case "close": ui.sheet = null; ui.delUser = null; renderSheet(); break;
+    case "users": ui.sheet = "@users"; renderSheet(); break;
+    case "useuser": switchProfile(b.dataset.id); break;
+    case "adduser": addProfile($("#newname")?.value); break;
+    case "renuser": renameProfile($("#renname")?.value); break;
+    case "deluser": if(ui.delUser === b.dataset.id) deleteProfile(b.dataset.id); else { ui.delUser = b.dataset.id; renderSheet(); } break;
+    case "welcomeok": ls.del("ogplan-welcome"); render(); break;
     case "gostand": ui.sheet = null; tab = "stand"; ls.set(KEY_TAB, tab); render(); setTimeout(() => $("#st-" + id)?.scrollIntoView({block:"center"}), 30); break;
     case "exview": ui.exView = b.dataset.v; ui.exSel = null; render(); break;
     case "exsel": ui.exSel = id; render(); window.scrollTo({top:0}); { const c = OG.stOf(data, id).stage || 0; if(c) setTimeout(() => $("#stg-" + c)?.scrollIntoView({block:"start"}), 30); } break;
@@ -2722,10 +2786,10 @@ document.addEventListener("click", e => {
     case "connect": connectGist(); break;
     case "syncnow": syncNow(true); break;
     case "disconnect": ls.set(KEY_SYNC, {token:(ls.get(KEY_SYNC,{})).token}); render(); toast("Sync getrennt"); break;
-    case "export": ui.exportMd = OG.exportMd(data); render(); break;
+    case "export": ui.exportMd = (profs.list.length > 1 ? `Nutzer: ${profName()}\n\n` : "") + OG.exportMd(data); render(); break;
     case "copymd": navigator.clipboard?.writeText(ui.exportMd).then(() => toast("Kopiert"), () => { $("#mdOut").select(); document.execCommand("copy"); toast("Kopiert"); }); break;
-    case "dlmd": download(`calisthenics-${OG.localKey(new Date())}.md`, ui.exportMd, "text/markdown"); break;
-    case "dljson": download(`calisthenics-backup-${OG.localKey(new Date())}.json`, JSON.stringify(data, null, 1), "application/json"); break;
+    case "dlmd": download(`calisthenics-${PID ? PID.split("-")[0] + "-" : ""}${OG.localKey(new Date())}.md`, ui.exportMd, "text/markdown"); break;
+    case "dljson": download(`calisthenics-backup-${PID ? PID.split("-")[0] + "-" : ""}${OG.localKey(new Date())}.json`, JSON.stringify(data, null, 1), "application/json"); break;
     case "cycle": data.settings.cycleStart = new Date().toISOString(); data.settings.mode = "normal"; touchSettings(); save(); render(); toast("Neuer Zyklus gestartet"); break;
   }
 });
@@ -3000,7 +3064,7 @@ async function connectGist(){
   ls.set(KEY_SYNC, {token}); syncing = true; renderSyncState();
   try{
     let found = null;
-    for(let p = 1; p <= 10 && !found; p++){ const list = await gh(`/gists?per_page=100&page=${p}`); found = list.find(g => g.files && g.files[GIST_FILE]); if(list.length < 100) break; }
+    for(let p = 1; p <= 10 && !found; p++){ const list = await gh(`/gists?per_page=100&page=${p}`); found = list.find(g => g.files && (g.files[GIST_FILE] || g.files[GIST_MAIN])); if(list.length < 100) break; }
     if(!found){ found = await gh("/gists", {method:"POST", body:JSON.stringify({description:"Calisthenics-Daten (OG-Plan)", public:false, files:{[GIST_FILE]:{content:JSON.stringify(data)}}})}); toast("Neuer privater Gist angelegt"); }
     else toast("Vorhandenen Gist gefunden");
     ls.set(KEY_SYNC, {token, gistId:found.id}); syncing = false; await syncNow(true);

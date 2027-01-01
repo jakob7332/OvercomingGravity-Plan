@@ -75,6 +75,16 @@ Wichtig fürs iPhone: Die App vom Home-Bildschirm hat einen eigenen Speicher, ge
 
 ---
 
+## Mehrere Nutzer
+
+Oben rechts auf den Namen tippen → **Nutzer**. Dort legst du weitere Nutzer an (z. B. „Bruder“), wechselst zwischen ihnen, benennst um oder löschst.
+
+- Jeder Nutzer hat eigenen Plan, eigene Stufen, Max-Werte, Einheiten und ein eigenes laufendes Training.
+- Ein neuer Nutzer landet direkt im Reiter **Stand & Max**: Ziele mit den Schaltern wählen, Stufen einstellen, Max eintragen (oder leer lassen → Testsatz).
+- Empfehlung aus dem Buch (S. 49–50, 65): Einsteiger 2 Drück- und 2 Zugübungen, dazu 1–2 für die Beine, 1–3 Skills. Die App zeigt an, ob die Auswahl passt.
+- Sync: Jeder Nutzer bekommt eine eigene Datei im verbundenen Gist (`calisthenics-data-<name>.json`). Der Token gilt für alle Nutzer auf diesem Gerät.
+- Eigenes Handy: Wer die App auf seinem eigenen Gerät nutzt, öffnet einfach dieselbe Adresse – die Daten dort sind automatisch getrennt. Für Sync braucht er dann einen eigenen Token (und bekommt seinen eigenen Gist).
+
 ## Bedienung in Kürze
 
 Unten gibt es fünf Reiter:
